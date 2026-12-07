@@ -64,10 +64,12 @@
     return m.regions.indexOf(region) > -1;
   }
 
-  function incomeOk(m, income) {
+  function incomeOk(m, income, sits) {
     if (!income) return true;
-    if (income === "general") return m.income === "any";
-    if (income === "low100") return true;
+    var tier = income;
+    if (tier === "general" && sits && sits.indexOf("low") > -1) tier = "mid150";
+    if (tier === "general") return m.income === "any";
+    if (tier === "low100") return true;
     return m.income === "any" || m.income === "limit";
   }
 
@@ -121,7 +123,7 @@
     cards.forEach(function (m) {
       if (m.ok) return;
       if (!ageOk(m, s.age) || !regionOk(m, s.region)) return;
-      var fIncome = !incomeOk(m, s.income);
+      var fIncome = !incomeOk(m, s.income, s.sits);
       var fNeed = !needOk(m, s.sits);
       if (fIncome && fNeed) return;
       if (fNeed) {
@@ -171,7 +173,7 @@
     var s = state();
     var shown = [];
     cards.forEach(function (m) {
-      m.ok = s.idle || (ageOk(m, s.age) && regionOk(m, s.region) && incomeOk(m, s.income) && needOk(m, s.sits));
+      m.ok = s.idle || (ageOk(m, s.age) && regionOk(m, s.region) && incomeOk(m, s.income, s.sits) && needOk(m, s.sits));
       m.el.hidden = !m.ok;
       if (m.ok) shown.push(m);
     });
