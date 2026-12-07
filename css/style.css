@@ -54,6 +54,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,te
 .btn.ghost:hover{color:var(--ink);border-color:#c7ccd3;background:transparent}
 .btn.write-open{background:var(--accent);border-color:var(--accent);color:#fff;padding:7px 14px;white-space:nowrap}
 .btn.write-open:hover{background:var(--accent-ink);border-color:var(--accent-ink);color:#fff}
+.btn.write-open[hidden]{display:none}
 .btn[disabled]{opacity:.55;cursor:default}
 
 /* ── main ── */
@@ -121,6 +122,7 @@ main{padding:0 0 64px}
 .lb-link-wrap{margin:26px 0 0}
 .lb-link-wrap a{font-weight:600}
 .lb-owner{display:flex;gap:8px;margin:34px 0 0;padding-top:20px;border-top:1px solid var(--line)}
+.lb-owner[hidden]{display:none}
 .lb-owner .btn{font-size:.8rem;padding:6px 12px}
 .lb-owner .lb-danger{color:#b42318;border-color:#f0d6d3}
 .lb-owner .lb-danger:hover{color:#fff;background:#b42318;border-color:#b42318}

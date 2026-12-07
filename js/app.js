@@ -60,6 +60,33 @@
     try { if (t) localStorage.setItem(TOKEN_KEY, t); else localStorage.removeItem(TOKEN_KEY); } catch (e) {}
   }
 
+  /* ── 관리자 UI 노출 ──
+     일반 방문자에게는 글쓰기·수정·삭제 버튼을 보이지 않는다.
+     미니앱(내 앱)이거나, 전용 주소(?write=1 / ?admin=1)로 들어왔거나,
+     이 브라우저에 유효한 관리자 토큰이 있을 때만 보인다. */
+  function writeModeRequested() {
+    var v = (param("write") || param("admin") || "").toLowerCase();
+    return v === "1" || v === "true" || v === "yes" || v === "on";
+  }
+
+  function showWriteUI() {
+    $$("[data-lb-write]").forEach(function (b) {
+      b.hidden = false;
+      b.removeAttribute("hidden");
+    });
+  }
+
+  function initAdminGate() {
+    if (window.__PAGES) { showWriteUI(); return; }   /* 미니앱은 사용자 본인 앱 */
+    if (writeModeRequested()) { showWriteUI(); return; }
+    var t = getToken();
+    if (!t) return;                                  /* 토큰 없음 → 계속 숨김 */
+    rpc("living_me", { p_token: t }).then(function (ok) {
+      if (ok) showWriteUI();
+      else setToken("");
+    }).catch(function () {});
+  }
+
   function fmtDate(iso) {
     var d = new Date(iso);
     if (isNaN(d.getTime())) return "";
@@ -387,6 +414,7 @@
 
     job.then(function (tok) {
       setToken(tok);
+      showWriteUI();
       return rpc("living_save", {
         p_token: tok,
         p_id: state.editing ? state.editing.id : null,
@@ -426,6 +454,7 @@
     if (np.length < 8) return note(dlg, "새 비밀번호는 8자 이상으로 정해 주세요.");
     rpc("living_change_pw", { p_old: oldp, p_new: np }).then(function (tok) {
       setToken(tok);
+      showWriteUI();
       $("#lb-d-old", dlg).value = "";
       $("#lb-d-new", dlg).value = "";
       $("#lb-d-pwchange", dlg).hidden = true;
@@ -444,6 +473,7 @@
   }
 
   function init() {
+    initAdminGate();
     bindWriteButtons();
     initBoard();
     initPost();
