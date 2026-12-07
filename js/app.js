@@ -21,14 +21,21 @@
   function catLabel(c) { return c === "할인" ? "할인·감면" : c; }
 
   /* ── 서버 ── */
+  /* 미니앱에서는 페이지가 바깥 네트워크에 닿지 못하므로, 같은 이름의 백엔드 라우트(api/…)로 보낸다. */
   function rpc(name, body) {
-    return fetch(SB_URL + "/rest/v1/rpc/" + name, {
+    var url = SB_URL + "/rest/v1/rpc/" + name;
+    var headers = {
+      "apikey": SB_KEY,
+      "Authorization": "Bearer " + SB_KEY,
+      "Content-Type": "application/json"
+    };
+    if (window.__PAGES) {
+      url = "api/" + name;
+      headers = { "Content-Type": "application/json" };
+    }
+    return fetch(url, {
       method: "POST",
-      headers: {
-        "apikey": SB_KEY,
-        "Authorization": "Bearer " + SB_KEY,
-        "Content-Type": "application/json"
-      },
+      headers: headers,
       body: JSON.stringify(body || {})
     }).then(function (r) {
       return r.text().then(function (t) {
@@ -228,14 +235,39 @@
 
   function removePost(p) {
     if (!p) return;
-    if (!window.confirm("이 글을 삭제할까요?\n삭제한 글은 되돌릴 수 없습니다.")) return;
-    var t = getToken();
-    rpc("living_delete", { p_token: t, p_id: p.id }).then(function () {
-      go("index.html");
-    }).catch(function (e) {
-      if (/만료|비밀번호/.test(e.message)) setToken("");
-      window.alert(e.message);
+    askDelete(function () {
+      var t = getToken();
+      rpc("living_delete", { p_token: t, p_id: p.id }).then(function () {
+        go("index.html");
+      }).catch(function (e) {
+        if (/만료|비밀번호/.test(e.message)) setToken("");
+        toast(e.message);
+      });
     });
+  }
+
+  /* 확인 창: 미니앱에서는 window.confirm이 뜨지 않으므로 페이지 안에 직접 그린다. */
+  function askDelete(onOk) {
+    var box = document.createElement("div");
+    box.className = "lb-confirm";
+    box.innerHTML = '<div class="lb-confirm-box" role="alertdialog" aria-modal="true">' +
+      '<p>이 글을 삭제할까요?<br><span>삭제한 글은 되돌릴 수 없습니다.</span></p>' +
+      '<div><button type="button" class="btn ghost" data-cancel>취소</button>' +
+      '<button type="button" class="btn lb-danger" data-ok>삭제</button></div></div>';
+    document.body.appendChild(box);
+    function close() { if (box.parentNode) box.parentNode.removeChild(box); }
+    box.querySelector("[data-cancel]").onclick = close;
+    box.addEventListener("click", function (e) { if (e.target === box) close(); });
+    box.querySelector("[data-ok]").onclick = function () { close(); onOk(); };
+  }
+
+  function toast(text) {
+    var el = document.createElement("div");
+    el.className = "lb-toast";
+    el.setAttribute("role", "alert");
+    el.textContent = text;
+    document.body.appendChild(el);
+    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 4200);
   }
 
   function go(page) {
