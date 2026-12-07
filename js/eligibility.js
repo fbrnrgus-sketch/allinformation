@@ -107,13 +107,13 @@
 
   function label(m, count) {
     if (count > 1) return m.title + " 외 " + (count - 1) + "개가 더 나옵니다.";
-    return pick(m.title, "이", "가") + " 더 나옵니다.";
+    return m.title + josa(m.title, "이", "가") + " 더 나옵니다.";
   }
 
-  function pick(word, jong, noJong) {
+  function josa(word, jong, noJong) {
     var code = word.charCodeAt(word.length - 1);
     var hasJong = code >= 0xac00 && code <= 0xd7a3 && (code - 0xac00) % 28 !== 0;
-    return word + (hasJong ? jong : noJong);
+    return hasJong ? jong : noJong;
   }
 
   function buildHints(s) {
@@ -155,13 +155,13 @@
     els.hint.innerHTML = hints
       .map(function (h) {
         if (h.act === "situ") {
-          var word = pick("‘" + NEED_LABEL[h.value] + "’", "을", "를");
-          return '<button type="button" data-act="situ" data-value="' + h.value + '">' + word +
-            " 함께 고르면</button> " + label(h.items[0], h.items.length);
+          var word = NEED_LABEL[h.value];
+          return '<button type="button" data-act="situ" data-value="' + h.value + '">‘' + word + "’" +
+            josa(word, "을", "를") + " 함께 고르면</button> " + label(h.items[0], h.items.length);
         }
-        var inc = pick("‘" + INCOME_LABEL[h.value] + "’", "으로", "로");
-        return '<button type="button" data-act="income" data-value="' + h.value + '">' + inc +
-          " 바꾸면</button> " + label(h.items[0], h.items.length);
+        var inc = INCOME_LABEL[h.value];
+        return '<button type="button" data-act="income" data-value="' + h.value + '">‘' + inc + "’" +
+          josa(inc, "으로", "로") + " 바꾸면</button> " + label(h.items[0], h.items.length);
       })
       .join("<br>");
     els.hint.hidden = false;
@@ -171,7 +171,7 @@
     var s = state();
     var shown = [];
     cards.forEach(function (m) {
-      m.ok = ageOk(m, s.age) && regionOk(m, s.region) && incomeOk(m, s.income) && needOk(m, s.sits);
+      m.ok = s.idle || (ageOk(m, s.age) && regionOk(m, s.region) && incomeOk(m, s.income) && needOk(m, s.sits));
       m.el.hidden = !m.ok;
       if (m.ok) shown.push(m);
     });
