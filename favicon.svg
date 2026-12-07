@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="생활혜택 길라잡이">
+  <rect width="64" height="64" rx="14" fill="#12395f"/>
+  <path d="M16 40.5 27 24l8.5 11L43 22l5 7.5V46H16z" fill="none" stroke="#9dc7ea" stroke-width="3.2" stroke-linejoin="round"/>
+  <circle cx="45.5" cy="19" r="4" fill="#f0c060"/>
+</svg>
