@@ -230,7 +230,7 @@ table.tbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:
 .benefit[hidden]{display:none}
 .benefit-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .benefit-title{margin:0;font-size:1.06rem;font-weight:600;line-height:1.45;letter-spacing:-.02em}
-.benefit-title a{color:var(--link);display:inline-block;margin:-2px -6px;padding:2px 6px;border-radius:4px}
+.benefit-title a{color:var(--link);display:inline-block;margin:-2px -6px;padding:2px 6px;border-radius:4px;text-decoration:none}
 .benefit-title a:hover{color:var(--link-deep);background:var(--link-soft);text-decoration:underline;text-decoration-color:currentColor;text-underline-offset:3px}
 .benefit-title a:active{color:#fff;background:var(--link)}
 .benefit-amount{font-size:.78rem;font-weight:600;color:var(--accent-ink);font-variant-numeric:tabular-nums}
@@ -251,8 +251,9 @@ table.tbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:
 .benefit-check ol li{counter-increment:bs;padding-left:19px}
 .benefit-check ol li::before{content:counter(bs);position:absolute;left:0;top:.1em;font-size:.7rem;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
 .benefit-actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
-.benefit-actions .btn{font-size:.8rem;padding:8px 13px}
-.benefit-actions .btn.ghost{color:var(--link);border-color:var(--line)}
+.benefit-actions .btn{font-size:.8rem;padding:8px 13px;flex:0 0 auto;color:#fff;text-decoration:none}
+.benefit-actions .btn:hover{color:#fff;background:#000;text-decoration:none}
+.benefit-actions .btn.ghost{color:var(--link);border-color:var(--line);text-decoration:none}
 .benefit-actions .btn.ghost:hover{color:var(--link-deep);border-color:#c7ccd3;background:#fff;text-decoration:none}
 .elig-more{display:block;width:100%;margin:18px 0 0;padding:11px;border:1px solid var(--line);background:#fff;color:var(--ink-2);font-weight:500}
 .elig-more:hover{border-color:#c7ccd3;color:var(--ink)}
