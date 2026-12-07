@@ -4,8 +4,8 @@
   --ink:#111827;
   --ink-2:#374151;
   --body:#1f2937;
-  --muted:#6b7280;
-  --faint:#9ca3af;
+  --muted:#59616d;
+  --faint:#6b7480;
   --line:#e5e7eb;
   --line-soft:#f3f4f6;
   --accent:#0e6b58;
@@ -124,6 +124,7 @@ main{padding:0 0 72px}
 .summary-box dl div{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:baseline}
 .summary-box dt{margin:0;font-size:.8rem;color:var(--muted)}
 .summary-box dd{margin:0;font-size:.92rem;color:var(--ink);line-height:1.65}
+.summary-box + h2{border-top:0;padding-top:0;margin-top:34px}
 
 .scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0 20px}
 .scroll-x table.tbl{margin:0;min-width:480px}
