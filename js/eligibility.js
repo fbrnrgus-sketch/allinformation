@@ -67,7 +67,7 @@
   function incomeOk(m, income, sits) {
     if (!income) return true;
     var tier = income;
-    if (tier === "general" && sits && sits.indexOf("low") > -1) tier = "mid150";
+    if (tier === "general" && sits && sits.indexOf("low") > -1) tier = "low100";
     if (tier === "general") return m.income === "any";
     if (tier === "low100") return true;
     return m.income === "any" || m.income === "limit";
