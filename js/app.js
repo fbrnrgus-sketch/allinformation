@@ -24,6 +24,88 @@
   }
   var CATS = ["지원금", "할인", "정책홍보"];
 
+  /* ── 본문 서식 ──
+     글쓰기 창에서 넣는 서식 토큰만 HTML로 바꾼다.
+       **굵게**  *기울기*  ++밑줄++(__밑줄__)  ==형광펜==
+       ## 머리글  ### 소제목  > 인용  - 목록
+     원문은 먼저 esc()로 이스케이프한 뒤에만 토큰을 바꾸므로,
+     본문에 쓴 <script> 같은 원시 태그는 절대 실행되지 않는다. */
+  var INLINE_RE = /\*\*([^*\n]+?)\*\*|\*([^*\n]+?)\*|\+\+([^+\n]+?)\+\+|__([^_\n]+?)__|==(.+?)==/g;
+
+  function inlineFormat(text) {
+    var out = esc(text);
+    for (var pass = 0; pass < 4; pass++) {
+      var next = out.replace(INLINE_RE, function (m, bold, italic, under1, under2, mark) {
+        if (bold) return "<strong>" + bold + "</strong>";
+        if (italic) return "<em>" + italic + "</em>";
+        if (under1) return "<u>" + under1 + "</u>";
+        if (under2) return "<u>" + under2 + "</u>";
+        if (mark) return "<mark>" + mark + "</mark>";
+        return m;
+      });
+      if (next === out) break;
+      out = next;
+    }
+    return out;
+  }
+
+  function renderBody(text) {
+    var lines = String(text == null ? "" : text).replace(/\r\n?/g, "\n").split("\n");
+    var out = [];
+    var para = [];
+
+    function flush() {
+      if (!para.length) return;
+      var t = para.join("\n").replace(/^\n+|\n+$/g, "");
+      para = [];
+      if (t.trim()) out.push("<p>" + inlineFormat(t) + "</p>");
+    }
+
+    var i = 0;
+    while (i < lines.length) {
+      var line = lines[i];
+      if (!line.trim()) { flush(); i++; continue; }
+      if (/^###\s+/.test(line)) {
+        flush();
+        out.push("<h3>" + inlineFormat(line.replace(/^###\s+/, "")) + "</h3>");
+        i++;
+        continue;
+      }
+      if (/^##\s+/.test(line)) {
+        flush();
+        out.push("<h2>" + inlineFormat(line.replace(/^##\s+/, "")) + "</h2>");
+        i++;
+        continue;
+      }
+      if (/^>\s?/.test(line)) {
+        flush();
+        var quotes = [];
+        while (i < lines.length && /^>\s?/.test(lines[i])) {
+          quotes.push(lines[i].replace(/^>\s?/, ""));
+          i++;
+        }
+        out.push("<blockquote>" + quotes.map(function (q) {
+          return "<p>" + inlineFormat(q) + "</p>";
+        }).join("") + "</blockquote>");
+        continue;
+      }
+      if (/^-\s+/.test(line)) {
+        flush();
+        var items = [];
+        while (i < lines.length && /^-\s+/.test(lines[i])) {
+          items.push("<li>" + inlineFormat(lines[i].replace(/^-\s+/, "")) + "</li>");
+          i++;
+        }
+        out.push("<ul>" + items.join("") + "</ul>");
+        continue;
+      }
+      para.push(line);
+      i++;
+    }
+    flush();
+    return out.join("");
+  }
+
   /* ── 서버 ── */
   /* 미니앱에서는 페이지가 바깥 네트워크에 닿지 못하므로, 같은 이름의 백엔드 라우트(api/…)로 보낸다. */
   function rpc(name, body) {
@@ -235,14 +317,7 @@
       $("#lb-updated-wrap").hidden = false;
     }
     $("#lb-summary").textContent = p.summary;
-    var body = $("#lb-body");
-    body.innerHTML = "";
-    String(p.body || "").split(/\n{2,}/).forEach(function (block) {
-      if (!block.trim()) return;
-      var el = document.createElement("p");
-      el.textContent = block.replace(/\n+$/, "");
-      body.appendChild(el);
-    });
+    $("#lb-body").innerHTML = renderBody(p.body);
     if (p.link) {
       var a = $("#lb-link");
       a.href = p.link;
@@ -314,6 +389,115 @@
   }
 
   /* ── 글쓰기 창 ── */
+  var FMT_LINE = {
+    h2: { prefix: "## ", ph: "제목", re: /^##\s+/ },
+    h3: { prefix: "### ", ph: "소제목", re: /^###\s+/ },
+    quote: { prefix: "> ", ph: "인용문", re: /^>\s?/ },
+    list: { prefix: "- ", ph: "목록", re: /^-\s+/ }
+  };
+  var FMT_WRAP = {
+    bold: [["**", "**"]],
+    italic: [["*", "*"]],
+    underline: [["++", "++"], ["__", "__"]],
+    mark: [["==", "=="]]
+  };
+  var FMT_PH = { bold: "텍스트", italic: "텍스트", underline: "밑줄", mark: "형광펜" };
+  var ANY_PREFIX = /^(?:#{2,3}\s+|>\s?|-\s+)/;
+
+  function setRange(ta, a, b) {
+    ta.focus();
+    try { ta.setSelectionRange(a, b); } catch (e) {}
+  }
+
+  function renderPreview(dlg) {
+    var ta = $("#lb-d-body", dlg);
+    var pv = $("#lb-d-preview", dlg);
+    if (!ta || !pv) return;
+    var text = ta.value;
+    pv.innerHTML = text.trim()
+      ? renderBody(text)
+      : '<p class="lb-preview-empty">본문을 입력하면 실제 발행 화면처럼 보입니다.</p>';
+  }
+
+  function setBodyView(dlg, view, noFocus) {
+    var ta = $("#lb-d-body", dlg);
+    var pv = $("#lb-d-preview", dlg);
+    if (!ta || !pv) return;
+    var preview = view === "preview";
+    if (preview) renderPreview(dlg);
+    ta.hidden = preview;
+    pv.hidden = !preview;
+    var editTab = $('[data-lb-view="edit"]', dlg);
+    var prevTab = $('[data-lb-view="preview"]', dlg);
+    var editor = $(".lb-editor", dlg);
+    if (editor) editor.classList.toggle("is-preview", preview);
+    if (editTab) editTab.setAttribute("aria-selected", preview ? "false" : "true");
+    if (prevTab) prevTab.setAttribute("aria-selected", preview ? "true" : "false");
+    if (!preview && !noFocus) ta.focus();
+  }
+
+  function applyFormat(dlg, kind) {
+    var ta = $("#lb-d-body", dlg);
+    if (!ta) return;
+    setBodyView(dlg, "edit", true);
+    var v = ta.value;
+    var s = ta.selectionStart;
+    var e = ta.selectionEnd;
+
+    if (FMT_WRAP[kind]) {
+      var sel = v.slice(s, e);
+      var inner = sel || FMT_PH[kind];
+      var unwrapped = false;
+      /* 선택한 부분이 이미 같은 서식으로 감싸여 있으면 벗긴다. */
+      FMT_WRAP[kind].forEach(function (pair) {
+        if (unwrapped || !sel) return;
+        var pre = pair[0], post = pair[1];
+        if (v.slice(s - pre.length, s) === pre && v.slice(e, e + post.length) === post) {
+          ta.value = v.slice(0, s - pre.length) + sel + v.slice(e + post.length);
+          setRange(ta, s - pre.length, s - pre.length + sel.length);
+          unwrapped = true;
+        }
+      });
+      if (!unwrapped) {
+        var pre2 = FMT_WRAP[kind][0][0], post2 = FMT_WRAP[kind][0][1];
+        ta.value = v.slice(0, s) + pre2 + inner + post2 + v.slice(e);
+        setRange(ta, s + pre2.length, s + pre2.length + inner.length);
+      }
+    } else {
+      var cfg = FMT_LINE[kind];
+      if (!cfg) return;
+      var ls = v.lastIndexOf("\n", s - 1) + 1;
+      var endPos = (e > s && v.charAt(e - 1) === "\n") ? e - 1 : e;
+      var le = v.indexOf("\n", endPos);
+      if (le === -1) le = v.length;
+      var block = v.slice(ls, le);
+      var lines = block.length ? block.split("\n") : [""];
+      var allHave = lines.every(function (l) { return cfg.re.test(l); });
+      if (allHave) {
+        /* 같은 머리글이 이미 붙어 있으면 다시 눌렀을 때 벗긴다. */
+        var removed = lines.map(function (l) { return l.replace(cfg.re, ""); }).join("\n");
+        ta.value = v.slice(0, ls) + removed + v.slice(le);
+        setRange(ta, ls, ls + removed.length);
+      } else {
+        var empty = lines.length === 1 && !lines[0].trim();
+        var added = empty ? cfg.prefix + cfg.ph
+          : lines.map(function (l) { return cfg.prefix + l.replace(ANY_PREFIX, ""); }).join("\n");
+        ta.value = v.slice(0, ls) + added + v.slice(le);
+        if (empty) {
+          var from = ls + cfg.prefix.length;
+          setRange(ta, from, from + cfg.ph.length);
+        } else if (s === e) {
+          setRange(ta, ls + added.length, ls + added.length);
+        } else {
+          setRange(ta, ls, ls + added.length);
+        }
+      }
+    }
+    var pv = $("#lb-d-preview", dlg);
+    if (pv && !pv.hidden) renderPreview(dlg);
+    else ta.focus();
+  }
+
   function ensureDialog() {
     var dlg = $("#lb-dialog");
     if (dlg) return dlg;
@@ -330,7 +514,29 @@
       '  </div>' +
       '  <label class="lb-field">제목<input id="lb-d-title" type="text" maxlength="120" placeholder="예: 2027년 청년월세 신청 시작" required></label>' +
       '  <label class="lb-field">요약<input id="lb-d-summary" type="text" maxlength="400" placeholder="목록과 글 첫머리에 보일 한두 문장" required></label>' +
-      '  <label class="lb-field">본문<textarea id="lb-d-body" placeholder="줄을 바꿔 문단을 나눌 수 있습니다." required></textarea></label>' +
+      '  <div class="lb-field lb-body-field">' +
+      '    <span class="lb-flabel">본문</span>' +
+      '    <div class="lb-editor">' +
+      '      <div class="lb-toolbar" role="toolbar" aria-label="본문 서식">' +
+      '        <button type="button" class="lb-fmt" data-lb-fmt="h2" title="머리글 제목 (## )"><span class="fx">H2</span>머리글</button>' +
+      '        <button type="button" class="lb-fmt" data-lb-fmt="h3" title="소제목 (### )"><span class="fx">H3</span>소제목</button>' +
+      '        <span class="lb-sep" aria-hidden="true"></span>' +
+      '        <button type="button" class="lb-fmt" data-lb-fmt="bold" title="굵게 (**텍스트**)" aria-label="굵게"><b>B</b></button>' +
+      '        <button type="button" class="lb-fmt" data-lb-fmt="italic" title="기울기 (*텍스트*)" aria-label="기울기"><i>I</i></button>' +
+      '        <button type="button" class="lb-fmt" data-lb-fmt="underline" title="밑줄 (++텍스트++)" aria-label="밑줄"><u>U</u></button>' +
+      '        <button type="button" class="lb-fmt lb-fmt-mark" data-lb-fmt="mark" title="형광펜 강조 (==텍스트==)">형광펜</button>' +
+      '        <span class="lb-sep" aria-hidden="true"></span>' +
+      '        <button type="button" class="lb-fmt" data-lb-fmt="quote" title="인용구 (> )">인용</button>' +
+      '        <button type="button" class="lb-fmt" data-lb-fmt="list" title="글머리 목록 (- )">• 목록</button>' +
+      '      </div>' +
+      '      <div class="lb-editor-tabs" role="tablist" aria-label="본문 보기">' +
+      '        <button type="button" role="tab" id="lb-d-tab-edit" data-lb-view="edit" aria-selected="true" aria-controls="lb-d-body">편집</button>' +
+      '        <button type="button" role="tab" id="lb-d-tab-preview" data-lb-view="preview" aria-selected="false" aria-controls="lb-d-preview">미리보기</button>' +
+      '      </div>' +
+      '      <textarea id="lb-d-body" placeholder="줄을 바꿔 문단을 나눌 수 있습니다. 위 버튼으로 제목·굵게·형광펜을 넣어 보세요."></textarea>' +
+      '      <div class="lb-preview lb-body" id="lb-d-preview" role="tabpanel" aria-labelledby="lb-d-tab-preview" hidden></div>' +
+      '    </div>' +
+      '  </div>' +
       '  <div class="lb-auth" id="lb-d-auth">' +
       '    <label class="lb-field">글쓰기 비밀번호<input id="lb-d-pw" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="관리자 비밀번호"></label>' +
       '    <p class="lb-hint">한 번 확인하면 이 브라우저에서는 다시 입력하지 않아도 됩니다. <button class="lb-linkbtn" type="button" id="lb-d-pwshow" style="border:0;background:none;padding:0;font:inherit;color:#0b5a4a;cursor:pointer;text-decoration:underline">입력값 보기</button></p>' +
@@ -363,6 +569,23 @@
       this.textContent = i.type === "password" ? "입력값 보기" : "가리기";
     };
     $("#lb-d-pwok", dlg).onclick = function () { changePassword(dlg); };
+    $$("[data-lb-fmt]", dlg).forEach(function (b) {
+      b.onmousedown = function (e) { e.preventDefault(); };  /* 누를 때 본문 선택이 풀리지 않게 */
+      b.onclick = function () { applyFormat(dlg, b.getAttribute("data-lb-fmt")); };
+    });
+    $$("[data-lb-view]", dlg).forEach(function (b) {
+      b.onclick = function () { setBodyView(dlg, b.getAttribute("data-lb-view")); };
+    });
+    $("#lb-d-body", dlg).addEventListener("input", function () {
+      var pv = $("#lb-d-preview", dlg);
+      if (pv && !pv.hidden) renderPreview(dlg);
+    });
+    $("#lb-d-body", dlg).addEventListener("keydown", function (e) {
+      if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+      var map = { b: "bold", i: "italic", u: "underline" };
+      var kind = map[(e.key || "").toLowerCase()];
+      if (kind) { e.preventDefault(); applyFormat(dlg, kind); }
+    });
     $("form", dlg).onsubmit = function (e) {
       e.preventDefault();
       savePost(dlg);
@@ -386,6 +609,7 @@
     $("#lb-d-pw", dlg).type = "password";
     var showBtn = $("#lb-d-pwshow", dlg);
     if (showBtn) showBtn.textContent = "입력값 보기";
+    setBodyView(dlg, "edit", true);
     $("#lb-d-save", dlg).disabled = false;
     if (typeof dlg.showModal === "function") { try { dlg.showModal(); } catch (e) { dlg.setAttribute("open", ""); } }
     else { dlg.setAttribute("open", ""); }
@@ -495,7 +719,7 @@
     initPost();
   }
 
-  window.LivingBoard = { init: init, openWrite: openWrite, initPost: initPost };
+  window.LivingBoard = { init: init, openWrite: openWrite, initPost: initPost, renderBody: renderBody };
   window.__initBoard = initBoard;
   window.__initPost = initPost;
 
