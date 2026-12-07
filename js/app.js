@@ -250,10 +250,16 @@
 
     if (!list.getAttribute("data-lb-loaded")) {
       list.setAttribute("data-lb-loaded", "1");
+      // 이미 정적 글로 옮긴 게시판 글은 서버 목록에서 빼서 두 번 보이지 않게 한다.
+      var builtIds = {};
+      Array.prototype.forEach.call(list.querySelectorAll("[data-post-id]"), function (r) {
+        builtIds[r.getAttribute("data-post-id")] = 1;
+      });
       rpc("living_list").then(function (rows) {
         if (rows && rows.length) {
           var frag = document.createDocumentFragment();
           rows.forEach(function (p) {
+            if (builtIds[p.id]) return;
             var li = document.createElement("li");
             li.className = "board-row";
             li.setAttribute("data-cat", p.category);
