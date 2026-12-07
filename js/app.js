@@ -271,8 +271,13 @@
   }
 
   function go(page) {
-    if (window.__PAGES) { location.hash = "#route=" + page; }
-    else { location.href = page; }
+    if (window.__PAGES) { location.hash = "#route=" + page; return; }
+    var a = document.createElement("a");
+    a.href = page;
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); }, 0);
   }
 
   /* ── 글쓰기 창 ── */
