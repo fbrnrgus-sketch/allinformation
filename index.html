@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>생활혜택 길라잡이 | 정부·지자체 지원금·생활 할인 글 목록</title>
+<title>생활혜택 게시판 | 정부·지자체 지원금·생활 할인 글 목록</title>
 <meta name="description" content="정부·지자체 지원금과 생활 할인을 제도 하나당 글 한 편으로 정리했습니다. 근로장려금, K-패스, 에너지바우처, 청년월세, 국민내일배움카드, 부모급여, 지역화폐, 통신·공과금 감면 등 31편.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://livingbenefits.pages.dev/">
@@ -13,12 +13,13 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6867588958672037" crossorigin="anonymous"></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="생활혜택 길라잡이">
-<meta property="og:title" content="생활혜택 길라잡이 | 정부·지자체 지원금·생활 할인 글 목록">
+<meta property="og:title" content="생활혜택 게시판 | 정부·지자체 지원금·생활 할인 글 목록">
 <meta property="og:description" content="정부·지자체 지원금과 생활 할인을 제도 하나당 글 한 편으로 정리했습니다. 근로장려금, K-패스, 에너지바우처, 청년월세, 국민내일배움카드, 부모급여, 지역화폐, 통신·공과금 감면 등 31편.">
 <meta property="og:url" content="https://livingbenefits.pages.dev/">
 <meta property="og:locale" content="ko_KR">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=20261207g">
+<link rel="stylesheet" href="css/style.css?v=20261207h">
+<script defer src="js/app.js?v=20261207h"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://livingbenefits.pages.dev/#website","url":"https://livingbenefits.pages.dev/","name":"생활혜택 길라잡이","description":"정부·지자체 지원금과 생활 할인을 제도 하나당 글 한 편으로 정리한 민간 정보 블로그입니다.","inLanguage":"ko-KR","publisher":{"@type":"Organization","name":"생활혜택 길라잡이","url":"https://livingbenefits.pages.dev/"}}</script>
 </head>
 <body>
@@ -27,315 +28,214 @@
   <div class="wrap">
     <a class="brand" href="index.html">생활혜택 길라잡이</a>
     <nav class="nav" aria-label="주요 메뉴">
-      <a href="index.html" aria-current="page">글 목록</a>
+      <a href="index.html" aria-current="page">게시판</a>
       <a href="eligibility.html">맞춤 혜택 찾기</a>
-      <a href="index.html?cat=지원금#finder">지원금</a>
-      <a href="index.html?cat=할인#finder">할인·감면</a>
-      <a href="k-pass-calculator.html">교통비 계산기</a>
-      <a href="about.html">사이트 소개</a>
+      <a href="k-pass-calculator.html">K-패스 계산기</a>
     </nav>
+    <button class="btn write-open" type="button" data-lb-write>+ 글쓰기</button>
   </div>
 </header>
 <main id="main">
-  <section class="blog-hero">
-    <div class="wrap">
-      <p class="kicker">정부·지자체 공개자료를 제도별로 정리 · 2026년 12월 7일 확인</p>
-      <h1>생활지원금과 생활 할인,<br>한 제도씩 자세히</h1>
-      <p class="lead">근로장려금부터 K-패스, 에너지바우처, 청년월세, 부모급여, 지역화폐까지. 글 하나에 제도 하나만 담아 자격·금액·신청 방법을 끝까지 읽을 수 있게 정리했습니다.</p>
-      <p class="hero-meta">31편의 글 · 지원금 20편 · 할인·감면 11편</p>
-    </div>
-  </section>
-
   <div class="wrap">
-    <aside class="tool-card" id="elig-cta">
+    <div class="board-top">
       <div>
-        <h2><a href="eligibility.html">내 조건 맞춤 혜택 찾기</a></h2>
-        <p>나이·사는 곳·가구 상황·소득 수준을 고르면, 지금 신청 가능한 지원금·할인만 추려 보여 드립니다.</p>
+        <h1>생활혜택 게시판</h1>
+        <p class="board-intro">정부·지자체가 공개한 지원금과 생활 할인을 제도 하나당 한 편으로 정리합니다. 새 소식은 매일 아침 올라옵니다.</p>
       </div>
-      <a class="btn" href="eligibility.html">조건 넣어 보기</a>
-    </aside>
+      <p class="board-total" id="f-count" aria-live="polite">전체 31편 · 지원금 20 · 할인·감면 11</p>
+    </div>
 
-    <section id="finder" class="finder-bar">
-      <div class="finder-grid">
-        <div class="field">
-          <label for="f-q">검색어</label>
-          <input id="f-q" type="search" placeholder="월세·통신비·교통" autocomplete="off">
-        </div>
-        <div class="field">
-          <label for="f-age">연령대</label>
-          <select id="f-age">
-            <option>전체</option><option>청년</option><option>중장년</option><option>시니어</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="f-group">가구·상황</label>
-          <select id="f-group">
-            <option>전체</option><option>직장인</option><option>소상공인·자영업</option><option>육아·가족</option><option>주거·교통</option><option>구직·교육</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="f-region">지역</label>
-          <select id="f-region">
-            <option>전체</option><option>전국 공통</option><option>수도권·지자체</option>
-          </select>
-        </div>
+    <div class="board-bar">
+      <div class="tabs" role="tablist" aria-label="분류">
+        <button class="tab" type="button" role="tab" data-cat="전체" aria-selected="true">전체</button>
+        <button class="tab" type="button" role="tab" data-cat="지원금" aria-selected="false">지원금</button>
+        <button class="tab" type="button" role="tab" data-cat="할인" aria-selected="false">할인·감면</button>
       </div>
-      <div class="finder-foot">
-        <div class="chips" role="group" aria-label="분류">
-          <button class="chip" type="button" data-cat="전체" aria-pressed="true">전체</button>
-          <button class="chip" type="button" data-cat="지원금" aria-pressed="false">지원금</button>
-          <button class="chip" type="button" data-cat="할인" aria-pressed="false">할인·감면</button>
-        </div>
-        <div class="finder-count">
-          <span class="count" id="f-count" aria-live="polite">글 31편</span>
-          <button class="btn ghost" type="button" id="f-reset">초기화</button>
-        </div>
+      <div class="board-search">
+        <input id="f-q" type="search" placeholder="제목·키워드 검색" aria-label="글 검색" autocomplete="off">
       </div>
-    </section>
+    </div>
 
-    <section class="post-list" id="post-list" aria-label="글 목록">
-      <article class="post-item" data-cat="지원금" data-ages="전체" data-groups="직장인 소상공인·자영업 육아·가족" data-region="전국" data-keys="근로장려금 일하는 저소득 가구에 소득에 따라 3만~330만 원 환급 최대 330만 원 근로장려금 장려금 국세청 홈택스 환급 맞벌이 단독 홑벌이 5월 신청 반기">
-        <p class="post-meta"><span class="badge b-grant">지원금</span><time datetime="2026-12-07">2026.12.07</time></p>
-        <h2 class="post-title"><a href="post-earned-income-credit.html">근로장려금</a></h2>
-        <p class="post-sum">일하는 저소득 가구에 소득에 따라 3만~330만 원 환급</p>
-        <p class="post-amount">최대 330만 원</p>
-      </article>
-      <article class="post-item" data-cat="지원금" data-ages="전체" data-groups="육아·가족" data-region="전국" data-keys="자녀장려금 18세 미만 부양자녀가 있는 저소득 가구에 자녀 수만큼 지급 자녀 1명당 50~100만 원 자녀장려금 부양자녀 18세 미만 7000만원 아동 자녀세액공제">
-        <p class="post-meta"><span class="badge b-grant">지원금</span><time datetime="2026-12-07">2026.12.07</time></p>
-        <h2 class="post-title"><a href="post-child-tax-credit.html">자녀장려금</a></h2>
-        <p class="post-sum">18세 미만 부양자녀가 있는 저소득 가구에 자녀 수만큼 지급</p>
-        <p class="post-amount">자녀 1명당 50~100만 원</p>
-      </article>
-      <article class="post-item" data-cat="지원금" data-ages="전체" data-groups="공통" data-region="전국" data-keys="에너지바우처 수급 세대의 여름·겨울 냉난방비를 이용권으로 지원 최대 70만 1,300원 에너지바우처 냉방 난방 연료비 등유 LPG 복지로 행정복지센터 295200">
-        <p class="post-meta"><span class="badge b-grant">지원금</span><time datetime="2026-12-07">2026.12.07</time></p>
-        <h2 class="post-title"><a href="post-energy-voucher.html">에너지바우처</a></h2>
-        <p class="post-sum">수급 세대의 여름·겨울 냉난방비를 이용권으로 지원</p>
-        <p class="post-amount">최대 70만 1,300원</p>
-      </article>
-      <article class="post-item" data-cat="할인" data-ages="전체" data-groups="공통" data-region="전국" data-keys="전기요금 복지할인 수급자·차상위·장애인·유공자·다자녀 가구 전기요금 감면 월 최대 2만 원 전기요금 감면 복지할인 한전 한전ON 다자녀 대가족 출산 생명유지장치">
-        <p class="post-meta"><span class="badge b-discount">할인</span><time datetime="2026-12-07">2026.12.07</time></p>
-        <h2 class="post-title"><a href="post-electricity-discount.html">전기요금 복지할인</a></h2>
-        <p class="post-sum">수급자·차상위·장애인·유공자·다자녀 가구 전기요금 감면</p>
-        <p class="post-amount">월 최대 2만 원</p>
-      </article>
-      <article class="post-item" data-cat="할인" data-ages="전체" data-groups="공통" data-region="전국" data-keys="도시가스요금 경감 수급자·차상위·장애인·유공자·다자녀 가구 가스요금 경감 동절기 최대 14만 8,000원 도시가스 감면 난방비 가스요금 경감 다자녀 수급자 차상위 동절기">
-        <p class="post-meta"><span class="badge b-discount">할인</span><time datetime="2026-12-07">2026.12.07</time></p>
-        <h2 class="post-title"><a href="post-city-gas-discount.html">도시가스요금 경감</a></h2>
-        <p class="post-sum">수급자·차상위·장애인·유공자·다자녀 가구 가스요금 경감</p>
-        <p class="post-amount">동절기 최대 14만 8,000원</p>
-      </article>
-      <article class="post-item" data-cat="할인" data-ages="전체" data-groups="공통" data-region="지역" data-keys="수도요금 감면 수급자·장애인·유공자·다자녀 가구 상하수도 요금 감면 지자체별 월 2,000~13,000원 수도요금 상수도 하수도 감면 아리수 다자녀 주민센터 상수도사업소">
-        <p class="post-meta"><span class="badge b-discount">할인</span><time datetime="2026-12-07">2026.12.07</time></p>
-        <h2 class="post-title"><a href="post-water-bill-discount.html">수도요금 감면</a></h2>
-        <p class="post-sum">수급자·장애인·유공자·다자녀 가구 상하수도 요금 감면</p>
-        <p class="post-amount">지자체별 월 2,000~13,000원</p>
-      </article>
-      <article class="post-item" data-cat="할인" data-ages="전체" data-groups="공통" data-region="전국" data-keys="통신비 요금감면 수급자·차상위·기초연금·장애인·유공자 통신요금 감면 월 최대 3만 3,500원 통신비 요금감면 이동전화 인터넷 ARS 1523 기초연금 장애인 수급자 차상위">
-        <p class="post-meta"><span class="badge b-discount">할인</span><time datetime="2026-12-07">2026.12.07</time></p>
-        <h2 class="post-title"><a href="post-telecom-discount.html">통신비 요금감면</a></h2>
-        <p class="post-sum">수급자·차상위·기초연금·장애인·유공자 통신요금 감면</p>
-        <p class="post-amount">월 최대 3만 3,500원</p>
-      </article>
-      <article class="post-item" data-cat="지원금" data-ages="청년 중장년 시니어" data-groups="주거·교통" data-region="전국" data-keys="K-패스(모두의카드) 월 15회 이상 대중교통 이용 시 정률·정액 중 유리한 방식으로 환급 교통비 20~53% 환급 K패스 케이패스 모두의카드 교통비 환급 대중교통 청년 어르신 15회">
-        <p class="post-meta"><span class="badge b-grant">지원금</span><time datetime="2026-12-07">2026.12.07</time></p>
-        <h2 class="post-title"><a href="post-k-pass.html">K-패스(모두의카드)</a></h2>
-        <p class="post-sum">월 15회 이상 대중교통 이용 시 정률·정액 중 유리한 방식으로 환급</p>
-        <p class="post-amount">교통비 20~53% 환급</p>
-      </article>
-      <article class="post-item" data-cat="지원금" data-ages="청년 중장년" data-groups="주거·교통" data-region="지역" data-keys="기후동행패스(서울) 서울시민에게 모두의카드 혜택에 서울 특화 혜택을 더함 서울 청년 만 39세까지 기후동행패스 기후동행카드 서울 지하철 청년 39세 30일권">
-        <p class="post-meta"><span class="badge b-grant">지원금</span><time datetime="2026-12-07">2026.12.07</time></p>
-        <h2 class="post-title"><a href="post-seoul-climate-pass.html">기후동행패스(서울)</a></h2>
-        <p class="post-sum">서울시민에게 모두의카드 혜택에 서울 특화 혜택을 더함</p>
-        <p class="post-amount">서울 청년 만 39세까지</p>
-      </article>
-      <article class="post-item" data-cat="지원금" data-ages="청년 중장년" data-groups="주거·교통" data-region="지역" data-keys="The 경기패스 경기도민에게 청년 연령 확대와 어린이·청소년 교통비 환급을 더함 청년 39세·어린이 100% 경기패스 더경기패스 경기도 청년 교통비 어린이 청소년 39세">
-        <p class="post-meta"><span class="badge b-grant">지원금</span><time datetime="2026-12-07">2026.12.07</time></p>
-        <h2 class="post-title"><a href="post-gyeonggi-pass.html">The 경기패스</a></h2>
-        <p class="post-sum">경기도민에게 청년 연령 확대와 어린이·청소년 교통비 환급을 더함</p>
-        <p class="post-amount">청년 39세·어린이 100%</p>
-      </article>
-      <article class="post-item" data-cat="지원금" data-ages="청년 중장년 시니어" data-groups="주거·교통" data-region="지역" data-keys="인천 i-패스 인천시민에게 청년 연령 확대와 출생가구 추가 환급을 더함 청년 39세·출생가구 70% 인천 아이패스 i-pass 차비드림 인천시민 교통비 청년 39세">
-        <p class="post-meta"><span class="badge b-grant">지원금</span><time datetime="2026-12-07">2026.12.07</time></p>
-        <h2 class="post-title"><a href="post-incheon-i-pass.html">인천 i-패스</a></h2>
-        <p class="post-sum">인천시민에게 청년 연령 확대와 출생가구 추가 환급을 더함</p>
-        <p class="post-amount">청년 39세·출생가구 70%</p>
-      </article>
-      <article class="post-item" data-cat="지원금" data-ages="청년" data-groups="주거·교통" data-region="전국" data-keys="청년월세 지원 부모와 따로 사는 무주택 청년에게 실제 월세 범위에서 지원 월 20만 원 × 최대 24회 청년월세 월세지원 무주택 독립거주 복지로 20만원 24개월">
-        <p class="post-meta"><span class="badge b-grant">지원금</span><time datetime="2026-12-07">2026.12.07</time></p>
-        <h2 class="post-title"><a href="post-youth-monthly-rent.html">청년월세 지원</a></h2>
-        <p class="post-sum">부모와 따로 사는 무주택 청년에게 실제 월세 범위에서 지원</p>
-        <p class="post-amount">월 20만 원 × 최대 24회</p>
-      </article>
-      <article class="post-item" data-cat="지원금" data-ages="청년" data-groups="직장인 소상공인·자영업 구직·교육" data-region="전국" data-keys="청년미래적금 월 최대 50만 원, 3년 만기 자산형성 상품 기여금 6~12% + 비과세 청년미래적금 청년도약계좌 적금 자산형성 정부기여금 서민금융진흥원">
-        <p class="post-meta"><span class="badge b-grant">지원금</span><time datetime="2026-12-07">2026.12.07</time></p>
-        <h2 class="post-title"><a href="post-youth-future-savings.html">청년미래적금</a></h2>
-        <p class="post-sum">월 최대 50만 원, 3년 만기 자산형성 상품</p>
-        <p class="post-amount">기여금 6~12% + 비과세</p>
-      </article>
-      <article class="post-item" data-cat="지원금" data-ages="청년 중장년" data-groups="주거·교통 육아·가족" data-region="전국" data-keys="신혼부부 전용 전세자금 혼인 7년 이내 무주택 신혼부부 전세자금, 연 1.9~3.3% 수도권 최대 2억 5,000만 원 신혼부부 전세자금 버팀목 대출 주택도시기금 기금e든든 전세">
-        <p class="post-meta"><span class="badge b-grant">지원금</span><time datetime="2026-12-07">2026.12.07</time></p>
-        <h2 class="post-title"><a href="post-newlywed-jeonse-loan.html">신혼부부 전용 전세자금</a></h2>
-        <p class="post-sum">혼인 7년 이내 무주택 신혼부부 전세자금, 연 1.9~3.3%</p>
-        <p class="post-amount">수도권 최대 2억 5,000만 원</p>
-      </article>
-      <article class="post-item" data-cat="지원금" data-ages="청년 중장년" data-groups="주거·교통 육아·가족" data-region="전국" data-keys="신생아 특례 버팀목대출 2년 내 출산 가구에 연 1.3~4.3% 전세자금, 특례 4년 최대 2억 4,000만 원 신생아 특례 버팀목 전세대출 출산 주택도시기금 1.3% 2.4억">
-        <p class="post-meta"><span class="badge b-grant">지원금</span><time datetime="2026-12-07">2026.12.07</time></p>
-        <h2 class="post-title"><a href="post-newborn-special-loan.html">신생아 특례 버팀목대출</a></h2>
-        <p class="post-sum">2년 내 출산 가구에 연 1.3~4.3% 전세자금, 특례 4년</p>
-        <p class="post-amount">최대 2억 4,000만 원</p>
-      </article>
-      <article class="post-item" data-cat="지원금" data-ages="전체" data-groups="구직·교육 직장인 소상공인·자영업" data-region="전국" data-keys="국민내일배움카드 직업훈련이 필요한 사람에게 훈련비의 45~100% 지원 5년 300만~500만 원 내일배움카드 국민내일배움카드 직업훈련 고용24 훈련장려금 300만원">
-        <p class="post-meta"><span class="badge b-grant">지원금</span><time datetime="2026-12-07">2026.12.07</time></p>
-        <h2 class="post-title"><a href="post-naeil-card.html">국민내일배움카드</a></h2>
-        <p class="post-sum">직업훈련이 필요한 사람에게 훈련비의 45~100% 지원</p>
-        <p class="post-amount">5년 300만~500만 원</p>
-      </article>
-      <article class="post-item" data-cat="지원금" data-ages="청년 중장년" data-groups="구직·교육" data-region="전국" data-keys="국민취업지원제도 저소득 구직자에게 구직촉진수당과 취업지원서비스를 제공 월 60만 원 × 6개월 국민취업지원제도 구직촉진수당 취업지원 고용24 고용센터 청년 60만원">
-        <p class="post-meta"><span class="badge b-grant">지원금</span><time datetime="2026-12-07">2026.12.07</time></p>
-        <h2 class="post-title"><a href="post-national-employment-support.html">국민취업지원제도</a></h2>
-        <p class="post-sum">저소득 구직자에게 구직촉진수당과 취업지원서비스를 제공</p>
-        <p class="post-amount">월 60만 원 × 6개월</p>
-      </article>
-      <article class="post-item" data-cat="지원금" data-ages="청년 중장년" data-groups="육아·가족" data-region="전국" data-keys="부모급여 2세 미만 아동을 키우는 가구에 매월 지급 0세 월 100만 원 부모급여 영아수당 0세 100만원 1세 50만원 육아 복지로">
-        <p class="post-meta"><span class="badge b-grant">지원금</span><time datetime="2026-12-07">2026.12.07</time></p>
-        <h2 class="post-title"><a href="post-parent-benefit.html">부모급여</a></h2>
-        <p class="post-sum">2세 미만 아동을 키우는 가구에 매월 지급</p>
-        <p class="post-amount">0세 월 100만 원</p>
-      </article>
-      <article class="post-item" data-cat="지원금" data-ages="청년 중장년" data-groups="육아·가족" data-region="전국" data-keys="아동수당 만 9세 미만 아동에게 매월 지급, 지역에 따라 추가 월 10만 원 아동수당 9세 미만 월 10만원 인구감소지역 비수도권 추가">
-        <p class="post-meta"><span class="badge b-grant">지원금</span><time datetime="2026-12-07">2026.12.07</time></p>
-        <h2 class="post-title"><a href="post-child-allowance.html">아동수당</a></h2>
-        <p class="post-sum">만 9세 미만 아동에게 매월 지급, 지역에 따라 추가</p>
-        <p class="post-amount">월 10만 원</p>
-      </article>
-      <article class="post-item" data-cat="지원금" data-ages="청년 중장년" data-groups="육아·가족" data-region="전국" data-keys="첫만남이용권 출생신고 아동에게 1회 지급, 둘째 이상은 300만 원 첫째 200만 원 첫만남이용권 출산 국민행복카드 200만원 300만원 아동">
-        <p class="post-meta"><span class="badge b-grant">지원금</span><time datetime="2026-12-07">2026.12.07</time></p>
-        <h2 class="post-title"><a href="post-first-meeting-voucher.html">첫만남이용권</a></h2>
-        <p class="post-sum">출생신고 아동에게 1회 지급, 둘째 이상은 300만 원</p>
-        <p class="post-amount">첫째 200만 원</p>
-      </article>
-      <article class="post-item" data-cat="지원금" data-ages="시니어" data-groups="공통" data-region="전국" data-keys="기초연금 만 65세 이상 소득 하위 70%에게 매월 지급 월 최대 34만 9,700원 기초연금 65세 노인 연금 선정기준액 부부 349700">
-        <p class="post-meta"><span class="badge b-grant">지원금</span><time datetime="2026-12-07">2026.12.07</time></p>
-        <h2 class="post-title"><a href="post-basic-pension.html">기초연금</a></h2>
-        <p class="post-sum">만 65세 이상 소득 하위 70%에게 매월 지급</p>
-        <p class="post-amount">월 최대 34만 9,700원</p>
-      </article>
-      <article class="post-item" data-cat="할인" data-ages="시니어" data-groups="주거·교통" data-region="전국" data-keys="어르신 지하철 무임 만 65세 이상 우대용 교통카드로 수도권 전철 무료 수도권 지하철 무료 지하철 무임 65세 어르신 우대용 교통카드 G-PASS 경로 모바일">
-        <p class="post-meta"><span class="badge b-discount">할인</span><time datetime="2026-12-07">2026.12.07</time></p>
-        <h2 class="post-title"><a href="post-senior-subway.html">어르신 지하철 무임</a></h2>
-        <p class="post-sum">만 65세 이상 우대용 교통카드로 수도권 전철 무료</p>
-        <p class="post-amount">수도권 지하철 무료</p>
-      </article>
-      <article class="post-item" data-cat="지원금" data-ages="전체" data-groups="공통" data-region="전국" data-keys="문화누리카드 수급자·차상위 가구의 문화·여행·체육 활동비 지원 연 15만 원 문화누리카드 문화예술 여행 체육 차상위 수급자 15만원">
-        <p class="post-meta"><span class="badge b-grant">지원금</span><time datetime="2026-12-07">2026.12.07</time></p>
-        <h2 class="post-title"><a href="post-culture-nuri-card.html">문화누리카드</a></h2>
-        <p class="post-sum">수급자·차상위 가구의 문화·여행·체육 활동비 지원</p>
-        <p class="post-amount">연 15만 원</p>
-      </article>
-      <article class="post-item" data-cat="할인" data-ages="전체" data-groups="공통 소상공인·자영업" data-region="지역" data-keys="지역사랑상품권(지역화폐) 지자체 지역화폐를 할인 구매·충전하면 5~15% 이익 5~15% 할인·캐시백 지역화폐 지역사랑상품권 서울Pay 인천e음 경기지역화폐 캐시백 할인">
-        <p class="post-meta"><span class="badge b-discount">할인</span><time datetime="2026-12-07">2026.12.07</time></p>
-        <h2 class="post-title"><a href="post-local-currency.html">지역사랑상품권(지역화폐)</a></h2>
-        <p class="post-sum">지자체 지역화폐를 할인 구매·충전하면 5~15% 이익</p>
-        <p class="post-amount">5~15% 할인·캐시백</p>
-      </article>
-      <article class="post-item" data-cat="할인" data-ages="전체" data-groups="공통 소상공인·자영업" data-region="전국" data-keys="온누리상품권 전통시장 가맹점에서 쓰는 상품권, 구매 시 할인 디지털 7%·지류 5% 온누리상품권 전통시장 디지털온누리 지류 할인 소득공제">
-        <p class="post-meta"><span class="badge b-discount">할인</span><time datetime="2026-12-07">2026.12.07</time></p>
-        <h2 class="post-title"><a href="post-onnuri-gift-certificate.html">온누리상품권</a></h2>
-        <p class="post-sum">전통시장 가맹점에서 쓰는 상품권, 구매 시 할인</p>
-        <p class="post-amount">디지털 7%·지류 5%</p>
-      </article>
-      <article class="post-item" data-cat="할인" data-ages="전체" data-groups="주거·교통" data-region="전국" data-keys="KTX·SRT 할인 나이·가구·자격에 따라 KTX 운임 할인, 중복 불가 최대 50% KTX SRT 할인 청소년 청년 경로 임산부 다자녀 기차누리 코레일">
-        <p class="post-meta"><span class="badge b-discount">할인</span><time datetime="2026-12-07">2026.12.07</time></p>
-        <h2 class="post-title"><a href="post-ktx-srt-discount.html">KTX·SRT 할인</a></h2>
-        <p class="post-sum">나이·가구·자격에 따라 KTX 운임 할인, 중복 불가</p>
-        <p class="post-amount">최대 50%</p>
-      </article>
-      <article class="post-item" data-cat="할인" data-ages="전체" data-groups="공통" data-region="전국" data-keys="문화가 있는 날 매주 수요일 문화시설 무료 개방과 공연·영화 할인 무료 입장·할인 문화가 있는 날 수요일 무료 궁궐 박물관 공연 할인 도서관">
-        <p class="post-meta"><span class="badge b-discount">할인</span><time datetime="2026-12-07">2026.12.07</time></p>
-        <h2 class="post-title"><a href="post-culture-day.html">문화가 있는 날</a></h2>
-        <p class="post-sum">매주 수요일 문화시설 무료 개방과 공연·영화 할인</p>
-        <p class="post-amount">무료 입장·할인</p>
-      </article>
-      <article class="post-item" data-cat="할인" data-ages="전체" data-groups="공통" data-region="전국" data-keys="궁궐·국립박물관 무료 나이·복장·자격에 따라 궁궐과 국립시설 무료 관람 입장료 0원 경복궁 창덕궁 덕수궁 종묘 무료 한복 국립중앙박물관 24세">
-        <p class="post-meta"><span class="badge b-discount">할인</span><time datetime="2026-12-07">2026.12.07</time></p>
-        <h2 class="post-title"><a href="post-palace-museum-free.html">궁궐·국립박물관 무료</a></h2>
-        <p class="post-sum">나이·복장·자격에 따라 궁궐과 국립시설 무료 관람</p>
-        <p class="post-amount">입장료 0원</p>
-      </article>
-      <article class="post-item" data-cat="할인" data-ages="전체" data-groups="육아·가족" data-region="전국" data-keys="다자녀 가구 할인 자녀 3명 이상 가구가 여러 분야에서 받는 할인 묶음 전기 30%·철도 50% 다자녀 세자녀 전기 가스 KTX 할인 다둥이 카드 국립수목원">
-        <p class="post-meta"><span class="badge b-discount">할인</span><time datetime="2026-12-07">2026.12.07</time></p>
-        <h2 class="post-title"><a href="post-multi-child-discount.html">다자녀 가구 할인</a></h2>
-        <p class="post-sum">자녀 3명 이상 가구가 여러 분야에서 받는 할인 묶음</p>
-        <p class="post-amount">전기 30%·철도 50%</p>
-      </article>
-      <article class="post-item" data-cat="지원금" data-ages="중장년 전체" data-groups="소상공인·자영업" data-region="전국" data-keys="소상공인 정책자금 소상공인시장진흥공단의 저리 시설·운전자금 융자 업체별 상이 소상공인 정책자금 소진공 융자 대출 자영업 시설자금 운전자금">
-        <p class="post-meta"><span class="badge b-grant">지원금</span><time datetime="2026-12-07">2026.12.07</time></p>
-        <h2 class="post-title"><a href="post-sme-policy-fund.html">소상공인 정책자금</a></h2>
-        <p class="post-sum">소상공인시장진흥공단의 저리 시설·운전자금 융자</p>
-        <p class="post-amount">업체별 상이</p>
-      </article>
-      <article class="post-item" data-cat="지원금" data-ages="중장년 전체" data-groups="소상공인·자영업" data-region="전국" data-keys="노란우산공제 소기업·소상공인의 폐업·노령 대비 공제, 세제 혜택 연 최대 500만 원 소득공제 노란우산공제 소상공인 소득공제 폐업 노령 중기중앙회">
-        <p class="post-meta"><span class="badge b-grant">지원금</span><time datetime="2026-12-07">2026.12.07</time></p>
-        <h2 class="post-title"><a href="post-yellow-umbrella.html">노란우산공제</a></h2>
-        <p class="post-sum">소기업·소상공인의 폐업·노령 대비 공제, 세제 혜택</p>
-        <p class="post-amount">연 최대 500만 원 소득공제</p>
-      </article>
-      <p class="empty" id="f-empty" hidden>조건에 맞는 글이 없습니다. 연령대나 상황을 ‘전체’로 바꾸거나 검색어를 줄여 보세요.</p>
-    </section>
+    <div class="board">
+      <div class="board-head" aria-hidden="true"><span>분류</span><span>제목</span><span>작성일</span></div>
+      <ul class="board-list" id="post-list" data-lb-board>
+        <li class="board-row" data-cat="지원금" data-keys="근로장려금 일하는 저소득 가구에 소득에 따라 3만~330만 원 환급 근로장려금 장려금 국세청 홈택스 환급 맞벌이 단독 홑벌이 5월 신청 반기" data-date="2026-12-07">
+          <a class="cat" href="index.html?cat=%EC%A7%80%EC%9B%90%EA%B8%88">지원금</a>
+          <a class="title" href="post-earned-income-credit.html">근로장려금</a>
+          <time datetime="2026-12-07">2026.12.07</time>
+        </li>
+        <li class="board-row" data-cat="지원금" data-keys="자녀장려금 18세 미만 부양자녀가 있는 저소득 가구에 자녀 수만큼 지급 자녀장려금 부양자녀 18세 미만 7000만원 아동 자녀세액공제" data-date="2026-12-07">
+          <a class="cat" href="index.html?cat=%EC%A7%80%EC%9B%90%EA%B8%88">지원금</a>
+          <a class="title" href="post-child-tax-credit.html">자녀장려금</a>
+          <time datetime="2026-12-07">2026.12.07</time>
+        </li>
+        <li class="board-row" data-cat="지원금" data-keys="에너지바우처 수급 세대의 여름·겨울 냉난방비를 이용권으로 지원 에너지바우처 냉방 난방 연료비 등유 LPG 복지로 행정복지센터 295200" data-date="2026-12-07">
+          <a class="cat" href="index.html?cat=%EC%A7%80%EC%9B%90%EA%B8%88">지원금</a>
+          <a class="title" href="post-energy-voucher.html">에너지바우처</a>
+          <time datetime="2026-12-07">2026.12.07</time>
+        </li>
+        <li class="board-row" data-cat="할인" data-keys="전기요금 복지할인 수급자·차상위·장애인·유공자·다자녀 가구 전기요금 감면 전기요금 감면 복지할인 한전 한전ON 다자녀 대가족 출산 생명유지장치" data-date="2026-12-07">
+          <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
+          <a class="title" href="post-electricity-discount.html">전기요금 복지할인</a>
+          <time datetime="2026-12-07">2026.12.07</time>
+        </li>
+        <li class="board-row" data-cat="할인" data-keys="도시가스요금 경감 수급자·차상위·장애인·유공자·다자녀 가구 가스요금 경감 도시가스 감면 난방비 가스요금 경감 다자녀 수급자 차상위 동절기" data-date="2026-12-07">
+          <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
+          <a class="title" href="post-city-gas-discount.html">도시가스요금 경감</a>
+          <time datetime="2026-12-07">2026.12.07</time>
+        </li>
+        <li class="board-row" data-cat="할인" data-keys="수도요금 감면 수급자·장애인·유공자·다자녀 가구 상하수도 요금 감면 수도요금 상수도 하수도 감면 아리수 다자녀 주민센터 상수도사업소" data-date="2026-12-07">
+          <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
+          <a class="title" href="post-water-bill-discount.html">수도요금 감면</a>
+          <time datetime="2026-12-07">2026.12.07</time>
+        </li>
+        <li class="board-row" data-cat="할인" data-keys="통신비 요금감면 수급자·차상위·기초연금·장애인·유공자 통신요금 감면 통신비 요금감면 이동전화 인터넷 ARS 1523 기초연금 장애인 수급자 차상위" data-date="2026-12-07">
+          <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
+          <a class="title" href="post-telecom-discount.html">통신비 요금감면</a>
+          <time datetime="2026-12-07">2026.12.07</time>
+        </li>
+        <li class="board-row" data-cat="지원금" data-keys="K-패스(모두의카드) 월 15회 이상 대중교통 이용 시 정률·정액 중 유리한 방식으로 환급 K패스 케이패스 모두의카드 교통비 환급 대중교통 청년 어르신 15회" data-date="2026-12-07">
+          <a class="cat" href="index.html?cat=%EC%A7%80%EC%9B%90%EA%B8%88">지원금</a>
+          <a class="title" href="post-k-pass.html">K-패스(모두의카드)</a>
+          <time datetime="2026-12-07">2026.12.07</time>
+        </li>
+        <li class="board-row" data-cat="지원금" data-keys="기후동행패스(서울) 서울시민에게 모두의카드 혜택에 서울 특화 혜택을 더함 기후동행패스 기후동행카드 서울 지하철 청년 39세 30일권" data-date="2026-12-07">
+          <a class="cat" href="index.html?cat=%EC%A7%80%EC%9B%90%EA%B8%88">지원금</a>
+          <a class="title" href="post-seoul-climate-pass.html">기후동행패스(서울)</a>
+          <time datetime="2026-12-07">2026.12.07</time>
+        </li>
+        <li class="board-row" data-cat="지원금" data-keys="The 경기패스 경기도민에게 청년 연령 확대와 어린이·청소년 교통비 환급을 더함 경기패스 더경기패스 경기도 청년 교통비 어린이 청소년 39세" data-date="2026-12-07">
+          <a class="cat" href="index.html?cat=%EC%A7%80%EC%9B%90%EA%B8%88">지원금</a>
+          <a class="title" href="post-gyeonggi-pass.html">The 경기패스</a>
+          <time datetime="2026-12-07">2026.12.07</time>
+        </li>
+        <li class="board-row" data-cat="지원금" data-keys="인천 i-패스 인천시민에게 청년 연령 확대와 출생가구 추가 환급을 더함 인천 아이패스 i-pass 차비드림 인천시민 교통비 청년 39세" data-date="2026-12-07">
+          <a class="cat" href="index.html?cat=%EC%A7%80%EC%9B%90%EA%B8%88">지원금</a>
+          <a class="title" href="post-incheon-i-pass.html">인천 i-패스</a>
+          <time datetime="2026-12-07">2026.12.07</time>
+        </li>
+        <li class="board-row" data-cat="지원금" data-keys="청년월세 지원 부모와 따로 사는 무주택 청년에게 실제 월세 범위에서 지원 청년월세 월세지원 무주택 독립거주 복지로 20만원 24개월" data-date="2026-12-07">
+          <a class="cat" href="index.html?cat=%EC%A7%80%EC%9B%90%EA%B8%88">지원금</a>
+          <a class="title" href="post-youth-monthly-rent.html">청년월세 지원</a>
+          <time datetime="2026-12-07">2026.12.07</time>
+        </li>
+        <li class="board-row" data-cat="지원금" data-keys="청년미래적금 월 최대 50만 원, 3년 만기 자산형성 상품 청년미래적금 청년도약계좌 적금 자산형성 정부기여금 서민금융진흥원" data-date="2026-12-07">
+          <a class="cat" href="index.html?cat=%EC%A7%80%EC%9B%90%EA%B8%88">지원금</a>
+          <a class="title" href="post-youth-future-savings.html">청년미래적금</a>
+          <time datetime="2026-12-07">2026.12.07</time>
+        </li>
+        <li class="board-row" data-cat="지원금" data-keys="신혼부부 전용 전세자금 혼인 7년 이내 무주택 신혼부부 전세자금, 연 1.9~3.3% 신혼부부 전세자금 버팀목 대출 주택도시기금 기금e든든 전세" data-date="2026-12-07">
+          <a class="cat" href="index.html?cat=%EC%A7%80%EC%9B%90%EA%B8%88">지원금</a>
+          <a class="title" href="post-newlywed-jeonse-loan.html">신혼부부 전용 전세자금</a>
+          <time datetime="2026-12-07">2026.12.07</time>
+        </li>
+        <li class="board-row" data-cat="지원금" data-keys="신생아 특례 버팀목대출 2년 내 출산 가구에 연 1.3~4.3% 전세자금, 특례 4년 신생아 특례 버팀목 전세대출 출산 주택도시기금 1.3% 2.4억" data-date="2026-12-07">
+          <a class="cat" href="index.html?cat=%EC%A7%80%EC%9B%90%EA%B8%88">지원금</a>
+          <a class="title" href="post-newborn-special-loan.html">신생아 특례 버팀목대출</a>
+          <time datetime="2026-12-07">2026.12.07</time>
+        </li>
+        <li class="board-row" data-cat="지원금" data-keys="국민내일배움카드 직업훈련이 필요한 사람에게 훈련비의 45~100% 지원 내일배움카드 국민내일배움카드 직업훈련 고용24 훈련장려금 300만원" data-date="2026-12-07">
+          <a class="cat" href="index.html?cat=%EC%A7%80%EC%9B%90%EA%B8%88">지원금</a>
+          <a class="title" href="post-naeil-card.html">국민내일배움카드</a>
+          <time datetime="2026-12-07">2026.12.07</time>
+        </li>
+        <li class="board-row" data-cat="지원금" data-keys="국민취업지원제도 저소득 구직자에게 구직촉진수당과 취업지원서비스를 제공 국민취업지원제도 구직촉진수당 취업지원 고용24 고용센터 청년 60만원" data-date="2026-12-07">
+          <a class="cat" href="index.html?cat=%EC%A7%80%EC%9B%90%EA%B8%88">지원금</a>
+          <a class="title" href="post-national-employment-support.html">국민취업지원제도</a>
+          <time datetime="2026-12-07">2026.12.07</time>
+        </li>
+        <li class="board-row" data-cat="지원금" data-keys="부모급여 2세 미만 아동을 키우는 가구에 매월 지급 부모급여 영아수당 0세 100만원 1세 50만원 육아 복지로" data-date="2026-12-07">
+          <a class="cat" href="index.html?cat=%EC%A7%80%EC%9B%90%EA%B8%88">지원금</a>
+          <a class="title" href="post-parent-benefit.html">부모급여</a>
+          <time datetime="2026-12-07">2026.12.07</time>
+        </li>
+        <li class="board-row" data-cat="지원금" data-keys="아동수당 만 9세 미만 아동에게 매월 지급, 지역에 따라 추가 아동수당 9세 미만 월 10만원 인구감소지역 비수도권 추가" data-date="2026-12-07">
+          <a class="cat" href="index.html?cat=%EC%A7%80%EC%9B%90%EA%B8%88">지원금</a>
+          <a class="title" href="post-child-allowance.html">아동수당</a>
+          <time datetime="2026-12-07">2026.12.07</time>
+        </li>
+        <li class="board-row" data-cat="지원금" data-keys="첫만남이용권 출생신고 아동에게 1회 지급, 둘째 이상은 300만 원 첫만남이용권 출산 국민행복카드 200만원 300만원 아동" data-date="2026-12-07">
+          <a class="cat" href="index.html?cat=%EC%A7%80%EC%9B%90%EA%B8%88">지원금</a>
+          <a class="title" href="post-first-meeting-voucher.html">첫만남이용권</a>
+          <time datetime="2026-12-07">2026.12.07</time>
+        </li>
+        <li class="board-row" data-cat="지원금" data-keys="기초연금 만 65세 이상 소득 하위 70%에게 매월 지급 기초연금 65세 노인 연금 선정기준액 부부 349700" data-date="2026-12-07">
+          <a class="cat" href="index.html?cat=%EC%A7%80%EC%9B%90%EA%B8%88">지원금</a>
+          <a class="title" href="post-basic-pension.html">기초연금</a>
+          <time datetime="2026-12-07">2026.12.07</time>
+        </li>
+        <li class="board-row" data-cat="할인" data-keys="어르신 지하철 무임 만 65세 이상 우대용 교통카드로 수도권 전철 무료 지하철 무임 65세 어르신 우대용 교통카드 G-PASS 경로 모바일" data-date="2026-12-07">
+          <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
+          <a class="title" href="post-senior-subway.html">어르신 지하철 무임</a>
+          <time datetime="2026-12-07">2026.12.07</time>
+        </li>
+        <li class="board-row" data-cat="지원금" data-keys="문화누리카드 수급자·차상위 가구의 문화·여행·체육 활동비 지원 문화누리카드 문화예술 여행 체육 차상위 수급자 15만원" data-date="2026-12-07">
+          <a class="cat" href="index.html?cat=%EC%A7%80%EC%9B%90%EA%B8%88">지원금</a>
+          <a class="title" href="post-culture-nuri-card.html">문화누리카드</a>
+          <time datetime="2026-12-07">2026.12.07</time>
+        </li>
+        <li class="board-row" data-cat="할인" data-keys="지역사랑상품권(지역화폐) 지자체 지역화폐를 할인 구매·충전하면 5~15% 이익 지역화폐 지역사랑상품권 서울Pay 인천e음 경기지역화폐 캐시백 할인" data-date="2026-12-07">
+          <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
+          <a class="title" href="post-local-currency.html">지역사랑상품권(지역화폐)</a>
+          <time datetime="2026-12-07">2026.12.07</time>
+        </li>
+        <li class="board-row" data-cat="할인" data-keys="온누리상품권 전통시장 가맹점에서 쓰는 상품권, 구매 시 할인 온누리상품권 전통시장 디지털온누리 지류 할인 소득공제" data-date="2026-12-07">
+          <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
+          <a class="title" href="post-onnuri-gift-certificate.html">온누리상품권</a>
+          <time datetime="2026-12-07">2026.12.07</time>
+        </li>
+        <li class="board-row" data-cat="할인" data-keys="KTX·SRT 할인 나이·가구·자격에 따라 KTX 운임 할인, 중복 불가 KTX SRT 할인 청소년 청년 경로 임산부 다자녀 기차누리 코레일" data-date="2026-12-07">
+          <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
+          <a class="title" href="post-ktx-srt-discount.html">KTX·SRT 할인</a>
+          <time datetime="2026-12-07">2026.12.07</time>
+        </li>
+        <li class="board-row" data-cat="할인" data-keys="문화가 있는 날 매주 수요일 문화시설 무료 개방과 공연·영화 할인 문화가 있는 날 수요일 무료 궁궐 박물관 공연 할인 도서관" data-date="2026-12-07">
+          <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
+          <a class="title" href="post-culture-day.html">문화가 있는 날</a>
+          <time datetime="2026-12-07">2026.12.07</time>
+        </li>
+        <li class="board-row" data-cat="할인" data-keys="궁궐·국립박물관 무료 나이·복장·자격에 따라 궁궐과 국립시설 무료 관람 경복궁 창덕궁 덕수궁 종묘 무료 한복 국립중앙박물관 24세" data-date="2026-12-07">
+          <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
+          <a class="title" href="post-palace-museum-free.html">궁궐·국립박물관 무료</a>
+          <time datetime="2026-12-07">2026.12.07</time>
+        </li>
+        <li class="board-row" data-cat="할인" data-keys="다자녀 가구 할인 자녀 3명 이상 가구가 여러 분야에서 받는 할인 묶음 다자녀 세자녀 전기 가스 KTX 할인 다둥이 카드 국립수목원" data-date="2026-12-07">
+          <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
+          <a class="title" href="post-multi-child-discount.html">다자녀 가구 할인</a>
+          <time datetime="2026-12-07">2026.12.07</time>
+        </li>
+        <li class="board-row" data-cat="지원금" data-keys="소상공인 정책자금 소상공인시장진흥공단의 저리 시설·운전자금 융자 소상공인 정책자금 소진공 융자 대출 자영업 시설자금 운전자금" data-date="2026-12-07">
+          <a class="cat" href="index.html?cat=%EC%A7%80%EC%9B%90%EA%B8%88">지원금</a>
+          <a class="title" href="post-sme-policy-fund.html">소상공인 정책자금</a>
+          <time datetime="2026-12-07">2026.12.07</time>
+        </li>
+        <li class="board-row" data-cat="지원금" data-keys="노란우산공제 소기업·소상공인의 폐업·노령 대비 공제, 세제 혜택 노란우산공제 소상공인 소득공제 폐업 노령 중기중앙회" data-date="2026-12-07">
+          <a class="cat" href="index.html?cat=%EC%A7%80%EC%9B%90%EA%B8%88">지원금</a>
+          <a class="title" href="post-yellow-umbrella.html">노란우산공제</a>
+          <time datetime="2026-12-07">2026.12.07</time>
+        </li>
+      </ul>
+      <p class="empty" id="f-empty" hidden>조건에 맞는 글이 없습니다. 분류를 ‘전체’로 바꾸거나 검색어를 줄여 보세요.</p>
+    </div>
 
-    <aside class="tool-card">
-      <div>
-        <h2><a href="k-pass-calculator.html">K-패스 교통비 계산기</a></h2>
-        <p>월 교통비와 이용자 유형을 넣으면 2026년 기준 예상 환급액을 계산해 드립니다.</p>
-      </div>
-      <a class="btn" href="k-pass-calculator.html">계산기 열기</a>
-    </aside>
-
-    <p class="notice">표시된 금액은 2026년 기준 대표 금액입니다. 실제 수급 여부와 금액은 소득·재산·가구 형태에 따라 달라지며, 각 글에서 자격 요건과 신청 방법을 확인할 수 있습니다.</p>
+    <p class="board-note">표시된 금액은 2026년 기준 대표 금액입니다. 실제 수급 여부와 금액은 소득·재산·가구 형태에 따라 달라지며, 각 글에서 자격 요건과 신청 방법을 확인할 수 있습니다.</p>
   </div>
 </main>
-<script src="js/app.js?v=20261207b"></script>
 <footer class="site-footer">
   <div class="wrap">
-    <div class="cols">
-      <div>
-        <h4>생활혜택 길라잡이</h4>
-        <p>정부·지자체가 공개한 생활지원금과 할인 정보를 제도 하나당 글 한 편으로 정리한 민간 정보 블로그입니다.</p>
-        <p>글마다 공식 자료를 확인한 날짜를 표시하고, 제도가 바뀌면 해당 글만 갱신합니다.</p>
-      </div>
-      <div>
-        <h4>지원금 글</h4>
-        <ul>
-          <li><a href="post-earned-income-credit.html">근로장려금</a></li>
-          <li><a href="post-child-tax-credit.html">자녀장려금</a></li>
-          <li><a href="post-energy-voucher.html">에너지바우처</a></li>
-          <li><a href="post-k-pass.html">K-패스(모두의카드)</a></li>
-          <li><a href="post-seoul-climate-pass.html">기후동행패스(서울)</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>할인·감면 글</h4>
-        <ul>
-          <li><a href="post-electricity-discount.html">전기요금 복지할인</a></li>
-          <li><a href="post-city-gas-discount.html">도시가스요금 경감</a></li>
-          <li><a href="post-water-bill-discount.html">수도요금 감면</a></li>
-          <li><a href="post-telecom-discount.html">통신비 요금감면</a></li>
-          <li><a href="post-senior-subway.html">어르신 지하철 무임</a></li>
-        </ul>
-        <h4 style="margin-top:18px">사이트 안내</h4>
-        <ul>
-          <li><a href="about.html">사이트 소개</a></li>
-          <li><a href="privacy.html">개인정보처리방침</a></li>
-          <li><a href="disclaimer.html">면책 고지</a></li>
-          <li><a href="eligibility.html">맞춤 혜택 찾기</a></li>
-          <li><a href="k-pass-calculator.html">교통비 계산기</a></li>
-        </ul>
-      </div>
+    <div class="foot-top">
+      <p class="foot-brand">생활혜택 길라잡이</p>
+      <nav class="foot-nav" aria-label="사이트 안내">
+        <a href="index.html">게시판</a>
+        <a href="eligibility.html">맞춤 혜택 찾기</a>
+        <a href="k-pass-calculator.html">K-패스 계산기</a>
+        <a href="about.html">사이트 소개</a>
+        <a href="privacy.html">개인정보처리방침</a>
+        <a href="disclaimer.html">면책 고지</a>
+      </nav>
     </div>
-    <div class="fine">
-      <p>본 사이트는 정부 또는 지방자치단체가 운영하는 공식 사이트가 아닙니다. 공개된 자료를 정리한 참고 정보이며, 지원 자격과 금액은 개인 상황과 해당 연도 기준에 따라 달라질 수 있습니다. 신청 전에 정부24(gov.kr), 복지로(bokjiro.go.kr), 고용24(work24.go.kr), 국세청 홈택스 또는 해당 지자체 공고에서 최종 확인하세요.</p>
-      <p>콘텐츠 최종 확인: 2026년 12월 7일 · 일부 페이지에는 Google AdSense 광고가 표시될 수 있습니다.</p>
-    </div>
+    <p class="fine">본 사이트는 정부 또는 지방자치단체가 운영하는 공식 사이트가 아닙니다. 공개된 자료를 정리한 참고 정보이며, 지원 자격과 금액은 개인 상황과 해당 연도 기준에 따라 달라질 수 있습니다. 신청 전에 정부24(gov.kr), 복지로(bokjiro.go.kr), 고용24(work24.go.kr), 국세청 홈택스 또는 해당 지자체 공고에서 최종 확인하세요.</p>
+    <p class="fine">콘텐츠 최종 확인: 2026년 12월 7일 · 일부 페이지에는 Google AdSense 광고가 표시될 수 있습니다.</p>
   </div>
 </footer>
 </body>
