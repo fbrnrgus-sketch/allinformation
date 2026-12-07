@@ -67,6 +67,8 @@
     return d.getFullYear() + "." + p(d.getMonth() + 1) + "." + p(d.getDate());
   }
 
+  function hrefFor(page) { return (window.__PAGES ? "#route=" : "") + page; }
+
   function param(name) {
     var m = (location.search || "").match(new RegExp("[?&]" + name + "=([^&]*)"));
     if (m) return decodeURIComponent(m[1]);
@@ -145,8 +147,8 @@
             li.setAttribute("data-keys", p.title + " " + p.summary);
             li.setAttribute("data-date", p.created_at);
             li.innerHTML =
-              '<a class="cat" href="index.html?cat=' + encodeURIComponent(p.category) + '">' + esc(catLabel(p.category)) + '</a>' +
-              '<a class="title" href="post.html?id=' + encodeURIComponent(p.id) + '">' + esc(p.title) + '</a>' +
+              '<a class="cat" href="' + esc(hrefFor("index.html?cat=" + encodeURIComponent(p.category))) + '">' + esc(catLabel(p.category)) + '</a>' +
+              '<a class="title" href="' + esc(hrefFor("post.html?id=" + encodeURIComponent(p.id))) + '">' + esc(p.title) + '</a>' +
               '<time datetime="' + esc(p.created_at) + '">' + fmtDate(p.created_at) + '</time>';
             frag.appendChild(li);
           });
