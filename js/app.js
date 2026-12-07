@@ -44,9 +44,20 @@
       '<div class="tags">' + tags + "</div></article>";
   }
 
+  function specificity(p) {
+    var s = 0;
+    if (els.age.value !== "전체" && p.a.indexOf(els.age.value) > -1) s += 2;
+    if (els.group.value !== "전체" && p.g.indexOf(els.group.value) > -1) s += 2;
+    if (els.region.value === "전국 공통" && p.r === "전국") s += 1;
+    if (els.region.value === "수도권·지자체" && p.r === "지역") s += 1;
+    return s;
+  }
+
   function render() {
     if (!els.results) return;
-    var list = PROGRAMS.filter(matches);
+    var list = PROGRAMS.filter(matches).sort(function (a, b) {
+      return specificity(b) - specificity(a);
+    });
     els.count.innerHTML = "조건에 맞는 제도 <b>" + list.length + "</b>건";
     els.results.innerHTML = list.length
       ? list.map(card).join("")
