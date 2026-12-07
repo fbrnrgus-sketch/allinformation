@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-패스 교통비 환급 계산기 2026 | 월 교통비로 예상 환급액 계산</title>
+<meta name="description" content="월 대중교통 이용금액과 이용자 유형을 넣으면 2026년 K-패스(모두의카드) 기준 예상 환급액을 계산합니다. 정률형·정액 일반형·정액 플러스형 중 가장 유리한 금액을 보여 줍니다.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://fbrnrgus-sketch.github.io/allinformation/k-pass-calculator.html">
+<meta name="theme-color" content="#12395f">
+<meta name="google-adsense-account" content="ca-pub-6867588958672037">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6867588958672037" crossorigin="anonymous"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="생활혜택 길라잡이">
+<meta property="og:title" content="K-패스 교통비 환급 계산기 2026 | 월 교통비로 예상 환급액 계산">
+<meta property="og:description" content="월 대중교통 이용금액과 이용자 유형을 넣으면 2026년 K-패스(모두의카드) 기준 예상 환급액을 계산합니다. 정률형·정액 일반형·정액 플러스형 중 가장 유리한 금액을 보여 줍니다.">
+<meta property="og:url" content="https://fbrnrgus-sketch.github.io/allinformation/k-pass-calculator.html">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark">혜택</span>생활혜택 길라잡이</a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html">글 목록</a>
+      <a href="index.html?cat=지원금#finder">지원금</a>
+      <a href="index.html?cat=할인#finder">할인·감면</a>
+      <a href="k-pass-calculator.html" aria-current="page">교통비 계산기</a>
+      <a href="about.html">사이트 소개</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <p class="breadcrumb"><a href="index.html">글 목록</a> › 교통비 계산기</p>
+    <article class="article">
+      <p class="post-cat"><span class="badge b-tool">도구</span></p>
+      <h1>K-패스 교통비 환급 계산기</h1>
+      <div class="meta">
+        <span>2026년 기준</span>
+        <span>최종 확인 2026년 12월 7일</span>
+      </div>
+      <p class="lead">한 달 대중교통 이용금액과 이용자 유형을 넣으면 K-패스(모두의카드) 예상 환급액을 계산합니다. 정률형과 정액형 세 가지를 모두 계산해 가장 유리한 금액을 보여 줍니다.</p>
+
+      <div class="calc">
+        <form id="c-form" onsubmit="return false">
+          <div class="row">
+            <div>
+              <label for="c-cost">한 달 대중교통 이용금액(원)</label>
+              <input id="c-cost" type="number" min="0" max="300000" step="1000" value="80000" inputmode="numeric">
+            </div>
+            <div>
+              <label for="c-trips">한 달 이용 횟수(통행 기준)</label>
+              <input id="c-trips" type="number" min="0" max="200" step="1" value="40" inputmode="numeric">
+            </div>
+          </div>
+          <input id="c-range" type="range" min="0" max="300000" step="5000" value="80000" aria-label="월 교통비 조절">
+          <div class="row">
+            <div>
+              <label for="c-type">이용자 유형</label>
+              <select id="c-type">
+                <option>일반</option>
+                <option>청년</option>
+                <option>어르신</option>
+                <option>2자녀</option>
+                <option>3자녀 이상</option>
+                <option>저소득</option>
+              </select>
+            </div>
+            <div>
+              <label for="c-region">거주 권역</label>
+              <select id="c-region">
+                <option>수도권</option>
+                <option>일반 지방권</option>
+                <option>우대지원지역</option>
+                <option>특별지원지역</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label style="display:flex;gap:8px;align-items:flex-start;font-weight:400">
+              <input type="checkbox" id="c-peak" style="width:auto;margin-top:5px">
+              <span>출퇴근 시차시간대(5:30~6:30, 9~10시, 16~17시, 19~20시) 이용 포함 — 2026년 12월 31일까지 환급률 +30%p</span>
+            </label>
+          </div>
+        </form>
+        <div class="calc-out" id="c-out" aria-live="polite"></div>
+      </div>
+
+      <h2 id="how">계산 방식</h2>
+      <p>K-패스는 매달 <strong>기본형(정률)</strong>, <strong>정액 일반형</strong>, <strong>정액 플러스형</strong>의 환급액을 모두 계산해 가장 큰 금액을 자동 적용합니다. 기본형은 이용금액에 환급률을 곱하고, 정액형은 기준금액을 넘는 금액을 전액 돌려줍니다.</p>
+      <div class="scroll-x">
+        <table class="tbl">
+          <caption>2026년 기본형 환급률</caption>
+          <thead><tr><th>유형</th><th>대상</th><th>환급률</th></tr></thead>
+          <tbody>
+            <tr><th>일반</th><td>만 35~64세</td><td class="num">20%</td></tr>
+            <tr><th>청년·어르신·2자녀</th><td>만 19~34세, 만 65세 이상, 미성년 자녀 둔 부모</td><td class="num">30%</td></tr>
+            <tr><th>3자녀 이상</th><td>미성년 자녀 셋 이상 부모</td><td class="num">50%</td></tr>
+            <tr><th>저소득</th><td>기초생활수급자·차상위계층</td><td class="num">53.3%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="scroll-x">
+        <table class="tbl">
+          <caption>정액형 기준금액(월, 일반형/플러스형)</caption>
+          <thead><tr><th>권역</th><th>일반</th><th>청년·어르신·2자녀</th><th>3자녀 이상·저소득</th></tr></thead>
+          <tbody>
+            <tr><th>수도권</th><td class="num">6만 2,000 / 10만</td><td class="num">5만 5,000 / 9만</td><td class="num">4만 5,000 / 8만</td></tr>
+            <tr><th>일반 지방권</th><td class="num">5만 5,000 / 9만 5,000</td><td class="num">5만 / 8만 5,000</td><td class="num">4만 / 7만 5,000</td></tr>
+            <tr><th>우대지원지역</th><td class="num">5만 / 9만</td><td class="num">4만 5,000 / 8만</td><td class="num">3만 5,000 / 7만</td></tr>
+            <tr><th>특별지원지역</th><td class="num">4만 5,000 / 8만 5,000</td><td class="num">4만 / 7만 5,000</td><td class="num">3만 / 6만 5,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>매월 1일부터 말일까지 <strong>15회 이상</strong> 이용해야 환급이 나오고, 가입 첫 달만 예외입니다. 계산 결과는 참고용이며 실제 환급액은 카드사 정산 결과에 따릅니다.</p>
+
+      <div class="related">
+        <a href="post-k-pass.html">K-패스(모두의카드)<span>환급률·15회 조건·가입 방법</span></a>
+        <a href="post-seoul-climate-pass.html">기후동행패스(서울)<span>서울 청년 만 39세</span></a>
+        <a href="post-ktx-srt-discount.html">KTX·SRT 할인<span>나이·가구별 최대 50%</span></a>
+      </div>
+
+      <p class="note info">이 계산기는 국토교통부·한국교통안전공단의 2026년 공개 자료를 기준으로 만들었습니다. 제도와 기준금액은 바뀔 수 있으니 신청 전 모두의카드 누리집에서 확인하세요.</p>
+    </article>
+  </div>
+</main>
+<script src="js/calculator.js"></script>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>생활혜택 길라잡이</h4>
+        <p>정부·지자체가 공개한 생활지원금과 할인 정보를 제도 하나당 글 한 편으로 정리한 민간 정보 블로그입니다.</p>
+        <p>글마다 공식 자료를 확인한 날짜를 표시하고, 제도가 바뀌면 해당 글만 갱신합니다.</p>
+      </div>
+      <div>
+        <h4>지원금 글</h4>
+        <ul>
+          <li><a href="post-earned-income-credit.html">근로장려금</a></li>
+          <li><a href="post-child-tax-credit.html">자녀장려금</a></li>
+          <li><a href="post-energy-voucher.html">에너지바우처</a></li>
+          <li><a href="post-electricity-discount.html">전기요금 복지할인</a></li>
+          <li><a href="post-city-gas-discount.html">도시가스요금 경감</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>할인·감면 글</h4>
+        <ul>
+          <li><a href="post-local-currency.html">지역사랑상품권(지역화폐)</a></li>
+          <li><a href="post-onnuri-gift-certificate.html">온누리상품권</a></li>
+          <li><a href="post-ktx-srt-discount.html">KTX·SRT 할인</a></li>
+          <li><a href="post-culture-day.html">문화가 있는 날</a></li>
+          <li><a href="post-palace-museum-free.html">궁궐·국립박물관 무료</a></li>
+        </ul>
+        <h4 style="margin-top:18px">사이트 안내</h4>
+        <ul>
+          <li><a href="about.html">사이트 소개</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+          <li><a href="disclaimer.html">면책 고지</a></li>
+          <li><a href="k-pass-calculator.html">교통비 계산기</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      <p>본 사이트는 정부 또는 지방자치단체가 운영하는 공식 사이트가 아닙니다. 공개된 자료를 정리한 참고 정보이며, 지원 자격과 금액은 개인 상황과 해당 연도 기준에 따라 달라질 수 있습니다. 신청 전에 정부24(gov.kr), 복지로(bokjiro.go.kr), 고용24(work24.go.kr), 국세청 홈택스 또는 해당 지자체 공고에서 최종 확인하세요.</p>
+      <p>콘텐츠 최종 확인: 2026년 12월 7일 · 일부 페이지에는 Google AdSense 광고가 표시될 수 있습니다.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
