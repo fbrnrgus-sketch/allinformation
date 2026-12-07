@@ -19,6 +19,10 @@
     });
   }
   function catLabel(c) { return c === "할인" ? "할인·감면" : c; }
+  function catClass(c) {
+    return c === "지원금" ? "b-grant" : (c === "정책홍보" ? "b-policy" : "b-discount");
+  }
+  var CATS = ["지원금", "할인", "정책홍보"];
 
   /* ── 서버 ── */
   /* 미니앱에서는 페이지가 바깥 네트워크에 닿지 못하므로, 같은 이름의 백엔드 라우트(api/…)로 보낸다. */
@@ -160,7 +164,7 @@
     }
 
     var initial = param("cat");
-    setCat(initial === "지원금" || initial === "할인" ? initial : "전체", false);
+    setCat(CATS.indexOf(initial) !== -1 ? initial : "전체", false);
 
     if (!list.getAttribute("data-lb-loaded")) {
       list.setAttribute("data-lb-loaded", "1");
@@ -219,7 +223,7 @@
     $("#lb-cat").textContent = cat;
     var badge = $("#lb-badge");
     badge.textContent = cat;
-    badge.className = "badge " + (p.category === "지원금" ? "b-grant" : "b-discount");
+    badge.className = "badge " + catClass(p.category);
     $("#lb-title").textContent = p.title;
     var d = $("#lb-date");
     d.textContent = fmtDate(p.created_at);
@@ -321,7 +325,7 @@
       '  <div class="lb-form-head"><h2 id="lb-d-head">글쓰기</h2>' +
       '    <button class="lb-x" type="button" data-lb-close aria-label="닫기">×</button></div>' +
       '  <div class="lb-row">' +
-      '    <label class="lb-field">말머리<select id="lb-d-cat"><option value="지원금">지원금</option><option value="할인">할인·감면</option></select></label>' +
+      '    <label class="lb-field">말머리<select id="lb-d-cat"><option value="지원금">지원금</option><option value="할인">할인·감면</option><option value="정책홍보">정책홍보</option></select></label>' +
       '    <label class="lb-field">공식 신청 링크 (선택)<input id="lb-d-link" type="url" placeholder="https://" autocomplete="off"></label>' +
       '  </div>' +
       '  <label class="lb-field">제목<input id="lb-d-title" type="text" maxlength="120" placeholder="예: 2027년 청년월세 신청 시작" required></label>' +

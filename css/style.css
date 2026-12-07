@@ -105,6 +105,8 @@ main{padding:0 0 64px}
 .post .post-cat{margin:0 0 10px}
 .badge{font-size:.74rem;font-weight:600;letter-spacing:.02em;color:var(--accent)}
 .b-grant,.b-discount,.b-tool{color:var(--accent)}
+/* 정책홍보: 같은 딥그린 계열을 얇은 테두리 알약으로 구분한다. */
+.b-policy{color:var(--accent-ink);background:var(--accent-soft);border:1px solid #cfe4dd;border-radius:999px;padding:1px 8px}
 .article .lead{margin:0 0 38px;padding:2px 0 2px 18px;border-left:2px solid var(--accent);font-size:1.05rem;line-height:1.8;color:var(--ink-2)}
 .article p{margin:0 0 17px;color:var(--body)}
 .article h2{margin:44px 0 14px;padding-top:22px;border-top:1px solid var(--line);font-size:1.22rem;line-height:1.5;letter-spacing:-.02em;font-weight:600;color:var(--ink);scroll-margin-top:80px}
