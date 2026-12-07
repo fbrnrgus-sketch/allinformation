@@ -11,6 +11,10 @@
   --accent:#0e6b58;
   --accent-ink:#0b5a4a;
   --accent-soft:#eef6f3;
+  /* 터치·클릭할 수 있는 제목·링크 표시용 */
+  --link:#0e6b58;
+  --link-deep:#0a5748;
+  --link-soft:#e8f3ef;
   --max:760px;
   --radius:6px;
 }
@@ -29,7 +33,7 @@ body{
   padding-bottom:env(safe-area-inset-bottom);
 }
 img{max-width:100%}
-a{color:inherit;text-decoration:none}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:rgba(14,107,88,.15)}
 a:hover{color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px}
 a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
 ::selection{background:#d9ece6}
@@ -42,9 +46,9 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,su
 .brand::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--accent);flex:0 0 7px}
 .brand:hover{color:var(--ink);text-decoration:none}
 .nav{display:flex;gap:2px;flex-wrap:wrap}
-.nav a{color:var(--ink-2);font-size:.86rem;padding:6px 10px;border-radius:4px;transition:color .15s}
-.nav a:hover{color:var(--accent-ink);text-decoration:none}
-.nav a[aria-current="page"]{color:var(--ink);font-weight:600}
+.nav a{color:var(--link);font-size:.86rem;padding:6px 10px;border-radius:4px;transition:color .15s,background-color .15s}
+.nav a:hover{color:var(--link-deep);background:var(--link-soft);text-decoration:none}
+.nav a[aria-current="page"]{color:var(--link-deep);background:var(--link-soft);font-weight:600}
 
 /* ── main / hero ── */
 main{padding:0 0 72px}
@@ -86,13 +90,18 @@ main{padding:0 0 72px}
 .badge{font-size:.74rem;font-weight:600;letter-spacing:.02em;color:var(--accent)}
 .b-grant,.b-discount,.b-tool{color:var(--accent)}
 .post-title{margin:8px 0 5px;font-size:1.2rem;line-height:1.45;letter-spacing:-.02em;font-weight:600}
-.post-title a{color:var(--ink)}
-.post-title a:hover{color:var(--ink);text-decoration:underline;text-decoration-color:#c7ccd3;text-underline-offset:4px}
+/* 목록의 글 제목 = 누를 수 있는 곳. 포인트 컬러 + 누르면 배경이 차오르는 표시 */
+.post-title a{color:var(--link);display:inline-block;margin:-3px -7px;padding:3px 7px;border-radius:4px;transition:color .15s,background-color .15s}
+.post-title a:hover{color:var(--link-deep);background:var(--link-soft);text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.post-title a:active{color:#fff;background:var(--link)}
 .post-sum{margin:0;color:var(--ink-2);font-size:.92rem;line-height:1.65}
 .post-amount{margin:8px 0 0;font-size:.78rem;font-weight:600;color:var(--accent-ink)}
 .empty{padding:44px 0;text-align:center;color:var(--muted);font-size:.9rem;border-bottom:1px solid var(--line)}
 .tool-card{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:24px 0;border-bottom:1px solid var(--line)}
-.tool-card h2{margin:0 0 3px;font-size:.98rem;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+.tool-card h2{margin:0 0 3px;font-size:.98rem;font-weight:600;color:var(--link);letter-spacing:-.01em}
+.tool-card h2 a{color:inherit;display:inline-block;padding:2px 0}
+.tool-card h2 a:hover{color:var(--link-deep);text-decoration:underline;text-decoration-color:currentColor;text-underline-offset:3px}
+.tool-card h2 a:active{color:#fff;background:var(--link);border-radius:3px}
 .tool-card p{margin:0;color:var(--muted);font-size:.85rem}
 .tool-card .btn{background:transparent;color:var(--accent-ink);border-color:transparent;padding-left:0;padding-right:0;font-size:.85rem}
 .tool-card .btn::after{content:" →"}
@@ -101,8 +110,8 @@ main{padding:0 0 72px}
 
 /* ── 글 본문 ── */
 .breadcrumb{margin:28px 0 26px;font-size:.76rem;color:var(--faint)}
-.breadcrumb a{color:var(--faint)}
-.breadcrumb a:hover{color:var(--ink)}
+.breadcrumb a{color:var(--link)}
+.breadcrumb a:hover{color:var(--link-deep);text-decoration:underline;text-decoration-color:currentColor}
 .article{padding:0}
 .article h1{margin:0 0 14px;font-size:1.95rem;line-height:1.38;letter-spacing:-.035em;font-weight:600;color:var(--ink)}
 .article .meta{display:flex;flex-wrap:wrap;gap:0;font-size:.76rem;color:var(--faint);margin:0 0 34px;font-variant-numeric:tabular-nums}
@@ -116,8 +125,8 @@ main{padding:0 0 72px}
 .article li{margin:6px 0;color:var(--body)}
 .article li::marker{color:#b6bcc5}
 .article strong{font-weight:600;color:var(--ink)}
-.article a{color:var(--ink);text-decoration:underline;text-decoration-color:#c7ccd3;text-underline-offset:2px}
-.article a:hover{color:var(--accent-ink);text-decoration-color:var(--accent)}
+.article a{color:var(--link-deep);text-decoration:underline;text-decoration-color:#a3cfc2;text-underline-offset:2px}
+.article a:hover{color:var(--accent);text-decoration-color:currentColor}
 
 .summary-box{margin:0 0 6px;padding:18px 0 20px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
 .summary-box h2{margin:0 0 14px;padding:0;border:0;font-size:.72rem;font-weight:600;letter-spacing:.1em;color:var(--accent)}
@@ -147,7 +156,9 @@ table.tbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:
 .faq{margin:8px 0 4px}
 .faq details{border-bottom:1px solid var(--line)}
 .faq details:first-child{border-top:1px solid var(--line)}
-.faq summary{cursor:pointer;padding:14px 0;font-weight:600;font-size:.95rem;color:var(--ink);list-style:none;line-height:1.6}
+.faq summary{cursor:pointer;padding:14px 0;font-weight:600;font-size:.95rem;color:var(--ink);list-style:none;line-height:1.6;transition:color .15s}
+.faq summary:hover{color:var(--link-deep)}
+.faq summary:active{color:var(--link-deep);background:var(--link-soft)}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::before{content:"Q.";margin-right:9px;font-weight:600;color:var(--accent);font-size:.82rem}
 .faq .a{padding:0 0 16px 26px;color:var(--ink-2);font-size:.92rem;line-height:1.75}
@@ -157,18 +168,21 @@ table.tbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:
 .links li{padding:12px 0;font-size:.92rem}
 .links li+li{border-top:1px solid var(--line)}
 .links li:first-child{padding-top:0}
-.links a{font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:#c7ccd3;text-underline-offset:3px}
-.links a:hover{color:var(--accent-ink);text-decoration-color:var(--accent)}
+.links a{font-weight:600;color:var(--link);text-decoration:underline;text-decoration-color:#a3cfc2;text-underline-offset:3px}
+.links a:hover{color:var(--link-deep);text-decoration-color:currentColor}
+.links a:active{color:#fff;background:var(--link);border-radius:3px}
 .links li span{display:block;margin-top:2px;color:var(--muted);font-size:.78rem}
 
 .pager{display:flex;justify-content:space-between;gap:20px;margin:52px 0 0;padding-top:20px;border-top:1px solid var(--line);font-size:.82rem}
-.pager .pg{display:block;max-width:48%;color:var(--ink);line-height:1.5}
+.pager .pg{display:block;max-width:48%;color:var(--link);line-height:1.5}
 .pager .pg span{display:block;font-size:.7rem;color:var(--faint);margin-bottom:4px;letter-spacing:.04em}
-.pager .pg:hover{color:var(--accent-ink);text-decoration:none}
-.pager .pg:hover span{color:var(--accent)}
+.pager .pg:hover{color:var(--link-deep);text-decoration:underline;text-decoration-color:currentColor;text-underline-offset:3px}
+.pager .pg:hover span{color:var(--link)}
+.pager .pg:active{color:#fff;background:var(--link);border-radius:4px}
 .pager .next{margin-left:auto;text-align:right}
-.backlink{display:inline-block;margin:34px 0 0;font-size:.85rem;font-weight:600;color:var(--accent-ink)}
-.backlink:hover{color:var(--ink)}
+.backlink{display:inline-block;margin:34px 0 0;font-size:.85rem;font-weight:600;color:var(--link)}
+.backlink:hover{color:var(--link-deep);text-decoration:underline;text-decoration-color:currentColor}
+.backlink:active{color:#fff;background:var(--link);border-radius:3px}
 
 .note{margin:30px 0 0;padding:16px 18px;background:#fafafa;border-left:2px solid #d1d5db;color:var(--muted);font-size:.82rem;line-height:1.75}
 .note.info{background:#fafafa;border-left-color:var(--accent)}
@@ -197,8 +211,8 @@ table.tbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:
 .site-footer .cols{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:32px}
 .site-footer h4{margin:0 0 10px;font-size:.72rem;font-weight:600;letter-spacing:.08em;color:var(--ink)}
 .site-footer p{margin:0 0 8px;line-height:1.7}
-.site-footer a{color:var(--muted)}
-.site-footer a:hover{color:var(--ink)}
+.site-footer a{color:var(--link)}
+.site-footer a:hover{color:var(--link-deep);text-decoration:underline;text-decoration-color:currentColor}
 .site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 .site-footer .fine{margin-top:30px;padding-top:18px;border-top:1px solid var(--line-soft);color:var(--faint);font-size:.72rem;line-height:1.75}
 .site-footer .fine p{margin:0 0 6px}
