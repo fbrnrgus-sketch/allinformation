@@ -332,12 +332,12 @@
       '  <label class="lb-field">요약<input id="lb-d-summary" type="text" maxlength="400" placeholder="목록과 글 첫머리에 보일 한두 문장" required></label>' +
       '  <label class="lb-field">본문<textarea id="lb-d-body" placeholder="줄을 바꿔 문단을 나눌 수 있습니다." required></textarea></label>' +
       '  <div class="lb-auth" id="lb-d-auth">' +
-      '    <label class="lb-field">글쓰기 비밀번호<input id="lb-d-pw" type="password" autocomplete="current-password" placeholder="관리자 비밀번호"></label>' +
-      '    <p class="lb-hint">한 번 확인하면 이 브라우저에서는 다시 입력하지 않아도 됩니다.</p>' +
+      '    <label class="lb-field">글쓰기 비밀번호<input id="lb-d-pw" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="관리자 비밀번호"></label>' +
+      '    <p class="lb-hint">한 번 확인하면 이 브라우저에서는 다시 입력하지 않아도 됩니다. <button class="lb-linkbtn" type="button" id="lb-d-pwshow" style="border:0;background:none;padding:0;font:inherit;color:#0b5a4a;cursor:pointer;text-decoration:underline">입력값 보기</button></p>' +
       '  </div>' +
       '  <div class="lb-auth" id="lb-d-pwchange" hidden>' +
-      '    <label class="lb-field">현재 비밀번호<input id="lb-d-old" type="password" autocomplete="current-password"></label>' +
-      '    <label class="lb-field">새 비밀번호 (8자 이상)<input id="lb-d-new" type="password" autocomplete="new-password"></label>' +
+      '    <label class="lb-field">현재 비밀번호<input id="lb-d-old" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false"></label>' +
+      '    <label class="lb-field">새 비밀번호 (8자 이상)<input id="lb-d-new" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false"></label>' +
       '    <p class="lb-hint"><button class="lb-linkbtn" type="button" id="lb-d-pwok" style="border:0;background:none;padding:0;font:inherit;color:#0b5a4a;cursor:pointer;text-decoration:underline">변경하기</button></p>' +
       '  </div>' +
       '  <p class="lb-msg" id="lb-d-msg" role="status" hidden></p>' +
@@ -356,6 +356,11 @@
       var box = $("#lb-d-pwchange", dlg);
       box.hidden = !box.hidden;
       if (!box.hidden) $("#lb-d-old", dlg).focus();
+    };
+    $("#lb-d-pwshow", dlg).onclick = function () {
+      var i = $("#lb-d-pw", dlg);
+      i.type = i.type === "password" ? "text" : "password";
+      this.textContent = i.type === "password" ? "입력값 보기" : "가리기";
     };
     $("#lb-d-pwok", dlg).onclick = function () { changePassword(dlg); };
     $("form", dlg).onsubmit = function (e) {
@@ -378,6 +383,9 @@
     $("#lb-d-pwchange", dlg).hidden = true;
     $("#lb-d-auth", dlg).hidden = !!getToken();
     if (!getToken()) $("#lb-d-pw", dlg).value = "";
+    $("#lb-d-pw", dlg).type = "password";
+    var showBtn = $("#lb-d-pwshow", dlg);
+    if (showBtn) showBtn.textContent = "입력값 보기";
     $("#lb-d-save", dlg).disabled = false;
     if (typeof dlg.showModal === "function") { try { dlg.showModal(); } catch (e) { dlg.setAttribute("open", ""); } }
     else { dlg.setAttribute("open", ""); }
@@ -404,7 +412,7 @@
     var summary = $("#lb-d-summary", dlg).value.trim();
     var body = $("#lb-d-body", dlg).value.trim();
     var link = $("#lb-d-link", dlg).value.trim();
-    var pw = $("#lb-d-pw", dlg).value;
+    var pw = $("#lb-d-pw", dlg).value.trim();   /* 휴대폰에서 앞뒤 공백이 붙는 경우를 걸러 낸다 */
 
     if (title.length < 2) return note(dlg, "제목을 입력해 주세요.");
     if (summary.length < 2) return note(dlg, "요약을 입력해 주세요.");
@@ -448,13 +456,15 @@
         $("#lb-d-auth", dlg).hidden = false;
         $("#lb-d-pw", dlg).focus();
       }
-      note(dlg, e.message || "저장하지 못했습니다.");
+      var m = e.message || "저장하지 못했습니다.";
+      if (/비밀번호가 올바르지 않습니다/.test(m)) m += " — 영문 소문자·숫자·하이픈을 그대로 입력해 주세요(자동 대문자·한글 전환·앞뒤 공백 주의).";
+      note(dlg, m);
     });
   }
 
   function changePassword(dlg) {
-    var oldp = $("#lb-d-old", dlg).value;
-    var np = $("#lb-d-new", dlg).value;
+    var oldp = $("#lb-d-old", dlg).value.trim();
+    var np = $("#lb-d-new", dlg).value.trim();
     if (np.length < 8) return note(dlg, "새 비밀번호는 8자 이상으로 정해 주세요.");
     rpc("living_change_pw", { p_old: oldp, p_new: np }).then(function (tok) {
       setToken(tok);
@@ -465,7 +475,9 @@
       $("#lb-d-auth", dlg).hidden = true;
       note(dlg, "비밀번호를 바꿨습니다. 이 브라우저는 계속 로그인 상태입니다.", true);
     }).catch(function (e) {
-      note(dlg, e.message);
+      var m = e.message || "바꾸지 못했습니다.";
+      if (/비밀번호가 올바르지 않습니다/.test(m)) m += " — 영문 소문자·숫자·하이픈을 그대로 입력해 주세요(자동 대문자·한글 전환·앞뒤 공백 주의).";
+      note(dlg, m);
     });
   }
 
