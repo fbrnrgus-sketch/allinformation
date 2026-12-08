@@ -584,7 +584,7 @@
     else ta.focus();
   }
 
-  /* 이미지 넣기 — prompt()는 미니앱 화면에서 뜨지 않으므로 페이지 안 입력창을 쓴다. */
+  /* 이미지 넣기 — 브라우저 기본 입력창은 미니앱 화면에 뜨지 않으므로 페이지 안 입력창을 띄운다. */
   function openImageBox(dlg) {
     var ta = $("#lb-d-body", dlg);
     if (!ta) return;
