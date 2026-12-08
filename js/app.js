@@ -12,9 +12,11 @@
   var TOKEN_KEY = "lb_write_token";
   var DRAFT_KEY = "lb_drafts_v1";   /* 임시저장 글 — 서버로 보내지 않는다 */
   var DRAFT_LIMIT = 30;             /* 보관하는 임시저장 글 최대 개수 */
-  var DRAFT_DELAY = 2000;           /* 입력이 멈춘 뒤 자동 저장까지 기다리는 시간(ms) */
+  /* 입력이 멈춘 뒤 자동 저장까지 기다리는 시간(ms).
+     미니앱은 저장값을 앱이 기기에 동기화하므로 조금 더 뜸하게 쓴다. */
+  var DRAFT_DELAY = window.__PAGES ? 4000 : 2000;
   var state = { cat: "전체", editing: null, post: null, bound: false,
-                draftId: null, draftSig: "", draftTimer: null };
+                draftId: null, draftSig: "", draftTimer: null, draftWarned: false };
 
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
@@ -614,9 +616,14 @@
     list.sort(function (a, b) { return String(b.savedAt).localeCompare(String(a.savedAt)); });
     if (list.length > DRAFT_LIMIT) list = list.slice(0, DRAFT_LIMIT);
     if (!draftsStore(list)) {
-      note(dlg, "이 브라우저에 임시저장하지 못했습니다. 저장 공간이나 사생활 보호 모드를 확인해 주세요(내용은 화면에 그대로 있습니다).");
+      /* 자동 저장이 실패할 때는 같은 안내를 반복하지 않고 한 번만 알린다. */
+      if (!auto || !state.draftWarned) {
+        note(dlg, "이 브라우저에 임시저장하지 못했습니다. 저장 공간이나 사생활 보호 모드를 확인해 주세요(내용은 화면에 그대로 있습니다).");
+        state.draftWarned = true;
+      }
       return false;
     }
+    state.draftWarned = false;
     state.draftId = entry.id;
     state.draftSig = sig;
     markSaved(dlg, at, auto);
