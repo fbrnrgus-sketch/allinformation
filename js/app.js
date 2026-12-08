@@ -2,6 +2,7 @@
    ① 목록: 분류 탭 · 제목 검색 · 서버에 저장된 내 글 합치기
    ② 글 보기: post.html?id=… (Supabase에서 불러옴)
    ③ 글쓰기·수정·삭제: 비밀번호 한 번 확인 후 토큰으로 처리
+   ④ 임시저장: 쓰던 글을 이 브라우저(localStorage lb_drafts_v1)에만 보관
    ※ 비밀번호는 파일에 넣지 않는다. 서버(Postgres 함수)에서만 확인한다. */
 (function () {
   "use strict";
@@ -9,7 +10,11 @@
   var SB_URL = "https://likxgtawtilzclfrbeeh.supabase.co";
   var SB_KEY = "sb_publishable_4soOUZujPow2OiIXdPB7yw_7JPjKoOd";
   var TOKEN_KEY = "lb_write_token";
-  var state = { cat: "전체", editing: null, post: null, bound: false };
+  var DRAFT_KEY = "lb_drafts_v1";   /* 임시저장 글 — 서버로 보내지 않는다 */
+  var DRAFT_LIMIT = 30;             /* 보관하는 임시저장 글 최대 개수 */
+  var DRAFT_DELAY = 2000;           /* 입력이 멈춘 뒤 자동 저장까지 기다리는 시간(ms) */
+  var state = { cat: "전체", editing: null, post: null, bound: false,
+                draftId: null, draftSig: "", draftTimer: null };
 
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
@@ -473,6 +478,230 @@
     setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); }, 0);
   }
 
+  /* ── 임시저장 ──
+     작성 중인 말머리·제목·요약·본문(이미지 링크 포함)·공식 링크를 이 브라우저의
+     localStorage(lb_drafts_v1)에만 보관한다. 서버로 보내지 않으므로 게시판 목록·
+     sitemap.xml·RSS에는 절대 오르지 않고, ‘저장’으로 발행해야만 공개된다.
+       · 입력이 2초쯤 멈추면 자동 저장(같은 임시저장본을 덮어쓴다)
+       · ‘임시저장’ 버튼으로 바로 저장, 목록에서 ‘이어쓰기’/‘삭제’
+       · 발행에 성공하면 그 임시저장본은 목록에서 지운다
+       · 새로고침·창 닫기 후에도 남는다(같은 브라우저·같은 주소에서만) */
+  function newDraftId() {
+    return "d" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  }
+
+  function draftsLoad() {
+    try {
+      var raw = window.localStorage ? localStorage.getItem(DRAFT_KEY) : "";
+      var list = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(list)) return [];
+      return list.filter(function (d) { return d && d.id && typeof d.title === "string"; });
+    } catch (e) { return []; }
+  }
+
+  function draftsStore(list) {
+    try {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(list));
+      return true;
+    } catch (e) { return false; }   /* 사생활 보호 모드·저장 공간 부족 */
+  }
+
+  function formData(dlg) {
+    return {
+      cat: $("#lb-d-cat", dlg).value,
+      title: $("#lb-d-title", dlg).value,
+      summary: $("#lb-d-summary", dlg).value,
+      body: $("#lb-d-body", dlg).value,
+      link: $("#lb-d-link", dlg).value
+    };
+  }
+
+  function formSig(d) { return [d.cat, d.title, d.summary, d.body, d.link].join("\u0001"); }
+
+  function formHasContent(d) {
+    return (d.title.trim().length + d.summary.trim().length + d.body.trim().length) >= 2;
+  }
+
+  function draftTime(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return "";
+    var p = function (n) { return (n < 10 ? "0" : "") + n; };
+    return fmtDate(iso) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+  }
+
+  function draftMeta(d) {
+    var bits = [draftTime(d.savedAt), catLabel(d.cat || "지원금")];
+    var s = String(d.summary || d.body || "").replace(/\s+/g, " ").trim();
+    if (s) bits.push(s.length > 30 ? s.slice(0, 30) + "…" : s);
+    return bits.join(" · ");
+  }
+
+  function markSaved(dlg, iso, auto) {
+    var el = $("#lb-d-saved", dlg);
+    if (!el) return;
+    el.textContent = iso ? (auto ? "자동 저장 " : "임시저장 ") + draftTime(iso).slice(11) : "";
+  }
+
+  function setDraftPanel(dlg, open) {
+    var box = $("#lb-d-drafts", dlg);
+    var btn = $("#lb-d-drafttoggle", dlg);
+    if (!box) return;
+    box.hidden = !open;
+    if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) renderDrafts(dlg);
+  }
+
+  function renderDrafts(dlg) {
+    var list = draftsLoad();
+    var ul = $("#lb-d-draftlist", dlg);
+    var count = $("#lb-d-draftcount", dlg);
+    var empty = $("#lb-d-drafts-empty", dlg);
+    if (count) count.textContent = String(list.length);
+    if (empty) empty.hidden = list.length > 0;
+    if (!ul) return;
+    ul.innerHTML = "";
+    list.forEach(function (d) {
+      var li = document.createElement("li");
+      li.className = "lb-draft";
+      li.setAttribute("data-draft-id", d.id);
+      li.innerHTML = '<button class="lb-draft-title" type="button" data-load>' +
+        esc(String(d.title || "").trim() || "(제목 없음)") + '</button>' +
+        '<p class="lb-draft-meta">' + esc(draftMeta(d)) + '</p>' +
+        '<div class="lb-draft-acts">' +
+        '<button class="btn ghost" type="button" data-load>이어쓰기</button>' +
+        '<button class="lb-linkbtn" type="button" data-del>삭제</button>' +
+        '</div>';
+      $$("[data-load]", li).forEach(function (b) {
+        b.onclick = function () { tryLoadDraft(dlg, d.id); };
+      });
+      $("[data-del]", li).onclick = function () { removeDraft(dlg, d.id); };
+      ul.appendChild(li);
+    });
+  }
+
+  /* 저장: 현재 입력값을 임시저장본으로 남긴다(있으면 덮어쓰기). 성공하면 true. */
+  function saveDraft(dlg, auto) {
+    var data = formData(dlg);
+    var sig = formSig(data);
+    if (!formHasContent(data)) {
+      if (!auto) note(dlg, "제목이나 본문을 조금이라도 쓴 뒤에 임시저장할 수 있습니다.");
+      return false;
+    }
+    if (auto && state.draftId && sig === state.draftSig) return true;   /* 바뀐 내용 없음 */
+    var list = draftsLoad();
+    var at = new Date().toISOString();
+    var entry = null;
+    for (var i = 0; i < list.length; i++) {
+      if (state.draftId && list[i].id === state.draftId) { entry = list[i]; break; }
+    }
+    if (entry) {
+      entry.savedAt = at;
+      entry.cat = data.cat;
+      entry.title = data.title;
+      entry.summary = data.summary;
+      entry.body = data.body;
+      entry.link = data.link;
+      entry.editingId = state.editing ? state.editing.id : null;
+    } else {
+      entry = {
+        id: newDraftId(), savedAt: at,
+        cat: data.cat, title: data.title, summary: data.summary,
+        body: data.body, link: data.link,
+        editingId: state.editing ? state.editing.id : null
+      };
+      list.unshift(entry);
+    }
+    list.sort(function (a, b) { return String(b.savedAt).localeCompare(String(a.savedAt)); });
+    if (list.length > DRAFT_LIMIT) list = list.slice(0, DRAFT_LIMIT);
+    if (!draftsStore(list)) {
+      note(dlg, "이 브라우저에 임시저장하지 못했습니다. 저장 공간이나 사생활 보호 모드를 확인해 주세요(내용은 화면에 그대로 있습니다).");
+      return false;
+    }
+    state.draftId = entry.id;
+    state.draftSig = sig;
+    markSaved(dlg, at, auto);
+    renderDrafts(dlg);
+    return true;
+  }
+
+  function queueDraftSave(dlg) {
+    if (state.draftTimer) clearTimeout(state.draftTimer);
+    state.draftTimer = setTimeout(function () {
+      state.draftTimer = null;
+      if (!dlg.open && !dlg.hasAttribute("open")) return;
+      saveDraft(dlg, true);
+    }, DRAFT_DELAY);
+  }
+
+  /* 창을 닫기 직전 — 아직 저장하지 않은 마지막 글자까지 임시저장한다. */
+  function flushDraft(dlg) {
+    if (state.draftTimer) { clearTimeout(state.draftTimer); state.draftTimer = null; }
+    var data = formData(dlg);
+    if (formHasContent(data) && formSig(data) !== state.draftSig) saveDraft(dlg, true);
+  }
+
+  function tryLoadDraft(dlg, id) {
+    var cur = formData(dlg);
+    if (state.draftId !== id && formHasContent(cur) && formSig(cur) !== state.draftSig) {
+      askConfirm(dlg, "지금 쓰던 내용이 있습니다. 임시저장 글을 불러오면 지금 내용은 사라집니다.",
+        "불러오기", function () { loadDraft(dlg, id); });
+      return;
+    }
+    loadDraft(dlg, id);
+  }
+
+  function loadDraft(dlg, id) {
+    var list = draftsLoad();
+    var d = null;
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) d = list[i];
+    if (!d) { renderDrafts(dlg); return note(dlg, "임시저장 글을 찾을 수 없습니다."); }
+    $("#lb-d-cat", dlg).value = CATS.indexOf(d.cat) !== -1 ? d.cat : "지원금";
+    $("#lb-d-title", dlg).value = d.title || "";
+    $("#lb-d-summary", dlg).value = d.summary || "";
+    $("#lb-d-body", dlg).value = d.body || "";
+    $("#lb-d-link", dlg).value = d.link || "";
+    state.draftId = d.id;
+    state.draftSig = formSig(formData(dlg));
+    state.editing = d.editingId ? { id: d.editingId } : null;
+    $("#lb-d-head", dlg).textContent = d.editingId ? "글 수정 · 임시저장" : "글쓰기 · 임시저장";
+    setBodyView(dlg, "edit", true);
+    setDraftPanel(dlg, false);
+    markSaved(dlg, d.savedAt, false);
+    note(dlg, "임시저장 글을 불러왔습니다. 이어서 쓰고 ‘저장’을 누르면 발행됩니다.", true);
+    $("#lb-d-title", dlg).focus();
+  }
+
+  function removeDraft(dlg, id) {
+    askConfirm(dlg, "이 임시저장 글을 지울까요? 지운 글은 되돌릴 수 없습니다.", "지우기", function () {
+      if (!draftsStore(draftsLoad().filter(function (d) { return d.id !== id; }))) {
+        return note(dlg, "임시저장 글을 지우지 못했습니다. 저장 공간이나 사생활 보호 모드를 확인해 주세요.");
+      }
+      if (state.draftId === id) {
+        /* 화면 내용은 그대로 두되, 곧바로 같은 임시저장본이 다시 생기지 않게 한다. */
+        state.draftId = null;
+        state.draftSig = formSig(formData(dlg));
+        markSaved(dlg, "", true);
+      }
+      renderDrafts(dlg);
+      toast("임시저장 글을 지웠습니다.");
+    });
+  }
+
+  /* 확인 창 — 여는 창(글쓰기 dialog) 위에 붙여야 미니앱·모바일에서도 보인다. */
+  function askConfirm(host, text, okText, onOk) {
+    var box = document.createElement("div");
+    box.className = "lb-confirm";
+    box.innerHTML = '<div class="lb-confirm-box" role="alertdialog" aria-modal="true">' +
+      '<p>' + esc(text) + '</p>' +
+      '<div><button type="button" class="btn ghost" data-cancel>취소</button>' +
+      '<button type="button" class="btn lb-danger" data-ok>' + esc(okText || "확인") + '</button></div></div>';
+    (host && (host.open || host.hasAttribute("open")) ? host : document.body).appendChild(box);
+    function close() { if (box.parentNode) box.parentNode.removeChild(box); }
+    $("[data-cancel]", box).onclick = close;
+    box.addEventListener("click", function (e) { if (e.target === box) close(); });
+    $("[data-ok]", box).onclick = function () { close(); onOk(); };
+  }
+
   /* ── 글쓰기 창 ── */
   var FMT_LINE = {
     h2: { prefix: "## ", ph: "제목", re: /^##\s+/ },
@@ -579,6 +808,7 @@
         }
       }
     }
+    queueDraftSave(dlg);   /* 버튼으로 고친 본문도 자동 임시저장 대상 */
     var pv = $("#lb-d-preview", dlg);
     if (pv && !pv.hidden) renderPreview(dlg);
     else ta.focus();
@@ -649,6 +879,7 @@
     ta.value = before + pre + md + post + after;
     var caret = before.length + pre.length + md.length;
     setRange(ta, caret, caret);
+    queueDraftSave(dlg);   /* 이미지 줄을 넣은 본문도 자동 임시저장 대상 */
     var pv = $("#lb-d-preview", dlg);
     if (pv && !pv.hidden) renderPreview(dlg);
     else ta.focus();
@@ -663,7 +894,14 @@
     dlg.innerHTML = '' +
       '<form class="lb-form" method="dialog">' +
       '  <div class="lb-form-head"><h2 id="lb-d-head">글쓰기</h2>' +
-      '    <button class="lb-x" type="button" data-lb-close aria-label="닫기">×</button></div>' +
+      '    <div class="lb-form-head-acts">' +
+      '      <button class="lb-draft-toggle" type="button" id="lb-d-drafttoggle" aria-expanded="false" aria-controls="lb-d-drafts">임시저장 <span id="lb-d-draftcount">0</span></button>' +
+      '      <button class="lb-x" type="button" data-lb-close aria-label="닫기">×</button>' +
+      '    </div></div>' +
+      '  <div class="lb-drafts" id="lb-d-drafts" hidden>' +
+      '    <p class="lb-drafts-title">임시저장한 글 <span id="lb-d-drafts-empty">아직 없습니다. 아래 ‘임시저장’을 누르면 이 브라우저에 보관됩니다.</span></p>' +
+      '    <ul class="lb-draft-list" id="lb-d-draftlist"></ul>' +
+      '  </div>' +
       '  <div class="lb-row">' +
       '    <label class="lb-field">말머리<select id="lb-d-cat"><option value="지원금">지원금</option><option value="할인">할인·감면</option><option value="정책홍보">정책홍보</option></select></label>' +
       '    <label class="lb-field">공식 신청 링크 (선택)<input id="lb-d-link" type="url" placeholder="https://" autocomplete="off"></label>' +
@@ -707,15 +945,33 @@
       '  <p class="lb-msg" id="lb-d-msg" role="status" hidden></p>' +
       '  <div class="lb-form-foot">' +
       '    <button class="lb-linkbtn" type="button" id="lb-d-pwlink">비밀번호 변경</button>' +
-      '    <button class="btn ghost" type="button" data-lb-close>취소</button>' +
+      '    <span class="lb-saved" id="lb-d-saved" aria-live="polite"></span>' +
+      '    <button class="btn ghost" type="button" id="lb-d-draft">임시저장</button>' +
+      '    <button class="btn ghost" type="button" data-lb-close>닫기</button>' +
       '    <button class="btn" type="submit" id="lb-d-save">저장</button>' +
       '  </div>' +
       '</form>';
     document.body.appendChild(dlg);
 
     $$("[data-lb-close]", dlg).forEach(function (b) {
-      b.onclick = function () { closeDialog(dlg); };
+      b.onclick = function () { flushDraft(dlg); closeDialog(dlg); };
     });
+    /* Esc로 닫아도 마지막 입력까지 임시저장한다(showModal 기본 동작). */
+    dlg.addEventListener("cancel", function () { flushDraft(dlg); });
+    $("#lb-d-draft", dlg).onclick = function () {
+      if (saveDraft(dlg, false)) {
+        note(dlg, "임시저장했습니다. ‘글쓰기’를 다시 열면 위 ‘임시저장’ 목록에서 이어서 쓸 수 있습니다.", true);
+        setDraftPanel(dlg, true);
+      }
+    };
+    $("#lb-d-drafttoggle", dlg).onclick = function () {
+      setDraftPanel(dlg, $("#lb-d-drafts", dlg).hidden);
+    };
+    ["lb-d-title", "lb-d-summary", "lb-d-body", "lb-d-link"].forEach(function (id) {
+      var el = $("#" + id, dlg);
+      if (el) el.addEventListener("input", function () { queueDraftSave(dlg); });
+    });
+    $("#lb-d-cat", dlg).addEventListener("change", function () { queueDraftSave(dlg); });
     $("#lb-d-pwlink", dlg).onclick = function () {
       var box = $("#lb-d-pwchange", dlg);
       box.hidden = !box.hidden;
@@ -760,6 +1016,14 @@
     $("#lb-d-summary", dlg).value = post ? post.summary : "";
     $("#lb-d-body", dlg).value = post ? post.body : "";
     $("#lb-d-link", dlg).value = post && post.link ? post.link : "";
+    /* 새 글쓰기·수정을 열 때마다 임시저장 상태를 새로 잡는다. */
+    state.draftId = null;
+    state.draftSig = formSig(formData(dlg));
+    if (state.draftTimer) { clearTimeout(state.draftTimer); state.draftTimer = null; }
+    markSaved(dlg, "", true);
+    renderDrafts(dlg);
+    /* 임시저장한 글이 있으면 새 글 화면에서 목록을 먼저 보여 준다(이어쓰기·삭제). */
+    setDraftPanel(dlg, !post && draftsLoad().length > 0);
     $("#lb-d-msg", dlg).hidden = true;
     $("#lb-d-pwchange", dlg).hidden = true;
     $("#lb-d-auth", dlg).hidden = !!getToken();
@@ -819,6 +1083,15 @@
         p_link: link
       });
     }).then(function (id) {
+      /* 발행에 성공했으니 이 임시저장본은 목록에서 지운다(공개 글과 임시저장본이 겹치지 않게). */
+      if (state.draftId) {
+        draftsStore(draftsLoad().filter(function (d) { return d.id !== state.draftId; }));
+      }
+      state.draftId = null;
+      state.draftSig = "";
+      if (state.draftTimer) { clearTimeout(state.draftTimer); state.draftTimer = null; }
+      renderDrafts(dlg);
+      markSaved(dlg, "", true);
       note(dlg, "저장했습니다.", true);
       setTimeout(function () {
         closeDialog(dlg);

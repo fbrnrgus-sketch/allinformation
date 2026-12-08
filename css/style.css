@@ -306,6 +306,29 @@ table.tbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:
 .lb-msg.ok{color:var(--accent-ink)}
 .lb-msg[hidden]{display:none}
 
+/* 임시저장 목록·버튼 */
+.lb-form-head-acts{display:flex;align-items:center;gap:6px}
+.lb-draft-toggle{display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:.76rem;font-weight:600;line-height:1.2;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--accent-ink);cursor:pointer;white-space:nowrap}
+.lb-draft-toggle:hover{border-color:var(--accent);background:var(--accent-soft)}
+.lb-draft-toggle span{min-width:1.2em;padding:0 3px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink);font-variant-numeric:tabular-nums;text-align:center}
+.lb-draft-toggle[aria-expanded="true"]{background:var(--accent-soft);border-color:var(--accent)}
+.lb-drafts{border:1px solid var(--line);border-radius:8px;background:#fafcfb;padding:10px 11px}
+.lb-drafts[hidden]{display:none}
+.lb-drafts-title{margin:0 0 7px;font-size:.76rem;font-weight:700;letter-spacing:.01em;color:var(--ink-2)}
+.lb-drafts-title span{font-weight:400;color:var(--faint)}
+.lb-drafts-title span[hidden]{display:none}
+.lb-draft-list{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:min(190px,32vh);overflow:auto}
+.lb-draft{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 10px;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.lb-draft-title{grid-column:1;justify-self:start;max-width:100%;padding:0;border:0;background:none;font:inherit;font-size:.86rem;font-weight:600;line-height:1.45;color:var(--link);text-align:left;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-draft-title:hover{color:var(--link-deep);text-decoration:underline;text-underline-offset:3px}
+.lb-draft-meta{grid-column:1;margin:1px 0 0;font-size:.72rem;line-height:1.5;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-draft-acts{grid-column:2;grid-row:1 / span 2;display:flex;align-items:center;gap:3px}
+.lb-draft-acts .btn{padding:4px 10px;font-size:.74rem}
+.lb-draft-acts .lb-linkbtn{padding:4px 6px;border:0;background:none;font:inherit;font-size:.72rem;color:var(--muted);cursor:pointer}
+.lb-draft-acts .lb-linkbtn:hover{color:#b42318;text-decoration:underline}
+.lb-saved{font-size:.72rem;line-height:1.4;color:var(--muted);white-space:nowrap}
+.lb-form-foot .btn#lb-d-draft{margin-right:2px}
+
 /* 본문 서식 툴바·미리보기 */
 .lb-body-field{gap:7px}
 .lb-flabel{font-size:.76rem;font-weight:600;letter-spacing:.02em;color:var(--ink-2)}
