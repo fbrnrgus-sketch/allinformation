@@ -133,6 +133,15 @@ main{padding:0 0 64px}
 .lb-body ul{margin:0 0 16px;padding-left:20px}
 .lb-body ul li{margin:5px 0;color:var(--body)}
 .lb-body ul li::marker{color:#b6bcc5}
+/* 본문 이미지 — ![설명](주소) 또는 이미지 주소 한 줄 */
+.lb-body .lb-figure{margin:14px 0;text-align:center}
+.lb-body .lb-figure img.lb-img,.lb-body img.lb-img{display:block;max-width:100%;height:auto;margin:14px auto;border-radius:10px}
+.lb-body p img.lb-img{display:inline-block;margin:6px 0;vertical-align:middle}
+.lb-body .lb-figure figcaption{display:none;margin:0;padding:12px;border:1px dashed var(--line);border-radius:8px;background:#fafbfb;font-size:.82rem;line-height:1.6;font-weight:400;color:var(--muted);overflow-wrap:anywhere}
+.lb-body .lb-figure figcaption a{color:var(--accent-ink);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.lb-body .lb-figure-fail img.lb-img{display:none}
+.lb-body .lb-figure-fail figcaption{display:block}
+.lb-body a.lb-img-link{display:inline-block;padding:2px 0;color:var(--accent-ink);font-weight:600;text-decoration:underline;text-underline-offset:2px}
 .lb-link-wrap{margin:26px 0 0}
 .lb-link-wrap a{font-weight:600}
 .lb-owner{display:flex;gap:8px;margin:34px 0 0;padding-top:20px;border-top:1px solid var(--line)}
@@ -331,6 +340,11 @@ table.tbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:
 .lb-confirm-box div{display:flex;justify-content:flex-end;gap:8px}
 .lb-confirm-box .btn{padding:7px 14px}
 .lb-confirm-box .lb-danger{background:#b42318;border-color:#b42318;color:#fff}
+/* 이미지 넣기 입력창 */
+.lb-imgask .lb-confirm-box{width:min(420px,100%);display:grid;gap:11px}
+.lb-imgask .lb-confirm-box p{margin:0}
+.lb-imgask .lb-field{display:grid;gap:5px}
+.lb-imgask .lb-confirm-box > div:last-child{display:flex;justify-content:flex-end;gap:8px;margin-top:2px}
 .lb-toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:130;max-width:calc(100% - 40px);background:#1f2937;color:#fff;font-size:.82rem;line-height:1.5;padding:10px 14px;border-radius:8px;box-shadow:0 10px 30px rgba(17,24,39,.28)}
 
 /* ── footer ── */

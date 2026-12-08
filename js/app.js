@@ -24,6 +24,60 @@
   }
   var CATS = ["지원금", "할인", "정책홍보"];
 
+  /* ── 본문 이미지 ──
+     ![설명](https://…)  또는  이미지 주소만 있는 한 줄을 <img>로 그린다.
+     http(s):// 또는 / 로 시작하는 주소만 허용한다(javascript:·data: 차단).
+     src·alt는 esc()로 이스케이프하고, 그림을 못 불러오면 주소 링크로 바꾼다. */
+  var MD_IMG_RE = /!\[([^\]\n]*)\]\(([^)\s]+)\)/g;
+  var IMG_EXT_RE = /\.(?:jpe?g|png|webp|gif|avif|svg)$/i;
+
+  function isSafeUrl(url) {
+    return /^(?:https?:\/\/|\/(?!\/))/i.test(String(url || "")) && !/[\s"'<>\\]/.test(String(url || ""));
+  }
+
+  function looksLikeImageUrl(url) {
+    if (!isSafeUrl(url)) return false;
+    var path = String(url).split("#")[0].split("?")[0];
+    if (IMG_EXT_RE.test(path)) return true;
+    if (/^https?:\/\/(?:[a-z0-9-]+\.)*supabase\.co\/storage\//i.test(url)) return true;
+    if (/^https?:\/\/lh3\.googleusercontent\.com\//i.test(url)) return true;
+    if (/^https?:\/\/drive\.google\.com\/uc\?/i.test(url)) return true;
+    if (/^https?:\/\/(?:i\.)?imgur\.com\//i.test(url)) return true;
+    return false;
+  }
+
+  function imgTag(url, alt) {
+    return '<img class="lb-img" src="' + esc(url) + '" alt="' + esc(alt || "이미지") +
+      '" loading="lazy" decoding="async" referrerpolicy="no-referrer">';
+  }
+
+  function imgFigure(url, alt) {
+    var label = alt ? esc(alt) : "이미지";
+    return '<figure class="lb-figure">' + imgTag(url, alt) +
+      '<figcaption>이미지를 불러오지 못했습니다. <a href="' + esc(url) +
+      '" target="_blank" rel="noopener nofollow">' + label + ' 원본 열기</a></figcaption></figure>';
+  }
+
+  /* 그림을 못 불러오면 깨진 아이콘 대신 주소 링크로 바꾼다(캡처 단계에서 잡는다). */
+  document.addEventListener("error", function (e) {
+    var t = e.target;
+    if (!t || t.tagName !== "IMG" || !t.getAttribute("src")) return;
+    if (t.className.indexOf("lb-img") === -1) return;
+    var fig = t.parentNode;
+    if (fig && fig.className && fig.className.indexOf("lb-figure") !== -1) {
+      fig.className += " lb-figure-fail";
+      return;
+    }
+    var alt = t.getAttribute("alt");
+    var a = document.createElement("a");
+    a.className = "lb-img-link";
+    a.href = t.getAttribute("src");
+    a.target = "_blank";
+    a.rel = "noopener nofollow";
+    a.textContent = alt && alt !== "이미지" ? alt : "이미지 주소 열기";
+    if (t.parentNode) t.parentNode.replaceChild(a, t);
+  }, true);
+
   /* ── 본문 서식 ──
      글쓰기 창에서 넣는 서식 토큰만 HTML로 바꾼다.
        **굵게**  *기울기*  ++밑줄++(__밑줄__)  ==형광펜==
@@ -33,7 +87,14 @@
   var INLINE_RE = /\*\*([^*\n]+?)\*\*|\*([^*\n]+?)\*|\+\+([^+\n]+?)\+\+|__([^_\n]+?)__|==(.+?)==/g;
 
   function inlineFormat(text) {
-    var out = esc(text);
+    /* 문단 안의 ![설명](주소)는 먼저 떼어 두었다가 서식 처리가 끝난 뒤 되돌려 놓는다. */
+    var imgs = [];
+    var work = String(text == null ? "" : text).replace(MD_IMG_RE, function (m, alt, url) {
+      if (!looksLikeImageUrl(url)) return m;
+      imgs.push(imgTag(url, alt));
+      return "\u0000" + (imgs.length - 1) + "\u0000";
+    });
+    var out = esc(work);
     for (var pass = 0; pass < 4; pass++) {
       var next = out.replace(INLINE_RE, function (m, bold, italic, under1, under2, mark) {
         if (bold) return "<strong>" + bold + "</strong>";
@@ -45,6 +106,9 @@
       });
       if (next === out) break;
       out = next;
+    }
+    if (imgs.length) {
+      out = out.replace(/\u0000(\d+)\u0000/g, function (m, i) { return imgs[+i]; });
     }
     return out;
   }
@@ -97,6 +161,21 @@
           i++;
         }
         out.push("<ul>" + items.join("") + "</ul>");
+        continue;
+      }
+      /* 이미지 한 줄 — ![설명](주소) 또는 이미지 주소만 있는 줄은 그림으로 그린다. */
+      var mdImg = line.match(/^\s*!\[([^\]\n]*)\]\(([^)\s]+)\)\s*$/);
+      if (mdImg && looksLikeImageUrl(mdImg[2])) {
+        flush();
+        out.push(imgFigure(mdImg[2], mdImg[1]));
+        i++;
+        continue;
+      }
+      var bareUrl = line.match(/^\s*(\S+)\s*$/);
+      if (bareUrl && looksLikeImageUrl(bareUrl[1])) {
+        flush();
+        out.push(imgFigure(bareUrl[1], ""));
+        i++;
         continue;
       }
       para.push(line);
@@ -445,6 +524,7 @@
   function applyFormat(dlg, kind) {
     var ta = $("#lb-d-body", dlg);
     if (!ta) return;
+    if (kind === "image") { openImageBox(dlg); return; }
     setBodyView(dlg, "edit", true);
     var v = ta.value;
     var s = ta.selectionStart;
@@ -504,6 +584,76 @@
     else ta.focus();
   }
 
+  /* 이미지 넣기 — prompt()는 미니앱 화면에서 뜨지 않으므로 페이지 안 입력창을 쓴다. */
+  function openImageBox(dlg) {
+    var ta = $("#lb-d-body", dlg);
+    if (!ta) return;
+    var sel = ta.value.slice(ta.selectionStart, ta.selectionEnd).trim();
+    var box = document.createElement("div");
+    box.className = "lb-confirm lb-imgask";
+    box.innerHTML = '' +
+      '<div class="lb-confirm-box" role="dialog" aria-modal="true" aria-label="이미지 넣기">' +
+      '  <p><strong>이미지 넣기</strong><br><span>이미지 웹 주소를 붙여 넣으세요. 주소만 본문에 한 줄로 넣어도 그림으로 보입니다.</span></p>' +
+      '  <label class="lb-field">이미지 주소<input class="lb-imgask-url" type="url" inputmode="url" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="https://..."></label>' +
+      '  <label class="lb-field">설명 (선택)<input class="lb-imgask-alt" type="text" maxlength="120" placeholder="예: 청년월세 신청 안내"></label>' +
+      '  <p class="lb-msg lb-imgask-msg" role="status" hidden></p>' +
+      '  <div><button type="button" class="btn ghost" data-cancel>취소</button>' +
+      '  <button type="button" class="btn" data-ok>넣기</button></div>' +
+      '</div>';
+    dlg.appendChild(box);   /* 열려 있는 글쓰기 창(dialog) 위에 띄운다 */
+    var urlEl = $(".lb-imgask-url", box);
+    var altEl = $(".lb-imgask-alt", box);
+    if (sel && sel.length <= 120 && !/^https?:\/\//i.test(sel)) altEl.value = sel;
+
+    function close() { if (box.parentNode) box.parentNode.removeChild(box); }
+    function note2(text) {
+      var m = $(".lb-imgask-msg", box);
+      m.textContent = text;
+      m.hidden = false;
+    }
+    function submit() {
+      var url = (urlEl.value || "").trim();
+      if (!url) { note2("이미지 주소를 붙여 넣어 주세요."); urlEl.focus(); return; }
+      if (!isSafeUrl(url)) { note2("http:// 또는 https://로 시작하는 주소만 넣을 수 있습니다."); urlEl.focus(); return; }
+      var alt = (altEl.value || "").trim();
+      close();
+      insertImageMarkdown(dlg, url, alt);
+    }
+    $("[data-cancel]", box).onclick = close;
+    $("[data-ok]", box).onclick = submit;
+    box.addEventListener("click", function (e) { if (e.target === box) close(); });
+    box.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(); }
+      if (e.key === "Enter" && (e.target === urlEl || e.target === altEl)) {
+        e.preventDefault(); e.stopPropagation(); submit();
+      }
+    });
+    setTimeout(function () { urlEl.focus(); }, 30);
+  }
+
+  function insertImageMarkdown(dlg, url, alt) {
+    var ta = $("#lb-d-body", dlg);
+    if (!ta) return;
+    setBodyView(dlg, "edit", true);
+    var safeUrl = url.replace(/\s/g, "%20").replace(/\)/g, "%29").replace(/\(/g, "%28");
+    var safeAlt = (alt || "").replace(/[\[\]\n]/g, " ").replace(/\s+/g, " ").trim() || "이미지";
+    var md = "![" + safeAlt + "](" + safeUrl + ")";
+    var v = ta.value;
+    var s = ta.selectionStart;
+    var e = ta.selectionEnd;
+    var before = v.slice(0, s);
+    var after = v.slice(e);
+    /* 이미지가 문단 한가운데 붙지 않도록 앞뒤에 빈 줄을 둔다. */
+    var pre = !before ? "" : (/\n{2}$/.test(before) ? "" : (/\n$/.test(before) ? "\n" : "\n\n"));
+    var post = !after ? "" : (/^\n{2}/.test(after) ? "" : (/^\n/.test(after) ? "\n" : "\n\n"));
+    ta.value = before + pre + md + post + after;
+    var caret = before.length + pre.length + md.length;
+    setRange(ta, caret, caret);
+    var pv = $("#lb-d-preview", dlg);
+    if (pv && !pv.hidden) renderPreview(dlg);
+    else ta.focus();
+  }
+
   function ensureDialog() {
     var dlg = $("#lb-dialog");
     if (dlg) return dlg;
@@ -534,12 +684,14 @@
       '        <span class="lb-sep" aria-hidden="true"></span>' +
       '        <button type="button" class="lb-fmt" data-lb-fmt="quote" title="인용구 (> )">인용</button>' +
       '        <button type="button" class="lb-fmt" data-lb-fmt="list" title="글머리 목록 (- )">• 목록</button>' +
+      '        <span class="lb-sep" aria-hidden="true"></span>' +
+      '        <button type="button" class="lb-fmt" data-lb-fmt="image" title="이미지 넣기 (![설명](이미지 주소))">🖼️ 이미지</button>' +
       '      </div>' +
       '      <div class="lb-editor-tabs" role="tablist" aria-label="본문 보기">' +
       '        <button type="button" role="tab" id="lb-d-tab-edit" data-lb-view="edit" aria-selected="true" aria-controls="lb-d-body">편집</button>' +
       '        <button type="button" role="tab" id="lb-d-tab-preview" data-lb-view="preview" aria-selected="false" aria-controls="lb-d-preview">미리보기</button>' +
       '      </div>' +
-      '      <textarea id="lb-d-body" placeholder="줄을 바꿔 문단을 나눌 수 있습니다. 위 버튼으로 제목·굵게·형광펜을 넣어 보세요."></textarea>' +
+      '      <textarea id="lb-d-body" placeholder="줄을 바꿔 문단을 나눌 수 있습니다. 위 버튼으로 제목·굵게·형광펜·이미지를 넣어 보세요."></textarea>' +
       '      <div class="lb-preview lb-body" id="lb-d-preview" role="tabpanel" aria-labelledby="lb-d-tab-preview" hidden></div>' +
       '    </div>' +
       '  </div>' +
