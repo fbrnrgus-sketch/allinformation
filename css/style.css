@@ -141,6 +141,8 @@ main{padding:0 0 64px}
 .lb-body .lb-figure figcaption a{color:var(--accent-ink);font-weight:600;text-decoration:underline;text-underline-offset:2px}
 .lb-body .lb-figure-fail img.lb-img{display:none}
 .lb-body .lb-figure-fail figcaption{display:block}
+/* viewBox만 있고 크기가 없는 SVG는 컨테이너 폭까지 늘어나므로 아이콘 크기로 제한한다. */
+.lb-body img.lb-img[src$=".svg" i]{max-width:min(100%,420px)}
 .lb-body a.lb-img-link{display:inline-block;padding:2px 0;color:var(--accent-ink);font-weight:600;text-decoration:underline;text-underline-offset:2px}
 .lb-link-wrap{margin:26px 0 0}
 .lb-link-wrap a{font-weight:600}
