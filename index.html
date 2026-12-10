@@ -29,8 +29,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://livingbenefits.pages.dev/images/og/home.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=20261210b">
-<script defer src="js/app.js?v=20261210b"></script>
+<link rel="stylesheet" href="css/style.css?v=20261211a">
+<script defer src="js/app.js?v=20261211a"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://livingbenefits.pages.dev/#website","url":"https://livingbenefits.pages.dev/","name":"생활혜택 길라잡이","alternateName":"생활혜택 게시판","description":"정부·지자체 지원금과 생활 할인을 제도 하나당 글 한 편으로 정리한 민간 정보 블로그입니다.","inLanguage":"ko-KR","publisher":{"@id":"https://livingbenefits.pages.dev/#organization"}},{"@type":"Organization","@id":"https://livingbenefits.pages.dev/#organization","name":"생활혜택 길라잡이","url":"https://livingbenefits.pages.dev/","sameAs":["https://blog.naver.com/eagleforce","https://weeklyrecharge.tistory.com/","https://www.instagram.com/smileseven/"],"logo":{"@type":"ImageObject","@id":"https://livingbenefits.pages.dev/#logo","url":"https://livingbenefits.pages.dev/images/og/logo.png","width":512,"height":512,"caption":"생활혜택 길라잡이"}}]}</script>
 </head>
 <body>
@@ -446,6 +446,50 @@
     </div>
 
     <p class="board-note">표시된 금액은 2026년 기준 대표 금액입니다. 실제 수급 여부와 금액은 소득·재산·가구 형태에 따라 달라지며, 각 글에서 자격 요건과 신청 방법을 확인할 수 있습니다.</p>
+
+    <section class="admin-stats" data-lb-admin-stats hidden aria-labelledby="as-title">
+      <div class="as-head">
+        <div class="as-head-text">
+          <h2 id="as-title">방문 현황</h2>
+          <p class="as-sub">최근 14일 · 한국 시간 기준 · 관리자만 보입니다</p>
+        </div>
+        <button class="as-refresh" type="button" data-adm="refresh">새로고침</button>
+      </div>
+
+      <div class="as-kpis">
+        <div class="as-kpi is-main">
+          <span class="as-k">오늘 방문</span>
+          <b class="as-v" data-adm="today">—</b>
+          <span class="as-d" data-adm="today-d">어제 —</span>
+        </div>
+        <div class="as-kpi">
+          <span class="as-k">어제 대비</span>
+          <b class="as-v as-v-delta" data-adm="delta">—</b>
+          <span class="as-d" data-adm="delta-d">어제 —</span>
+        </div>
+        <div class="as-kpi">
+          <span class="as-k">최근 7일</span>
+          <b class="as-v" data-adm="last7">—</b>
+          <span class="as-d">하루 평균 <span data-adm="avg7">—</span></span>
+        </div>
+        <div class="as-kpi">
+          <span class="as-k">누적 방문</span>
+          <b class="as-v" data-adm="total">—</b>
+          <span class="as-d">전체 기간</span>
+        </div>
+        <div class="as-kpi">
+          <span class="as-k">전체 글</span>
+          <b class="as-v" data-adm="posts">74</b>
+          <span class="as-d">게시판 기준</span>
+        </div>
+      </div>
+
+      <figure class="as-chart-box">
+        <div class="as-chart" data-adm="chart" role="img"
+             aria-label="최근 14일 일별 방문 막대 그래프"></div>
+        <figcaption class="as-chart-cap">막대 위 숫자는 그날 페이지를 연 브라우저 수입니다(한국 날짜, 브라우저당 하루 1회).</figcaption>
+      </figure>
+    </section>
   </div>
 </main>
 <footer class="site-footer">
@@ -461,7 +505,11 @@
         <a href="disclaimer.html">면책 고지</a>
       </nav>
     </div>
-    <p class="foot-stats" data-lb-stats>오늘 방문 <b data-visit="today">—</b> · 누적 방문 <b data-visit="total">—</b> · 전체 글 <b data-visit="posts">74</b>편</p>
+    <div class="foot-stats" data-lb-stats role="group" aria-label="사이트 방문 통계">
+      <span class="stat-pill"><span class="stat-k">오늘 방문</span><b class="stat-v" data-visit="today">—</b></span>
+      <span class="stat-pill"><span class="stat-k">누적 방문</span><b class="stat-v" data-visit="total">—</b></span>
+      <span class="stat-pill"><span class="stat-k">전체 글</span><b class="stat-v" data-visit="posts">74</b><span class="stat-u">편</span></span>
+    </div>
     <p class="fine">본 사이트는 정부 또는 지방자치단체가 운영하는 공식 사이트가 아닙니다. 공개된 자료를 정리한 참고 정보이며, 지원 자격과 금액은 개인 상황과 해당 연도 기준에 따라 달라질 수 있습니다. 신청 전에 정부24(gov.kr), 복지로(bokjiro.go.kr), 고용24(work24.go.kr), 국세청 홈택스 또는 해당 지자체 공고에서 최종 확인하세요.</p>
     <p class="fine">콘텐츠 최종 확인: 2026년 12월 11일 · 일부 페이지에는 Google AdSense 광고가 표시될 수 있습니다.</p>
   </div>

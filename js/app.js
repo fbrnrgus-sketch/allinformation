@@ -254,9 +254,110 @@
     var t = getToken();
     if (!t) return;                                  /* 토큰 없음 → 계속 숨김 */
     rpc("living_me", { p_token: t }).then(function (ok) {
-      if (ok) showWriteUI();
+      if (ok) { showWriteUI(); loadAdminStats(); }
       else setToken("");
     }).catch(function () {});
+  }
+
+  /* ── 관리자 방문 현황 카드 ──
+     관리자 토큰이 확인된 브라우저에서만 카드를 보여 주고, 서버 함수
+     living_visit_admin_stats(토큰, 일수)로 최근 일별 방문을 받아 그린다.
+     토큰이 없거나 만료·무효면 카드는 계속 hidden이라 일반 방문자 화면과 같다. */
+  var ADMIN_DAYS = 14;
+
+  function adms(name) {
+    return $("[data-lb-admin-stats] [data-adm='" + name + "']");
+  }
+
+  function adminNum(n) {
+    return (typeof n === "number" && isFinite(n)) ? n.toLocaleString("ko-KR") : "—";
+  }
+
+  function paintAdminStats(data) {
+    var box = $("[data-lb-admin-stats]");
+    if (!box || !data || typeof data !== "object") return;
+    var today = +data.today || 0;
+    var yest = +data.yesterday || 0;
+    var last7 = +data.last7 || 0;
+    var total = +data.total || 0;
+    var posts = +data.posts || 0;
+    function set(k, v) { var el = adms(k); if (el) el.textContent = v; }
+
+    set("today", adminNum(today));
+    set("today-d", "어제 " + adminNum(yest));
+
+    var delta = adms("delta");
+    if (delta) {
+      var cls = "as-v as-v-delta";
+      var d = today - yest;
+      var txt;
+      if (!yest) {
+        txt = today > 0 ? "신규" : "—";
+        if (today > 0) cls += " up";
+      } else if (d > 0) {
+        txt = "▲ " + Math.round(d / yest * 100) + "%";
+        cls += " up";
+      } else if (d < 0) {
+        txt = "▼ " + Math.round(-d / yest * 100) + "%";
+        cls += " down";
+      } else {
+        txt = "±0%";
+      }
+      delta.className = cls;
+      delta.textContent = txt;
+    }
+    set("delta-d", "어제 " + adminNum(yest) + " → 오늘 " + adminNum(today));
+    set("last7", adminNum(last7));
+    set("avg7", (last7 / 7).toFixed(1).replace(/\.0$/, ""));
+    set("total", adminNum(total));
+    if (posts) set("posts", adminNum(posts));   /* 게시판 화면은 목록의 실제 편수로 다시 맞춘다 */
+
+    var daily = Array.isArray(data.daily) ? data.daily : [];
+    var chart = adms("chart");
+    if (chart && daily.length) {
+      var max = 1;
+      daily.forEach(function (d) { if ((+d.visits || 0) > max) max = +d.visits; });
+      chart.style.setProperty("--n", daily.length);
+      chart.innerHTML = daily.map(function (d, i) {
+        var v = +d.visits || 0;
+        var h = Math.max(2, Math.round(v / max * 100));
+        var parts = String(d.day || "").split("-");
+        var label = parts.length === 3 ? String(+parts[2]) : "";
+        var title = parts.length === 3
+          ? (+parts[1]) + "월 " + (+parts[2]) + "일 · " + v + "명"
+          : v + "명";
+        return '<div class="as-bar' + (i === daily.length - 1 ? " is-today" : "") + '"' +
+          ' title="' + esc(title) + '" style="--h:' + h + '%">' +
+          '<span class="as-bar-v">' + v + '</span>' +
+          '<span class="as-bar-track"><i></i></span>' +
+          '<span class="as-bar-l">' + esc(label) + '</span>' +
+          "</div>";
+      }).join("");
+      chart.setAttribute("aria-label", "최근 " + daily.length + "일 일별 방문 막대 그래프. 오늘 " +
+        today + "명, 어제 " + yest + "명, 최근 7일 " + last7 + "명, 누적 " + total + "명.");
+    }
+    box.setAttribute("data-adm-loaded", "1");
+  }
+
+  function loadAdminStats() {
+    var box = $("[data-lb-admin-stats]");
+    if (!box) return;
+    if (window.__PAGES) { box.hidden = true; return; }   /* 미니앱에는 통계 라우트가 없다 */
+    var t = getToken();
+    if (!t) { box.hidden = true; return; }
+    var btn = adms("refresh");
+    if (btn) btn.disabled = true;
+    rpc("living_visit_admin_stats", { p_token: t, p_days: ADMIN_DAYS }).then(function (data) {
+      if (!data || typeof data !== "object") { box.hidden = true; return; }
+      box.hidden = false;
+      box.removeAttribute("hidden");
+      paintAdminStats(data);
+    }).catch(function () {
+      /* 토큰이 만료·무효면 숨긴다. 이미 받아 둔 숫자가 있으면 그대로 남긴다. */
+      if (!box.getAttribute("data-adm-loaded")) box.hidden = true;
+    }).then(function () {
+      if (btn) btn.disabled = false;
+    });
   }
 
   function fmtDate(iso) {
@@ -304,9 +405,11 @@
           ? "전체 " + items.length + "편"
           : n + "편 / 전체 " + items.length + "편";
       }
-      /* 하단 통계의 글 수는 목록에 실제로 있는 글(정적 글 + 게시판 글, 중복 제외)을 따른다. */
+      /* 하단 통계·관리자 카드의 글 수는 목록에 실제로 있는 글(정적 글 + 게시판 글, 중복 제외)을 따른다. */
       var footPosts = $("[data-visit='posts']");
       if (footPosts) footPosts.textContent = items.length;
+      var admPosts = $("[data-lb-admin-stats] [data-adm='posts']");
+      if (admPosts) admPosts.textContent = items.length;
       if (empty) empty.hidden = n !== 0;
     }
 
@@ -1083,6 +1186,7 @@
     job.then(function (tok) {
       setToken(tok);
       showWriteUI();
+      loadAdminStats();
       return rpc("living_save", {
         p_token: tok,
         p_id: state.editing ? state.editing.id : null,
@@ -1134,6 +1238,7 @@
     rpc("living_change_pw", { p_old: oldp, p_new: np }).then(function (tok) {
       setToken(tok);
       showWriteUI();
+      loadAdminStats();
       $("#lb-d-old", dlg).value = "";
       $("#lb-d-new", dlg).value = "";
       $("#lb-d-pwchange", dlg).hidden = true;
@@ -1209,9 +1314,16 @@
     });
   }
 
+  function bindAdminStats() {
+    var btn = $("[data-lb-admin-stats] [data-adm='refresh']");
+    if (btn) btn.onclick = function () { loadAdminStats(); };
+    loadAdminStats();
+  }
+
   function init() {
     initAdminGate();
     bindWriteButtons();
+    bindAdminStats();
     initBoard();
     initPost();
     initFooterStats();
