@@ -310,7 +310,9 @@
     set("last7", adminNum(last7));
     set("avg7", (last7 / 7).toFixed(1).replace(/\.0$/, ""));
     set("total", adminNum(total));
-    if (posts) set("posts", adminNum(posts));   /* 게시판 화면은 목록의 실제 편수로 다시 맞춘다 */
+    /* 전체 글 수는 게시판 목록이 실제 편수로 다시 맞춘다(정적 글 + 게시판 글).
+       목록이 없는 화면에서만 서버 글 수를 쓴다. */
+    if (posts && !$("[data-lb-board]")) set("posts", adminNum(posts));
 
     var daily = Array.isArray(data.daily) ? data.daily : [];
     var chart = adms("chart");
