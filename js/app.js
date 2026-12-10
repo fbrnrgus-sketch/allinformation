@@ -328,9 +328,10 @@
         var title = parts.length === 3
           ? (+parts[1]) + "월 " + (+parts[2]) + "일 · " + v + "명"
           : v + "명";
-        return '<div class="as-bar' + (i === daily.length - 1 ? " is-today" : "") + '"' +
+        return '<div class="as-bar' + (i === daily.length - 1 ? " is-today" : "") +
+          (v === 0 ? " is-zero" : "") + '"' +
           ' title="' + esc(title) + '" style="--h:' + h + '%">' +
-          '<span class="as-bar-v">' + v + '</span>' +
+          '<span class="as-bar-v">' + (v === 0 ? "" : v) + '</span>' +
           '<span class="as-bar-track"><i></i></span>' +
           '<span class="as-bar-l">' + esc(label) + '</span>' +
           "</div>";
