@@ -304,6 +304,9 @@
           ? "전체 " + items.length + "편"
           : n + "편 / 전체 " + items.length + "편";
       }
+      /* 하단 통계의 글 수는 목록에 실제로 있는 글(정적 글 + 게시판 글, 중복 제외)을 따른다. */
+      var footPosts = $("[data-visit='posts']");
+      if (footPosts) footPosts.textContent = items.length;
       if (empty) empty.hidden = n !== 0;
     }
 
@@ -1143,6 +1146,62 @@
     });
   }
 
+  /* ── 하단 방문 통계 ──
+     footer의 한 줄: 오늘 방문 · 누적 방문 · 전체 글 N편.
+     - 브라우저(기기)마다 하루 한 번만 카운트한다(한국 시간 날짜 기준, localStorage).
+     - navigator.webdriver 등 자동화·봇은 카운트하지 않고 조회만 한다.
+     - 미니앱은 <main>만 담아 footer가 없고 바깥 서버에도 직접 닿지 못하므로 건너뛴다. */
+  var VISIT_KEY = "lb_visit_day_v1";   /* 마지막으로 카운트한 한국 날짜 YYYY-MM-DD */
+
+  function kstDay() {
+    var d = new Date(Date.now() + 9 * 3600 * 1000);
+    var p = function (n) { return (n < 10 ? "0" : "") + n; };
+    return d.getUTCFullYear() + "-" + p(d.getUTCMonth() + 1) + "-" + p(d.getUTCDate());
+  }
+
+  function isAutomated() {
+    try {
+      if (navigator.webdriver) return true;
+      var ua = navigator.userAgent || "";
+      return /bot|crawl|spider|slurp|bingpreview|headless|phantom|python-requests|curl\//i.test(ua);
+    } catch (e) { return false; }
+  }
+
+  function visitedToday(day) {
+    try { return localStorage.getItem(VISIT_KEY) === day; } catch (e) { return false; }
+  }
+
+  function markVisited(day) {
+    try { localStorage.setItem(VISIT_KEY, day); } catch (e) {}
+  }
+
+  function num(n) {
+    return (typeof n === "number" && isFinite(n)) ? n.toLocaleString("ko-KR") : "—";
+  }
+
+  function paintVisits(data) {
+    if (!data || typeof data !== "object") return;
+    var t = $("[data-visit='today']");
+    var a = $("[data-visit='total']");
+    if (t) t.textContent = num(data.today);
+    if (a) a.textContent = num(data.total);
+  }
+
+  function initFooterStats() {
+    var box = $("[data-lb-stats]");
+    if (!box || window.__PAGES) return;
+    var day = kstDay();
+    var countVisit = !visitedToday(day) && !isAutomated();
+    rpc("living_visit_hit", { p_count_visit: countVisit }).then(function (data) {
+      if (countVisit) markVisited(day);
+      paintVisits(data);
+    }).catch(function () {
+      /* 증가 요청이 실패해도 조회는 한 번 더 시도한다(숫자만 보여 준다). */
+      if (!countVisit) return;
+      rpc("living_visit_hit", { p_count_visit: false }).then(paintVisits).catch(function () {});
+    });
+  }
+
   /* ── 시작 ── */
   function bindWriteButtons() {
     $$("[data-lb-write]").forEach(function (b) {
@@ -1155,6 +1214,7 @@
     bindWriteButtons();
     initBoard();
     initPost();
+    initFooterStats();
   }
 
   window.LivingBoard = { init: init, openWrite: openWrite, initPost: initPost, renderBody: renderBody };

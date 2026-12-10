@@ -379,7 +379,9 @@ table.tbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:
 .foot-nav{display:flex;flex-wrap:wrap;gap:4px 16px}
 .foot-nav a{color:var(--link);font-size:.8rem}
 .foot-nav a:hover{color:var(--link-deep);text-decoration:underline;text-underline-offset:3px}
-.site-footer .fine{margin:14px 0 0;color:var(--faint);font-size:.72rem;line-height:1.75}
+.site-footer .foot-stats{margin:14px 0 0;color:var(--muted);font-size:.78rem;line-height:1.6;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 2px}
+.site-footer .foot-stats b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.site-footer .fine{margin:8px 0 0;color:var(--faint);font-size:.72rem;line-height:1.75}
 
 .skip{position:absolute;left:-9999px;top:0;z-index:99;background:#fff;color:var(--ink);padding:10px 16px;border:1px solid var(--line);font-weight:600}
 .skip:focus{left:8px;top:8px}
