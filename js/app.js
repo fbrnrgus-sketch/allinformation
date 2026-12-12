@@ -542,6 +542,7 @@
     var initialPage = parseInt(param("page"), 10);
     if (initialPage > 0) page = initialPage;
     setCat(CATS.indexOf(initial) !== -1 ? initial : "전체", false);
+    syncURL();   /* 범위를 벗은 ?page=99 같은 값은 마지막 쪽으로 맞춰 주소를 고친다. */
 
     if (!list.getAttribute("data-lb-loaded")) {
       list.setAttribute("data-lb-loaded", "1");
