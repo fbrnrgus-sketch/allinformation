@@ -151,6 +151,8 @@ main{padding:0 0 64px}
 .lb-owner{display:flex;gap:8px;margin:34px 0 0;padding-top:20px;border-top:1px solid var(--line)}
 .lb-owner[hidden]{display:none}
 .lb-owner .btn{font-size:.8rem;padding:6px 12px}
+/* .btn이 display:inline-block이라 hidden만으로는 숨지 않는다(관리자 모드에서 쓸 때만 뗀다). */
+.lb-owner .btn[hidden]{display:none}
 .lb-owner .lb-danger{color:#b42318;border-color:#f0d6d3}
 .lb-owner .lb-danger:hover{color:#fff;background:#b42318;border-color:#b42318}
 /* 정적 글 수정 — 관리자 안내문과 ‘수정된 글’ 표시 */
