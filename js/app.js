@@ -499,9 +499,12 @@
       page = n;
       render();
       syncURL();
-      /* 새 쪽의 처음이 화면 위에 오도록 목록 머리로 올린다. */
-      var board = $(".board") || list;
-      var top = board.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - 8;
+      /* 새 쪽의 처음이 화면 위에 오도록 목록 머리(분류 탭)로 올린다.
+         위에 붙어 있는 헤더(.site-header) 높이만큼은 비워 둔다. */
+      var bar = $(".board-bar") || $(".board") || list;
+      var head = $(".site-header");
+      var off = head ? Math.round(head.getBoundingClientRect().height) : 0;
+      var top = bar.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - off - 6;
       try {
         window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
       } catch (e) {
