@@ -107,6 +107,8 @@ main{padding:0 0 64px}
 .b-grant,.b-discount,.b-tool{color:var(--accent)}
 /* 정책홍보: 같은 딥그린 계열을 얇은 테두리 알약으로 구분한다. */
 .b-policy{color:var(--accent-ink);background:var(--accent-soft);border:1px solid #cfe4dd;border-radius:999px;padding:1px 8px}
+/* 꿀팁: 생활 요령·도구 글 — 형광펜과 같은 따뜻한 톤의 알약으로 구분한다. */
+.b-tip{color:#875c0d;background:#FFF9DE;border:1px solid #f0e3a8;border-radius:999px;padding:1px 8px}
 .article .lead{margin:0 0 38px;padding:2px 0 2px 18px;border-left:2px solid var(--accent);font-size:1.05rem;line-height:1.8;color:var(--ink-2)}
 .article p{margin:0 0 17px;color:var(--body)}
 .article h2{margin:44px 0 14px;padding-top:22px;border-top:1px solid var(--line);font-size:1.22rem;line-height:1.5;letter-spacing:-.02em;font-weight:600;color:var(--ink);scroll-margin-top:80px}
@@ -151,6 +153,11 @@ main{padding:0 0 64px}
 .lb-owner .btn{font-size:.8rem;padding:6px 12px}
 .lb-owner .lb-danger{color:#b42318;border-color:#f0d6d3}
 .lb-owner .lb-danger:hover{color:#fff;background:#b42318;border-color:#b42318}
+/* 정적 글 수정 — 관리자 안내문과 ‘수정된 글’ 표시 */
+.lb-static-hint{margin:0 0 16px;padding:10px 12px;border-radius:8px;background:#f7fbf9;border:1px solid #e3efe9;font-size:.8rem;line-height:1.65;color:var(--muted)}
+.lb-static-hint[hidden]{display:none}
+.lb-static-note{margin:24px 0 0;font-size:.76rem;color:var(--faint)}
+.lb-static-note[hidden]{display:none}
 
 .summary-box{margin:0 0 6px;padding:18px 0 20px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
 .summary-box h2{margin:0 0 14px;padding:0;border:0;font-size:.72rem;font-weight:600;letter-spacing:.1em;color:var(--accent)}

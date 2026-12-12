@@ -15,7 +15,8 @@
   /* 입력이 멈춘 뒤 자동 저장까지 기다리는 시간(ms).
      미니앱은 저장값을 앱이 기기에 동기화하므로 조금 더 뜸하게 쓴다. */
   var DRAFT_DELAY = window.__PAGES ? 4000 : 2000;
-  var state = { cat: "전체", editing: null, post: null, bound: false,
+  var state = { cat: "전체", editing: null, editingStatic: null, post: null, bound: false,
+                staticSlug: null, staticOverride: null,
                 draftId: null, draftSig: "", draftTimer: null, draftWarned: false };
 
   function $(sel, root) { return (root || document).querySelector(sel); }
@@ -27,9 +28,10 @@
   }
   function catLabel(c) { return c === "할인" ? "할인·감면" : c; }
   function catClass(c) {
-    return c === "지원금" ? "b-grant" : (c === "정책홍보" ? "b-policy" : "b-discount");
+    return c === "지원금" ? "b-grant" : (c === "정책홍보" ? "b-policy"
+      : (c === "꿀팁" ? "b-tip" : "b-discount"));
   }
-  var CATS = ["지원금", "할인", "정책홍보"];
+  var CATS = ["지원금", "할인", "정책홍보", "꿀팁"];
 
   /* ── 본문 이미지 ──
      ![설명](https://…)  또는  이미지 주소만 있는 한 줄을 <img>로 그린다.
@@ -470,6 +472,27 @@
         }
         render();
       }).catch(function () { render(); });
+      /* 관리자가 고친 정적 글은 게시판 목록의 제목·말머리도 수정본으로 맞춘다. */
+      rpc("living_static_list").then(function (rows) {
+        if (!rows || !rows.length) return;
+        var edits = {};
+        rows.forEach(function (r) { if (r && r.slug) edits[r.slug] = r; });
+        $$("li[data-slug]", list).forEach(function (li) {
+          var o = edits[li.getAttribute("data-slug")];
+          if (!o) return;
+          var t = li.querySelector(".title");
+          if (t && o.title) t.textContent = o.title;
+          var c = li.querySelector(".cat");
+          if (c && o.category) {
+            c.textContent = catLabel(o.category);
+            c.setAttribute("href", hrefFor("index.html?cat=" + encodeURIComponent(o.category)));
+          }
+          if (o.category) li.setAttribute("data-cat", o.category);
+          var keys = li.getAttribute("data-keys") || "";
+          li.setAttribute("data-keys", (o.title || "") + " " + (o.summary || "") + " " + keys);
+        });
+        render();
+      }).catch(function () {});
     }
   }
 
@@ -540,6 +563,113 @@
     rpc("living_me", { p_token: t }).then(function (ok) {
       owner.hidden = !ok;
     }).catch(function () { owner.hidden = true; });
+  }
+
+  /* ── 정적 글(post-*.html) 수정 ──
+     정적 글은 build.py가 만든 HTML이라 서버에 글이 없다. 관리자가 고치면
+     Supabase living_static_edits(slug 기준)에 수정본을 저장하고, 이 페이지가
+     그 수정본을 읽어 제목·말머리·본문을 바꿔 모든 방문자에게 보여 준다.
+       · 수정·되돌리기 버튼은 관리자에게만 보인다(일반 방문자는 hidden).
+       · 원문의 공식 링크·안내문(꼬리)은 그대로 두고 본문 덩이만 바꾼다.
+       · 수정본이 없으면 정적 HTML 그대로다(서버가 없어도 글은 보인다). */
+  function staticSource() {
+    var el = document.getElementById("lb-static-src");
+    if (!el) return null;
+    try { return JSON.parse(el.textContent); } catch (e) { return null; }
+  }
+
+  function reloadPage() {
+    if (window.__PAGES && window.__reload) { window.__reload(); return; }
+    location.reload();
+  }
+
+  function paintStaticEdit(o) {
+    var art = $("[data-lb-static]");
+    if (!art || !o) return;
+    var cat = catLabel(o.category);
+    var badge = $("[data-lb-static-badge]", art);
+    if (badge) { badge.textContent = cat; badge.className = "badge " + catClass(o.category); }
+    var h1 = $("[data-lb-static-title]", art);
+    if (h1 && o.title) h1.textContent = o.title;
+    var crumb = $$(".breadcrumb > span", document);
+    if (crumb.length) crumb[crumb.length - 1].textContent = o.title || "";
+    if (o.title) document.title = o.title + " | 생활혜택 길라잡이";
+    var desc = document.querySelector('meta[name="description"]');
+    if (desc && o.summary) desc.setAttribute("content", String(o.summary).slice(0, 80));
+    var box = $("[data-lb-static-content]", art);
+    if (box) {
+      var html = '<p class="lead">' + esc(o.summary) + '</p>' +
+        '<div class="lb-body">' + renderBody(o.body) + '</div>';
+      if (o.link && isSafeUrl(o.link)) {
+        html += '<p class="lb-link-wrap"><a href="' + esc(o.link) +
+          '" rel="noopener" target="_blank">공식 페이지 바로가기 ↗</a></p>';
+      }
+      box.innerHTML = html;
+    }
+    if (o.updated_at) {
+      var t = $("[data-lb-static-time]", art);
+      if (t) { t.textContent = fmtDate(o.updated_at); t.setAttribute("datetime", o.updated_at); }
+      var wrap = $("[data-lb-static-updated]", art);
+      if (wrap) { wrap.hidden = false; wrap.removeAttribute("hidden"); }
+    }
+    var note = $("[data-lb-static-note]", art);
+    if (note) { note.hidden = false; note.removeAttribute("hidden"); }
+    var rev = $("[data-lb-static-revert]", art);
+    if (rev) { rev.hidden = false; rev.removeAttribute("hidden"); }
+    state.staticOverride = o;
+  }
+
+  function initStaticPost() {
+    var art = $("[data-lb-static]");
+    if (!art) { state.staticSlug = null; state.staticOverride = null; return; }
+    var slug = art.getAttribute("data-lb-static");
+    state.staticSlug = slug;
+    state.staticOverride = null;
+    var editBtn = $("[data-lb-static-edit]", art);
+    if (editBtn) editBtn.onclick = function () { openStaticEditor(slug); };
+    var revBtn = $("[data-lb-static-revert]", art);
+    if (revBtn) revBtn.onclick = function () { revertStatic(slug); };
+    /* 일반 방문자에게는 버튼이 보이지 않는다. 관리자만 hidden을 뗀다. */
+    var ownerBox = $("[data-lb-static-owner]", art);
+    if (window.__PAGES || writeModeRequested()) {
+      if (ownerBox) ownerBox.hidden = false;
+    } else {
+      var t = getToken();
+      if (t && ownerBox) {
+        rpc("living_me", { p_token: t }).then(function (ok) {
+          if (ok) ownerBox.hidden = false; else setToken("");
+        }).catch(function () {});
+      }
+    }
+    rpc("living_static_get", { p_slug: slug }).then(function (rows) {
+      var o = rows && rows[0];
+      if (o) { state.staticOverride = o; paintStaticEdit(o); }
+    }).catch(function () {});   /* 수정본 조회가 안 되어도 정적 HTML은 그대로 보인다 */
+  }
+
+  function openStaticEditor(slug) {
+    var o = state.staticOverride;
+    var src = o ? { category: o.category, title: o.title, summary: o.summary,
+                    body: o.body, link: o.link || "" }
+                : staticSource();
+    if (!src) {
+      toast("이 글의 원문을 읽지 못했습니다. 새로고치고 다시 시도해 주세요.");
+      return;
+    }
+    openWrite(null, { slug: slug, source: src });
+  }
+
+  function revertStatic(slug) {
+    askConfirm(null, "이 글의 수정본을 지우고 원래 글 그대로 돌릴까요?", "되돌리기", function () {
+      var t = getToken();
+      rpc("living_static_delete", { p_token: t, p_slug: slug }).then(function () {
+        toast("원래 글로 돌렸습니다.");
+        setTimeout(reloadPage, 400);
+      }).catch(function (e) {
+        if (/만료|비밀번호/.test(e.message)) setToken("");
+        toast(e.message || "되돌리지 못했습니다.");
+      });
+    });
   }
 
   function removePost(p) {
@@ -713,12 +843,14 @@
       entry.body = data.body;
       entry.link = data.link;
       entry.editingId = state.editing ? state.editing.id : null;
+      entry.editingSlug = state.editingStatic || null;
     } else {
       entry = {
         id: newDraftId(), savedAt: at,
         cat: data.cat, title: data.title, summary: data.summary,
         body: data.body, link: data.link,
-        editingId: state.editing ? state.editing.id : null
+        editingId: state.editing ? state.editing.id : null,
+        editingSlug: state.editingStatic || null
       };
       list.unshift(entry);
     }
@@ -779,7 +911,11 @@
     state.draftId = d.id;
     state.draftSig = formSig(formData(dlg));
     state.editing = d.editingId ? { id: d.editingId } : null;
-    $("#lb-d-head", dlg).textContent = d.editingId ? "글 수정 · 임시저장" : "글쓰기 · 임시저장";
+    state.editingStatic = d.editingSlug || null;
+    $("#lb-d-head", dlg).textContent = d.editingSlug ? "정적 글 수정 · 임시저장"
+      : (d.editingId ? "글 수정 · 임시저장" : "글쓰기 · 임시저장");
+    var dlgHint = $("#lb-d-statichint", dlg);
+    if (dlgHint) dlgHint.hidden = !d.editingSlug;
     setBodyView(dlg, "edit", true);
     setDraftPanel(dlg, false);
     markSaved(dlg, d.savedAt, false);
@@ -1019,9 +1155,10 @@
       '    <ul class="lb-draft-list" id="lb-d-draftlist"></ul>' +
       '  </div>' +
       '  <div class="lb-row">' +
-      '    <label class="lb-field">말머리<select id="lb-d-cat"><option value="지원금">지원금</option><option value="할인">할인·감면</option><option value="정책홍보">정책홍보</option></select></label>' +
+      '    <label class="lb-field">말머리<select id="lb-d-cat"><option value="지원금">지원금</option><option value="할인">할인·감면</option><option value="정책홍보">정책홍보</option><option value="꿀팁">꿀팁</option></select></label>' +
       '    <label class="lb-field">공식 신청 링크 (선택)<input id="lb-d-link" type="url" placeholder="https://" autocomplete="off"></label>' +
       '  </div>' +
+      '  <p class="lb-static-hint" id="lb-d-statichint" hidden>정적 글(post-*.html)의 수정본을 저장합니다. 저장하면 이 글 페이지와 게시판 목록에 바로 반영되고, 원문의 공식 링크·안내문은 그대로 남습니다.</p>' +
       '  <label class="lb-field">제목<input id="lb-d-title" type="text" maxlength="120" placeholder="예: 2027년 청년월세 신청 시작" required></label>' +
       '  <label class="lb-field">요약<input id="lb-d-summary" type="text" maxlength="400" placeholder="목록과 글 첫머리에 보일 한두 문장" required></label>' +
       '  <div class="lb-field lb-body-field">' +
@@ -1123,15 +1260,19 @@
     return dlg;
   }
 
-  function openWrite(post) {
+  function openWrite(post, staticTarget) {
     var dlg = ensureDialog();
     state.editing = post || null;
-    $("#lb-d-head", dlg).textContent = post ? "글 수정" : "글쓰기";
-    $("#lb-d-cat", dlg).value = post ? post.category : "지원금";
-    $("#lb-d-title", dlg).value = post ? post.title : "";
-    $("#lb-d-summary", dlg).value = post ? post.summary : "";
-    $("#lb-d-body", dlg).value = post ? post.body : "";
-    $("#lb-d-link", dlg).value = post && post.link ? post.link : "";
+    state.editingStatic = staticTarget ? staticTarget.slug : null;
+    var src = post || (staticTarget && staticTarget.source) || null;
+    $("#lb-d-head", dlg).textContent = staticTarget ? "정적 글 수정" : (post ? "글 수정" : "글쓰기");
+    $("#lb-d-cat", dlg).value = src && CATS.indexOf(src.category) !== -1 ? src.category : "지원금";
+    $("#lb-d-title", dlg).value = src ? src.title : "";
+    $("#lb-d-summary", dlg).value = src ? src.summary : "";
+    $("#lb-d-body", dlg).value = src ? src.body : "";
+    $("#lb-d-link", dlg).value = src && src.link ? src.link : "";
+    var hint = $("#lb-d-statichint", dlg);
+    if (hint) { hint.hidden = !staticTarget; if (!staticTarget) hint.setAttribute("hidden", ""); }
     /* 새 글쓰기·수정을 열 때마다 임시저장 상태를 새로 잡는다. */
     state.draftId = null;
     state.draftSig = formSig(formData(dlg));
@@ -1183,6 +1324,7 @@
 
     var t = getToken();
     var job = t ? Promise.resolve(t) : (pw ? rpc("living_login", { p_pw: pw }) : Promise.reject(new Error("글쓰기 비밀번호를 입력해 주세요.")));
+    var editingStatic = state.editingStatic || null;
     $("#lb-d-save", dlg).disabled = true;
     note(dlg, "저장 중…", true);
 
@@ -1190,6 +1332,20 @@
       setToken(tok);
       showWriteUI();
       loadAdminStats();
+      /* 정적 글 수정은 living_static_edits(slug)에, 게시판 글은 living_posts에 저장한다. */
+      if (editingStatic) {
+        return rpc("living_static_save", {
+          p_token: tok,
+          p_slug: editingStatic,
+          p_category: cat,
+          p_title: title,
+          p_summary: summary,
+          p_body: body,
+          p_link: link
+        }).then(function () {
+          return { static: true, slug: editingStatic };
+        });
+      }
       return rpc("living_save", {
         p_token: tok,
         p_id: state.editing ? state.editing.id : null,
@@ -1198,8 +1354,8 @@
         p_summary: summary,
         p_body: body,
         p_link: link
-      });
-    }).then(function (id) {
+      }).then(function (id) { return { static: false, id: id }; });
+    }).then(function (res) {
       /* 발행에 성공했으니 이 임시저장본은 목록에서 지운다(공개 글과 임시저장본이 겹치지 않게). */
       if (state.draftId) {
         draftsStore(draftsLoad().filter(function (d) { return d.id !== state.draftId; }));
@@ -1210,15 +1366,18 @@
       renderDrafts(dlg);
       markSaved(dlg, "", true);
       note(dlg, "저장했습니다.", true);
+      var wasEditing = !!state.editing;
+      state.editingStatic = null;
       setTimeout(function () {
         closeDialog(dlg);
-        if (state.editing) {
+        if (res.static) { reloadPage(); return; }
+        if (wasEditing) {
           if (window.__PAGES || $("[data-lb-view]")) {
-            if (window.__PAGES) location.hash = "#route=post.html?id=" + id;
+            if (window.__PAGES) location.hash = "#route=post.html?id=" + res.id;
             else location.reload();
-          } else { go("post.html?id=" + id); }
+          } else { go("post.html?id=" + res.id); }
         } else {
-          go("post.html?id=" + id);
+          go("post.html?id=" + res.id);
         }
       }, 350);
     }).catch(function (e) {
@@ -1329,12 +1488,14 @@
     bindAdminStats();
     initBoard();
     initPost();
+    initStaticPost();
     initFooterStats();
   }
 
   window.LivingBoard = { init: init, openWrite: openWrite, initPost: initPost, renderBody: renderBody };
   window.__initBoard = initBoard;
   window.__initPost = initPost;
+  window.__initStaticPost = initStaticPost;
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);
