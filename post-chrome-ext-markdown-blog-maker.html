@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>크롬 확장앱 제작기 | 마크다운 원고·구글 드라이브 자동 저장·AI 자동 수정으로 블로그 글쓰기</title>
+<meta name="description" content="마크다운 원고를 블로그로 옮길 때의 재수정을 줄이려 직접 만든 크롬 확장앱의 4단계 구조와 PC 적용법, 무료 Gemini API 후기입니다.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://livingbenefits.pages.dev/post-chrome-ext-markdown-blog-maker">
+<meta name="theme-color" content="#ffffff">
+<meta name="author" content="생활혜택 길라잡이">
+<meta name="google-adsense-account" content="ca-pub-6867588958672037">
+<meta name="google-site-verification" content="nCxuT9HewkCjaaFaEAkBViRS6xR5G5jt8mkOkxuXZSw">
+<meta name="naver-site-verification" content="bfcd1a06c700d1db0e04aa8b36b1ba93dfb34c98">
+<link rel="alternate" type="application/rss+xml" title="생활혜택 길라잡이 RSS" href="https://livingbenefits.pages.dev/rss.xml">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6867588958672037" crossorigin="anonymous"></script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="생활혜택 길라잡이">
+<meta property="og:title" content="크롬 확장앱 제작기 | 마크다운 원고·구글 드라이브 자동 저장·AI 자동 수정으로 블로그 글쓰기">
+<meta property="og:description" content="마크다운 원고를 블로그로 옮길 때의 재수정을 줄이려 직접 만든 크롬 확장앱의 4단계 구조와 PC 적용법, 무료 Gemini API 후기입니다.">
+<meta property="og:url" content="https://livingbenefits.pages.dev/post-chrome-ext-markdown-blog-maker">
+<meta property="article:published_time" content="2026-12-12T09:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-12T09:00:00+09:00">
+<meta property="article:section" content="생활지원·할인">
+<meta property="article:author" content="생활혜택 길라잡이">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://livingbenefits.pages.dev/images/og/chrome-ext-markdown-blog-maker.jpg">
+<meta property="og:image:secure_url" content="https://livingbenefits.pages.dev/images/og/chrome-ext-markdown-blog-maker.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="크롬 확장앱 제작기 | 마크다운 원고·구글 드라이브 자동 저장·AI 자동 수정으로 블로그 글쓰기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://livingbenefits.pages.dev/images/og/chrome-ext-markdown-blog-maker.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css?v=20261211a">
+<script defer src="js/app.js?v=20261211a"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://livingbenefits.pages.dev/post-chrome-ext-markdown-blog-maker#article","headline":"크롬 확장앱 제작기 — 마크다운 원고를 블로그로 옮기는 일을 AI로 줄인 방법","name":"크롬 확장앱 제작기 | 마크다운 원고·구글 드라이브 자동 저장·AI 자동 수정으로 블로그 글쓰기","description":"마크다운 원고를 블로그로 옮길 때의 재수정을 줄이려 직접 만든 크롬 확장앱의 4단계 구조와 PC 적용법, 무료 Gemini API 후기입니다.","inLanguage":"ko-KR","datePublished":"2026-12-12T09:00:00+09:00","dateModified":"2026-12-12T09:00:00+09:00","articleSection":"정책홍보","keywords":"크롬,확장앱,제작,크롬,확장,프로그램,마크다운,블로그,글쓰기,자동화,구글,드라이브,자동,저장,Gemini,API,무료,키,gemini-3.5-flash-lite,프롬프트,자동,수정,Hark,에이전트,압축해제된,확장,프로그램,로드","author":{"@id":"https://livingbenefits.pages.dev/#organization"},"publisher":{"@id":"https://livingbenefits.pages.dev/#organization"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://livingbenefits.pages.dev/post-chrome-ext-markdown-blog-maker"},"isPartOf":{"@id":"https://livingbenefits.pages.dev/#website"},"isAccessibleForFree":true},{"@type":"BreadcrumbList","@id":"https://livingbenefits.pages.dev/post-chrome-ext-markdown-blog-maker#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"게시판","item":"https://livingbenefits.pages.dev/"},{"@type":"ListItem","position":2,"name":"정책홍보","item":"https://livingbenefits.pages.dev/?cat=%EC%A0%95%EC%B1%85%ED%99%8D%EB%B3%B4"},{"@type":"ListItem","position":3,"name":"크롬 확장앱 제작기 — 마크다운 원고를 블로그로 옮기는 일을 AI로 줄인 방법","item":"https://livingbenefits.pages.dev/post-chrome-ext-markdown-blog-maker"}]},{"@type":"Organization","@id":"https://livingbenefits.pages.dev/#organization","name":"생활혜택 길라잡이","url":"https://livingbenefits.pages.dev/","sameAs":["https://blog.naver.com/eagleforce","https://weeklyrecharge.tistory.com/","https://www.instagram.com/smileseven/"],"logo":{"@type":"ImageObject","@id":"https://livingbenefits.pages.dev/#logo","url":"https://livingbenefits.pages.dev/images/og/logo.png","width":512,"height":512,"caption":"생활혜택 길라잡이"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">생활혜택 길라잡이</a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html">게시판</a>
+      <a href="eligibility.html">맞춤 혜택 찾기</a>
+      <a href="k-pass-calculator.html">K-패스 계산기</a>
+    </nav>
+    <button class="btn write-open" type="button" data-lb-write hidden>+ 글쓰기</button>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="현재 위치"><a href="index.html">게시판</a> <span aria-hidden="true">›</span> <a href="index.html?cat=정책홍보">정책홍보</a> <span aria-hidden="true">›</span> <span>크롬 확장앱 제작기 — 마크다운 원고를 블로그로 옮기는 일을 AI로 줄인 방법</span></nav>
+    <article class="article post">
+      <p class="post-cat"><span class="badge b-policy">정책홍보</span></p>
+      <h1>크롬 확장앱 제작기 — 마크다운 원고를 블로그로 옮기는 일을 AI로 줄인 방법</h1>
+      <div class="meta">
+        <span>작성 <time datetime="2026-12-12">2026.12.12</time></span>
+        <span>최종 확인 <time datetime="2026-12-12">2026년 12월 12일</time></span>
+        <span>소관 운영자 직접 제작</span>
+      </div>
+
+      <p class="lead">마크다운 원고를 블로그로 옮길 때마다 HTML 변환 뒤 다시 손봐야 했던 일을 줄이려 크롬 확장 프로그램을 직접 만들었습니다. AI 수집, 구글 드라이브 자동 저장, 블로그 글쓰기로 넘기기, 넘기기 전 AI 조건 수정까지 네 단계로 구성하고, 무료 Gemini API 키로 쓰고 있습니다.</p>
+
+      <div class="lb-body"><p>크롬 확장 프로그램을 하나 만들었습니다. 마크다운(.md)으로 글을 쓰면서 늘 걸리던 부분이 있었기 때문입니다. 마크다운 원고는 쓰기 편하지만, 블로그 편집기는 그대로 받아 주지 않아 HTML로 옮기는 과정을 거쳐야 하고, 옮긴 뒤에 다시 손을 봐야 했습니다. 지금은 주제와 내용을 AI로 모으고, 모은 글을 구글 드라이브에 자동으로 저장하고, 저장된 글을 확장 프로그램에서 불러와 블로그 글쓰기로 넘기고, 넘기기 전에 AI에게 조건을 주면 문장이 자동으로 다듬어지는 흐름으로 쓰고 있습니다.</p><blockquote><p>기준일은 2026년 12월 12일입니다. 이 글은 운영자가 직접 만들어 PC에서 써 본 경험을 정리한 기록이며, 특정 제품의 공식 안내가 아닙니다. 확장 프로그램 설치 절차와 API 이용 조건은 바뀔 수 있으니, 적용 전에 Chrome 개발자 문서와 Google AI Studio 안내를 확인하세요.</p></blockquote><h2>한눈에 보기</h2><ul><li><strong>무엇을</strong> — 마크다운 원고를 블로그 글쓰기로 옮기는 일을 줄여 주는 크롬 확장 프로그램</li><li><strong>어떻게</strong> — AI 수집 → 구글 드라이브 자동 저장 → 확장 프로그램에서 불러와 작성 → 넘기기 전 조건에 맞춰 자동 수정</li><li><strong>만든 방법</strong> — 스마트폰에 설치한 Hark 에이전트와 대화로 제작</li><li><strong>적용</strong> — .zip 파일을 풀어 PC 크롬에 직접 로드(압축해제된 확장 프로그램)</li><li><strong>비용</strong> — Gemini API 무료 키와 gemini-3.5-flash-lite 모델로 충분</li></ul><h2>1. 시작은 마크다운 글쓰기의 불편이었습니다</h2><p>마크다운은 서식이 단순하고 원고를 파일로 보관하기도 쉽습니다. 문제는 그다음입니다. 블로그 편집기는 마크다운을 그대로 받아 주지 않으니, 문서를 불러와 HTML로 옮기는 과정을 거쳐야 합니다. 마크다운 프로그램과 확장 프로그램을 몇 가지 써 봤지만, HTML로 옮긴 뒤에 다시 수정하는 일이 남았습니다.</p><ul><li>제목 단계와 목록이 편집기에서 한 번 더 정리되어야 했습니다</li><li>강조·인용·표가 옮겨지면서 서식이 어긋났습니다</li><li>결국 옮기고 나서 다시 읽으며 다듬는 시간이 매번 붙었습니다</li></ul><p>필요했던 것은 &#x27;변환&#x27; 하나가 아니라 &#x27;넘기기 전에 정리까지 끝내는&#x27; 흐름이었습니다. 그래서 만든 것이 마크다운 원고를 불러와 블로그 글쓰기 화면에 넣고, 넣기 전에 AI에게 조건을 줘 문장을 다듬는 확장 프로그램입니다.</p><h2>2. 그래서 네 단계로 다시 짰습니다</h2><h3>1단계 — 주제와 내용을 AI로 수집</h3><p>쓸 주제와 조건을 주면 AI가 자료를 모아 원고 초안을 만듭니다. 빈 화면에서 시작하지 않아도 되고, 무엇을 확인해야 하는지 정해 두면 조사에 드는 시간이 줄어듭니다.</p><h3>2단계 — 모은 글은 구글 드라이브에 자동 저장</h3><p>수집한 글을 그때그때 복사해 두는 대신 구글 드라이브에 자동으로 저장합니다. 원고가 드라이브에 파일로 쌓이니 나중에 찾기 쉽고, 다른 기기에서 이어 쓰기도 편합니다.</p><h3>3단계 — 저장된 글을 불러와 블로그에 씁니다</h3><p>확장 프로그램에서 드라이브에 저장된 글을 불러와, 블로그 글쓰기 화면에 제목과 본문을 넣습니다. 마크다운을 HTML로 따로 변환해 붙여 넣는 단계를 거치지 않아도 됩니다.</p><h3>4단계 — 넘기기 전에 AI가 조건대로 고칩니다</h3><p>글을 블로그로 넘기기 전, AI에게 조건을 주면 작성한 글이 그 조건에 맞게 자동으로 수정됩니다.</p><ul><li>예: &quot;문단을 세 개로 나누고, 중복된 문장은 지워 줘&quot;</li><li>예: &quot;존댓말로 바꾸고, 숫자와 날짜는 그대로 둬&quot;</li><li>예: &quot;소제목을 붙이고, 마지막에 정리 문단을 넣어 줘&quot;</li></ul><p>조건을 바꿔 여러 번 요청할 수 있어서, 같은 원고로 블로그용과 요약용을 나란히 만들기도 쉽습니다.</p><h2>3. 만드는 데는 스마트폰 앱 하나로 충분했습니다</h2><p>코드를 직접 쓰지 않고, 스마트폰에 설치한 Hark 에이전트와 대화하며 만들었습니다.</p><ul><li>확장 프로그램의 구성(설정 파일, 팝업 화면, 드라이브 연결, AI 호출)을 말로 설명하면 파일을 만들어 주고, 받은 파일을 .zip으로 묶어 PC로 옮겼습니다</li><li>대화로 만드는 방식에서는 요구사항을 문장으로 정확히 적는 일이 중요했습니다. &quot;버튼을 누르면 드라이브에서 가장 최근 파일을 불러와 편집기에 넣는다&quot;처럼 동작을 하나씩 적어야 원하는 결과가 나왔습니다</li><li>Hark는 웹 작업을 대신 처리하는 기능을 갖춘 앱이고, 이번에는 그 기능으로 확장 프로그램 파일을 만드는 데 썼습니다. 앱 화면과 기능 이름은 버전에 따라 다를 수 있습니다</li></ul><h2>4. PC에 적용하는 방법 — .zip을 풀어 직접 로드합니다</h2><p>만든 확장 프로그램은 스토어를 거치지 않고 .zip 파일로 받아, 쓰는 PC의 크롬에 직접 적용했습니다. 크롬 개발자 문서에 안내된 &#x27;압축해제된 확장 프로그램&#x27; 로드 절차를 그대로 따르면 됩니다.</p><ul><li><strong>압축 풀기</strong> — 받은 .zip의 압축을 풀고, 폴더 안에 설정 파일(manifest.json)이 있는지 확인합니다. 설정 파일이 폴더 한 단계 아래에 있으면 로드되지 않습니다</li><li><strong>확장 프로그램 페이지 열기</strong> — 주소창에 chrome://extensions를 입력합니다. 크롬 오른쪽 위 메뉴의 도구 더보기 &gt; 확장 프로그램으로도 열 수 있습니다</li><li><strong>개발자 모드 켜기</strong> — 페이지 오른쪽 위의 &#x27;개발자 모드&#x27; 스위치를 켭니다</li><li><strong>폴더 선택</strong> — &#x27;압축해제된 확장 프로그램을 로드&#x27;를 누르고 압축을 푼 폴더를 고릅니다</li><li><strong>고정과 새로 고침</strong> — 툴바에 고정해 두고, 파일을 고쳤을 때는 확장 프로그램 카드의 새로 고침 버튼을 누릅니다</li></ul><h3>적용할 때 주의할 점</h3><ul><li>출처를 모르는 .zip은 로드하지 마세요. 확장 프로그램은 페이지 내용을 읽고, 로그인된 사이트에서 동작하고, 연결한 드라이브에 접근할 수 있습니다. 설치 전에 권한 목록을 확인하세요</li><li>압축을 푼 폴더를 옮기거나 지우면 확장 프로그램이 깨집니다. 쓰는 동안에는 위치를 그대로 두세요</li><li>문제가 생기면 chrome://extensions의 &#x27;오류&#x27; 버튼과 서비스 워커 콘솔에서 원인을 확인할 수 있습니다</li><li>개발자 모드로 로드한 확장 프로그램은 크롬을 다시 켤 때 확인을 요구하거나 꺼질 수 있습니다. 꺼졌다면 같은 화면에서 다시 켜면 됩니다</li></ul><h2>5. 무료 Gemini API 키로도 충분했습니다</h2><p>AI 호출에는 Gemini API 무료 키를 쓰고, 모델은 gemini-3.5-flash-lite를 썼습니다. 블로그 글 한 편을 다듬는 작업에는 이 정도로 충분했습니다.</p><ul><li>무료 등급도 입력·출력 토큰에 요금이 붙지 않습니다(2026년 12월 기준 Gemini API 요금 안내)</li><li>무료 등급은 분당 요청 수(RPM)·분당 토큰 수(TPM)·일일 요청 수(RPD) 한도가 모델마다 다르게 정해져 있고, 한도를 넘으면 429 오류가 납니다. 일일 한도는 태평양 시간 자정에 초기화됩니다</li><li>요청을 잘게 나누면 한도에 덜 걸립니다. 여러 편을 한꺼번에 돌릴 때는 요청 사이에 간격을 두는 편이 안전합니다</li><li>gemini-3.5-flash-lite는 입력 100만 토큰, 출력 65,536 토큰까지 다룰 수 있어 글 한두 편을 고치는 데는 넉넉합니다</li></ul><h3>무료 등급에서 꼭 알아 둘 것</h3><ul><li>무료 등급으로 보낸 내용은 구글 제품 개선에 사용된다고 안내되어 있습니다. 유료 등급은 사용하지 않습니다. 개인정보나 공개하면 안 되는 자료는 무료 키로 보내지 마세요</li><li>API 키는 비밀번호와 같습니다. 코드에 그대로 적어 둔 채 .zip으로 건네거나 저장소에 올리면 키가 그대로 드러납니다. 드러났다면 바로 폐기하고 새로 발급하세요</li><li>사용량이 늘면 유료 등급으로 바꾸거나 무료 한도가 큰 모델로 옮기는 편이 낫습니다</li></ul><h2>6. 써 보니 달라진 점과 남은 숙제</h2><h3>달라진 점</h3><ul><li>HTML로 옮긴 뒤 다시 고치던 일이 줄었습니다. 넘기기 전 단계에서 문장과 구성을 한 번 정리하기 때문입니다</li><li>원고가 드라이브에 파일로 쌓여서, 글감을 모아 두는 창고가 생겼습니다</li><li>조건만 바꿔 다시 요청하면 되니, 같은 원고로 여러 버전을 만들기 쉬워졌습니다</li></ul><h3>남은 숙제</h3><ul><li>AI가 다듬은 글은 사실 확인을 대신하지 않습니다. 숫자·날짜·고유명사는 원문과 대조해야 합니다</li><li>블로그 편집기에 붙인 뒤 서식과 이미지는 한 번 눈으로 확인하는 편이 안전합니다</li><li>확장 프로그램은 결국 내 PC에서 도는 프로그램입니다. 쓰지 않을 때는 끄고, 필요 없는 권한은 빼 두는 편이 좋습니다</li><li>지금은 .zip으로 직접 로드하는 방식만 쓰고 있습니다. 스토어에 올려 배포하려면 별도 심사와 정책 검토가 필요합니다</li></ul><h2>7. 써 보고 싶은 분께</h2><p>만든 확장 프로그램을 써 보고 싶은 분은 댓글을 남겨 주세요. 이 사이트에는 댓글 창이 없고 게시판 댓글 작성이 어렵거나 안 되는 경우에는 지메일(fbrnrgus@gmail.com)로 요청해 주셔도 됩니다. 함께 적어 주시면 좋은 것:</p><ul><li>쓰는 PC와 브라우저(윈도우·맥, 크롬 버전)</li><li>글을 올리는 블로그 플랫폼</li><li>지금 원고를 옮기는 과정에서 가장 불편한 점</li></ul><p>확인되는 대로 사용 방법을 정리해 안내하겠습니다.</p></div>
+
+      <h2 id="links">공식 링크</h2>
+      <ul class="links"><li><a href="https://developer.chrome.com/docs/extensions/get-started" rel="noopener" target="_blank">Chrome 확장 프로그램 개발 시작하기</a><span>확장 프로그램 구조와 첫 예제</span></li><li><a href="https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world" rel="noopener" target="_blank">압축해제된 확장 프로그램 로드 방법</a><span>chrome://extensions · 개발자 모드 · 폴더 선택</span></li><li><a href="https://aistudio.google.com/app/apikey" rel="noopener" target="_blank">Google AI Studio — API 키</a><span>Gemini API 무료 키 발급·관리</span></li><li><a href="https://ai.google.dev/gemini-api/docs/pricing" rel="noopener" target="_blank">Gemini API 요금과 무료 등급</a><span>모델별 무료 등급 제공 여부·과금 기준</span></li><li><a href="https://ai.google.dev/gemini-api/docs/rate-limits" rel="noopener" target="_blank">Gemini API 속도 제한(RPM·TPM·RPD)</a><span>한도 초과 429 오류·일일 한도 초기화</span></li><li><a href="https://developers.google.com/workspace/drive/api/guides/about-sdk" rel="noopener" target="_blank">Google Drive API 개요</a><span>드라이브 파일 저장·불러오기 구현</span></li></ul>
+
+      <p class="note info">이 글은 운영자가 직접 만들어 사용한 확장 프로그램의 구조와 사용 경험을 정리한 기록입니다. 설치 절차와 API 이용 조건은 바뀔 수 있으므로 적용 전에 Chrome 개발자 문서와 Google AI Studio 안내를 확인하세요.</p>
+
+      <nav class="pager" aria-label="글 이동"><a class="pg prev" href="post-culture-nuri-card.html"><span>이전 글</span>문화누리카드</a><a class="pg next" href="post-oil-price-cap-13th-2026.html"><span>다음 글</span>휘발유·경유·등유 리터당 60원 인하 — 13차 석유 최고가격, 12월 12일부터 2주</a></nav>
+
+      <a class="backlink" href="index.html">← 게시판으로</a>
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <p class="foot-brand">생활혜택 길라잡이</p>
+      <nav class="foot-nav" aria-label="사이트 안내">
+        <a href="index.html">게시판</a>
+        <a href="eligibility.html">맞춤 혜택 찾기</a>
+        <a href="k-pass-calculator.html">K-패스 계산기</a>
+        <a href="about.html">사이트 소개</a>
+        <a href="privacy.html">개인정보처리방침</a>
+        <a href="disclaimer.html">면책 고지</a>
+      </nav>
+    </div>
+    <div class="foot-stats" data-lb-stats role="group" aria-label="사이트 방문 통계">
+      <span class="stat-pill"><span class="stat-k">오늘 방문</span><b class="stat-v" data-visit="today">—</b></span>
+      <span class="stat-pill"><span class="stat-k">누적 방문</span><b class="stat-v" data-visit="total">—</b></span>
+      <span class="stat-pill"><span class="stat-k">전체 글</span><b class="stat-v" data-visit="posts">80</b><span class="stat-u">편</span></span>
+    </div>
+    <p class="fine">본 사이트는 정부 또는 지방자치단체가 운영하는 공식 사이트가 아닙니다. 공개된 자료를 정리한 참고 정보이며, 지원 자격과 금액은 개인 상황과 해당 연도 기준에 따라 달라질 수 있습니다. 신청 전에 정부24(gov.kr), 복지로(bokjiro.go.kr), 고용24(work24.go.kr), 국세청 홈택스 또는 해당 지자체 공고에서 최종 확인하세요.</p>
+    <p class="fine">콘텐츠 최종 확인: 2026년 12월 12일 · 일부 페이지에는 Google AdSense 광고가 표시될 수 있습니다.</p>
+  </div>
+</footer>
+</body>
+</html>
