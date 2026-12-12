@@ -382,19 +382,22 @@
   }
 
   /* ── 목록 ── */
+  var PAGE_SIZE = 20;   /* 한 페이지에 보여 줄 글 수 (2026-12-13 페이지 나누기) */
+
   function initBoard() {
     var list = $("[data-lb-board]");
     if (!list) return;
     var input = $("#f-q");
     var count = $("#f-count");
     var empty = $("#f-empty");
+    var pager = $("#f-pager");
     var tabs = $$(".tabs .tab");
+    var page = 1;
 
-    function render() {
-      var items = $$("li", list);
+    function shownItems() {
       var q = (input && input.value || "").trim().toLowerCase();
-      var n = 0;
-      items.forEach(function (el) {
+      var out = [];
+      $$("li", list).forEach(function (el) {
         var ok = state.cat === "전체" || el.getAttribute("data-cat") === state.cat;
         if (ok && q) {
           var hay = (el.getAttribute("data-keys") || "").toLowerCase();
@@ -402,47 +405,139 @@
             if (ok && w && hay.indexOf(w) === -1) ok = false;
           });
         }
-        el.hidden = !ok;
-        if (ok) n += 1;
+        if (ok) out.push(el);
       });
+      return out;
+    }
+
+    /* 1 … 4 5 [6] 7 8 … 12 처럼 현재 쪽 앞뒤만 보여 준다. */
+    function pageNumbers(cur, pages) {
+      var out = [], from = Math.max(1, cur - 2), to = Math.min(pages, cur + 2), i;
+      if (from > 1) {
+        out.push(1);
+        if (from > 2) out.push("gap");
+      }
+      for (i = from; i <= to; i += 1) out.push(i);
+      if (to < pages) {
+        if (to < pages - 1) out.push("gap");
+        out.push(pages);
+      }
+      return out;
+    }
+
+    function paintPager(total, pages, from, last) {
+      if (!pager) return;
+      if (pages < 2) {
+        pager.hidden = true;
+        pager.innerHTML = "";
+        return;
+      }
+      var html = '<span class="pg-info">' + from + "–" + last + " / " + total + "편</span>" +
+        '<span class="pg-list">' +
+        '<button class="pg-btn pg-prev" type="button" data-page="' + (page - 1) + '"' +
+        (page === 1 ? " disabled" : "") + ' aria-label="이전 페이지">이전</button>';
+      pageNumbers(page, pages).forEach(function (n) {
+        if (n === "gap") {
+          html += '<span class="pg-gap" aria-hidden="true">…</span>';
+          return;
+        }
+        html += '<button class="pg-btn" type="button" data-page="' + n + '"' +
+          (n === page ? ' aria-current="page" aria-label="' + n + '페이지, 현재 페이지"' : ' aria-label="' + n + '페이지"') +
+          ">" + n + "</button>";
+      });
+      html += '<button class="pg-btn pg-next" type="button" data-page="' + (page + 1) + '"' +
+        (page === pages ? " disabled" : "") + ' aria-label="다음 페이지">다음</button></span>';
+      pager.innerHTML = html;
+      pager.hidden = false;
+    }
+
+    function render() {
+      var items = $$("li", list);
+      var sel = shownItems();
+      var total = sel.length;
+      var pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+      if (page > pages) page = pages;
+      if (page < 1) page = 1;
+      var from = (page - 1) * PAGE_SIZE;
+      var last = Math.min(total, from + PAGE_SIZE);
+
+      items.forEach(function (el) { el.hidden = true; });
+      sel.forEach(function (el, i) { el.hidden = i < from || i >= last; });
+
       if (count) {
-        count.textContent = n === items.length
+        var label = total === items.length
           ? "전체 " + items.length + "편"
-          : n + "편 / 전체 " + items.length + "편";
+          : total + "편 / 전체 " + items.length + "편";
+        if (pages > 1) label += " · " + (from + 1) + "–" + last;
+        count.textContent = label;
       }
       /* 하단 통계·관리자 카드의 글 수는 목록에 실제로 있는 글(정적 글 + 게시판 글, 중복 제외)을 따른다. */
       var footPosts = $("[data-visit='posts']");
       if (footPosts) footPosts.textContent = items.length;
       var admPosts = $("[data-lb-admin-stats] [data-adm='posts']");
       if (admPosts) admPosts.textContent = items.length;
-      if (empty) empty.hidden = n !== 0;
+      if (empty) empty.hidden = total !== 0;
+      paintPager(total, pages, from + 1, last);
+    }
+
+    function syncURL() {
+      if (window.__PAGES) return;
+      try {
+        var url = new URL(location.href);
+        if (state.cat === "전체") url.searchParams.delete("cat");
+        else url.searchParams.set("cat", state.cat);
+        if (page > 1) url.searchParams.set("page", String(page));
+        else url.searchParams.delete("page");
+        history.replaceState(null, "", url.pathname + (url.search ? url.search : ""));
+      } catch (e) {}
+    }
+
+    function goPage(n) {
+      var pages = Math.max(1, Math.ceil(shownItems().length / PAGE_SIZE));
+      n = Math.min(Math.max(1, n), pages);
+      if (n === page) return;
+      page = n;
+      render();
+      syncURL();
+      /* 새 쪽의 처음이 화면 위에 오도록 목록 머리로 올린다. */
+      var board = $(".board") || list;
+      var top = board.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - 8;
+      try {
+        window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+      } catch (e) {
+        window.scrollTo(0, Math.max(0, top));
+      }
     }
 
     function setCat(cat, push) {
       state.cat = cat;
+      if (push) page = 1;   /* 분류를 바꾸면 1페이지부터 */
       tabs.forEach(function (t) {
         t.setAttribute("aria-selected", t.getAttribute("data-cat") === cat ? "true" : "false");
       });
       render();
-      if (push && !window.__PAGES) {
-        try {
-          var url = new URL(location.href);
-          if (cat === "전체") url.searchParams.delete("cat");
-          else url.searchParams.set("cat", cat);
-          history.replaceState(null, "", url.pathname + (url.search ? url.search : ""));
-        } catch (e) {}
-      }
+      if (push) syncURL();
     }
 
     tabs.forEach(function (t) {
       t.onclick = function () { setCat(t.getAttribute("data-cat"), true); };
     });
     if (input) {
-      input.oninput = render;
+      input.oninput = function () { page = 1; render(); };
       input.onkeydown = function (e) { if (e.key === "Enter") e.preventDefault(); };
+    }
+    if (pager) {
+      pager.onclick = function (e) {
+        var t = e.target;
+        while (t && t !== pager && !(t.getAttribute && t.getAttribute("data-page"))) t = t.parentNode;
+        if (!t || t === pager || t.disabled) return;
+        goPage(parseInt(t.getAttribute("data-page"), 10) || 1);
+      };
     }
 
     var initial = param("cat");
+    var initialPage = parseInt(param("page"), 10);
+    if (initialPage > 0) page = initialPage;
     setCat(CATS.indexOf(initial) !== -1 ? initial : "전체", false);
 
     if (!list.getAttribute("data-lb-loaded")) {
