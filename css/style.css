@@ -417,6 +417,16 @@ table.tbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:
 .as-refresh{flex:none;border:1px solid #d6e6e0;background:#fff;color:var(--accent-ink);font:inherit;font-size:.76rem;font-weight:600;padding:6px 12px;border-radius:999px;cursor:pointer}
 .as-refresh:hover{background:var(--accent-soft);border-color:#bcd9cf}
 .as-refresh:disabled{opacity:.6;cursor:default}
+.as-kpis[hidden],.as-chart-box[hidden],.as-gate[hidden]{display:none}
+.as-gate{margin:2px 0 0;padding:16px 14px;border:1px dashed #cfe3db;border-radius:12px;background:#f7fbf9}
+.as-gate-t{margin:0 0 10px;font-size:.82rem;color:var(--ink-2);line-height:1.55}
+.as-gate-row{display:flex;gap:8px;min-width:0}
+.as-gate-pw{flex:1 1 auto;min-width:0;padding:9px 12px;border:1px solid #d6e6e0;border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-size:.9rem}
+.as-gate-btn{flex:none;padding:9px 16px;border:1px solid transparent;border-radius:8px;background:var(--accent);color:#fff;font:inherit;font-size:.86rem;font-weight:600;cursor:pointer}
+.as-gate-btn:hover{background:var(--accent-ink)}
+.as-gate-btn:disabled{opacity:.6;cursor:default}
+.as-gate-msg{margin:9px 0 0;font-size:.76rem;color:#b4453c;line-height:1.5}
+.as-gate-msg[hidden]{display:none}
 .as-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 .as-kpi{display:flex;flex-direction:column;gap:2px;padding:12px 12px 11px;border:1px solid #e6f0ec;border-radius:12px;background:#f7fbf9;min-width:0}
 .as-k{font-size:.7rem;color:var(--muted);letter-spacing:-.01em}

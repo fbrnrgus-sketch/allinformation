@@ -229,9 +229,25 @@
     });
   }
 
-  function getToken() { try { return localStorage.getItem(TOKEN_KEY) || ""; } catch (e) { return ""; } }
+  /* 관리자 토큰을 두는 곳.
+     미니앱(앱 탭)에서는 이 페이지의 localStorage가 곧 앱에 저장되는 값이라,
+     토큰을 거기 두면 앱을 함께 보는 사람에게도 드러난다. 그래서 미니앱에서는
+     앱을 켜 둔 동안만 남는 sessionStorage에 두고, 사이트는 예전처럼 localStorage에 둔다. */
+  function tokenStore() {
+    try {
+      if (window.__PAGES && window.sessionStorage) return window.sessionStorage;
+      return window.localStorage;
+    } catch (e) { return null; }
+  }
+  function getToken() {
+    try { var s = tokenStore(); return (s && s.getItem(TOKEN_KEY)) || ""; } catch (e) { return ""; }
+  }
   function setToken(t) {
-    try { if (t) localStorage.setItem(TOKEN_KEY, t); else localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+    try {
+      var s = tokenStore();
+      if (!s) return;
+      if (t) s.setItem(TOKEN_KEY, t); else s.removeItem(TOKEN_KEY);
+    } catch (e) {}
   }
 
   /* ── 관리자 UI 노출 ──
@@ -264,7 +280,9 @@
   /* ── 관리자 방문 현황 카드 ──
      관리자 토큰이 확인된 브라우저에서만 카드를 보여 주고, 서버 함수
      living_visit_admin_stats(토큰, 일수)로 최근 일별 방문을 받아 그린다.
-     토큰이 없거나 만료·무효면 카드는 계속 hidden이라 일반 방문자 화면과 같다. */
+     · 사이트: 토큰이 없거나 만료·무효면 카드는 계속 hidden이라 일반 방문자 화면과 같다.
+     · 미니앱: 사용자 본인 앱이라 카드 자리를 늘 보여 주고, 토큰이 없으면 카드 안에서
+       관리자 비밀번호를 한 번 확인한 뒤 숫자를 채운다(토큰은 앱을 켜 둔 동안만 남는다). */
   var ADMIN_DAYS = 14;
 
   function adms(name) {
@@ -344,22 +362,104 @@
     box.setAttribute("data-adm-loaded", "1");
   }
 
+  /* 카드의 두 모습: 숫자(타일·그래프) / 비밀번호 확인(게이트). */
+  function showAdminStatsFace(box) {
+    var kpis = $(".as-kpis", box);
+    var chartBox = $(".as-chart-box", box);
+    var gate = $(".as-gate", box);
+    if (kpis) kpis.hidden = false;
+    if (chartBox) chartBox.hidden = false;
+    if (gate) gate.hidden = true;
+    adminGateNote(box, "");   /* 지난번 실패 문구가 남아 있지 않게 */
+  }
+
+  function adminGateNote(box, msg) {
+    var el = adms("gate-msg");
+    if (!el) return;
+    el.textContent = msg || "";
+    el.hidden = !msg;
+  }
+
+  function showAdminGate(box, msg) {
+    if (!box) return;
+    var kpis = $(".as-kpis", box);
+    var chartBox = $(".as-chart-box", box);
+    if (kpis) kpis.hidden = true;
+    if (chartBox) chartBox.hidden = true;
+
+    var gate = $(".as-gate", box);
+    if (!gate) {
+      gate = document.createElement("form");
+      gate.className = "as-gate";
+      gate.innerHTML =
+        '<p class="as-gate-t">관리자 비밀번호를 한 번 확인하면 방문 현황이 보입니다.</p>' +
+        '<div class="as-gate-row">' +
+          '<input class="as-gate-pw" type="password" autocomplete="current-password" ' +
+            'autocapitalize="none" autocorrect="off" spellcheck="false" ' +
+            'aria-label="관리자 비밀번호" placeholder="관리자 비밀번호">' +
+          '<button class="as-gate-btn" type="submit">확인</button>' +
+        '</div>' +
+        '<p class="as-gate-msg" data-adm="gate-msg" role="status" hidden></p>';
+      gate.onsubmit = function (e) { e.preventDefault(); submitAdminGate(box); };
+      box.appendChild(gate);
+    }
+    gate.hidden = false;
+    adminGateNote(box, msg);
+    box.hidden = false;
+    box.removeAttribute("hidden");
+  }
+
+  function submitAdminGate(box) {
+    var input = $(".as-gate-pw", box);
+    var btn = $(".as-gate-btn", box);
+    var pw = input ? String(input.value || "").replace(/^\s+|\s+$/g, "") : "";
+    if (!pw) { adminGateNote(box, "관리자 비밀번호를 입력해 주세요."); return; }
+    if (btn) btn.disabled = true;
+    if (input) input.disabled = true;
+    rpc("living_login", { p_pw: pw }).then(function (tok) {
+      setToken(tok);
+      showWriteUI();
+      if (input) input.value = "";
+      loadAdminStats();
+    }).catch(function (e) {
+      var m = (e && e.message) ? e.message : "비밀번호를 확인하지 못했습니다.";
+      if (/비밀번호가 올바르지 않습니다/.test(m)) m += " — 영문 소문자·숫자·하이픈을 그대로 입력해 주세요(자동 대문자·한글 전환·앞뒤 공백 주의).";
+      adminGateNote(box, m);
+      if (input) { try { input.focus(); } catch (err) {} }
+    }).then(function () {
+      if (btn) btn.disabled = false;
+      if (input) input.disabled = false;
+    });
+  }
+
   function loadAdminStats() {
     var box = $("[data-lb-admin-stats]");
     if (!box) return;
-    if (window.__PAGES) { box.hidden = true; return; }   /* 미니앱에는 통계 라우트가 없다 */
     var t = getToken();
-    if (!t) { box.hidden = true; return; }
+    if (!t) {
+      if (window.__PAGES) showAdminGate(box, "");   /* 미니앱: 카드 안에서 비밀번호 확인 */
+      else box.hidden = true;                        /* 사이트 일반 방문자: 카드 숨김 */
+      return;
+    }
     var btn = adms("refresh");
     if (btn) btn.disabled = true;
     rpc("living_visit_admin_stats", { p_token: t, p_days: ADMIN_DAYS }).then(function (data) {
-      if (!data || typeof data !== "object") { box.hidden = true; return; }
+      if (!data || typeof data !== "object") {
+        if (window.__PAGES) showAdminGate(box, "방문 현황을 받지 못했습니다. 새로고침을 눌러 주세요.");
+        else box.hidden = true;
+        return;
+      }
+      showAdminStatsFace(box);
       box.hidden = false;
       box.removeAttribute("hidden");
       paintAdminStats(data);
-    }).catch(function () {
-      /* 토큰이 만료·무효면 숨긴다. 이미 받아 둔 숫자가 있으면 그대로 남긴다. */
-      if (!box.getAttribute("data-adm-loaded")) box.hidden = true;
+    }).catch(function (e) {
+      /* 이미 받아 둔 숫자가 있으면 그대로 남긴다. */
+      if (box.getAttribute("data-adm-loaded")) return;
+      var m = (e && e.message) ? e.message : "";
+      if (/만료|비밀번호를 먼저|로그인/.test(m)) setToken("");   /* 만료·무효 토큰은 지우고 다시 확인받는다 */
+      if (window.__PAGES) showAdminGate(box, m || "방문 현황을 받지 못했습니다.");
+      else box.hidden = true;
     }).then(function () {
       if (btn) btn.disabled = false;
     });
@@ -1593,6 +1693,7 @@
 
   window.LivingBoard = { init: init, openWrite: openWrite, initPost: initPost, renderBody: renderBody };
   window.__initBoard = initBoard;
+  window.__bindAdminStats = bindAdminStats;   /* 미니앱 라우터가 화면을 다시 그린 뒤 카드를 다시 잇는다 */
   window.__initPost = initPost;
   window.__initStaticPost = initStaticPost;
 
