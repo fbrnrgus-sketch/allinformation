@@ -1,1 +1,15 @@
+# 네이버 소유확인 파일은 .html 주소 그대로 200으로 서빙한다(pretty URL 308 방지).
 /naver35aab47bb1834198c6db3a8081905a49.html  /naver35aab47bb1834198c6db3a8081905a49  200
+
+# 예전 메뉴 주소 → 지금 화면. 빈 안내 페이지만 남기지 않고 301로 넘긴다.
+# (건물주소 → 상세 글처럼 짧은 주소도 함께 넘긴다. site/에 같은 이름의 안내 stub이 있지만
+#  Cloudflare Pages는 _redirects 규칙을 먼저 적용하므로 301이 이긴다.)
+/calculator              /k-pass-calculator  301
+/discounts               /                   301
+/guide-earned-income-credit  /post-earned-income-credit  301
+/guide-energy            /post-energy-voucher  301
+/guide-family            /post-child-allowance  301
+/guide-jobs-training     /post-national-employment-support  301
+/guide-transit           /post-k-pass  301
+/guide-youth-housing     /post-youth-monthly-rent  301
+/seoul-2027-changes      /post-seoul-2027-changes  301

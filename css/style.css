@@ -66,6 +66,20 @@ main{padding:0 0 64px}
 .board-intro{margin:0;max-width:560px;color:var(--muted);font-size:.88rem;line-height:1.7}
 .board-total{margin:0;color:var(--faint);font-size:.78rem;font-variant-numeric:tabular-nums;white-space:nowrap}
 
+/* ── 첫 화면 바로가기·주제 안내 (2026-12-18) ── */
+.quick{margin:0 0 6px;padding:0 0 16px}
+.quick-h{margin:0 0 8px;font-size:.7rem;font-weight:600;letter-spacing:.06em;color:var(--faint)}
+.quick-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.quick-item{display:grid;grid-template-columns:132px minmax(0,1fr);gap:2px 14px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line)}
+.quick-item:hover{text-decoration:none}
+.quick-item .qi-t{color:var(--link);font-size:.88rem;font-weight:600;letter-spacing:-.01em}
+.quick-item:hover .qi-t{color:var(--link-deep);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.quick-item .qi-d{color:var(--muted);font-size:.82rem;line-height:1.65}
+.quick-tags{margin:10px 0 0;color:var(--faint);font-size:.76rem;line-height:1.85}
+.quick-tags b{color:var(--ink-2);font-weight:600;margin-right:4px}
+.quick-tags a{color:var(--link);white-space:nowrap}
+.quick-tags a:hover{color:var(--link-deep);text-decoration:underline;text-underline-offset:2px}
+
 /* ── 분류 탭 + 검색 ── */
 .board-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .tabs{display:flex;gap:6px;flex-wrap:wrap}
@@ -229,6 +243,9 @@ table.tbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:
 .note{margin:30px 0 0;padding:16px 18px;background:#fafafa;border-left:2px solid #d1d5db;color:var(--muted);font-size:.82rem;line-height:1.75}
 .note.info{background:#fafafa;border-left-color:var(--accent)}
 .note strong{color:var(--ink-2);font-weight:600}
+
+/* 본문 속 주소·식별자 (문의하기 등) */
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;background:var(--line-soft);border:1px solid var(--line);border-radius:3px;padding:1px 5px;color:var(--ink-2);word-break:break-all}
 
 /* ── 계산기 ── */
 .calc{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:24px 0 8px}
@@ -473,6 +490,11 @@ table.tbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:
   .board-top h1{font-size:1.34rem}
   .board-intro{font-size:.84rem}
   .board-total{font-size:.74rem}
+  .quick{padding-bottom:12px}
+  .quick-item{grid-template-columns:1fr;gap:1px;padding:9px 0}
+  .quick-item .qi-t{font-size:.86rem}
+  .quick-item .qi-d{font-size:.79rem;line-height:1.6}
+  .quick-tags{font-size:.73rem;line-height:1.9}
   .board-bar{gap:10px;padding:10px 0}
   .tabs{gap:2px}
   .tab{font-size:.8rem;padding:5px 11px}
