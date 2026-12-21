@@ -175,8 +175,8 @@ main{padding:0 0 64px}
 .apk-download{margin:18px 0 22px;padding:16px 18px;border:1px solid #cfe3dc;border-radius:12px;background:#f3f9f7}
 .lb-body .apk-download p{margin:0 0 10px;white-space:normal}
 .lb-body .apk-download .apk-t{margin:0 0 12px;font-size:.95rem;color:var(--ink)}
-.lb-body .apk-download .btn{display:inline-block;font-size:.9rem;padding:10px 16px;text-decoration:none}
-.lb-body .apk-download .btn:hover{text-decoration:none}
+.lb-body .apk-download .btn{display:inline-block;font-size:.9rem;padding:10px 16px;color:#fff;text-decoration:none}
+.lb-body .apk-download .btn:hover{color:#fff;background:#000;text-decoration:none}
 .lb-link-wrap{margin:26px 0 0}
 .lb-link-wrap a{font-weight:600}
 .lb-owner{display:flex;gap:8px;margin:34px 0 0;padding-top:20px;border-top:1px solid var(--line)}
