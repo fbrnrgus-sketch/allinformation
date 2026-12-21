@@ -13,6 +13,21 @@
       <link>https://livingbenefits.pages.dev/</link>
     </image>
     <item>
+      <title>차량운행일지 앱 제작기 — 광고 없는 자동 기록 앱을 AI와 11번 고쳐 만든 과정</title>
+      <link>https://livingbenefits.pages.dev/post-vehicle-log-app-story</link>
+      <guid isPermaLink="true">https://livingbenefits.pages.dev/post-vehicle-log-app-story</guid>
+      <pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate>
+      <category>꿀팁</category>
+      <description><![CDATA[<p class="lead">차량운행일지 앱을 새로 깔 때마다 광고가 먼저 뜨고, 회사에 낼 양식은 따로 없고, 쓰는 방식과 어긋났습니다. 내 생활 방식에 맞는 앱이 없으면 직접 만들면 되지 않을까 싶어 AI와 함께 차량운행일지 앱을 만들었습니다. 블루투스 자동 기록부터 v1.12까지, 11번 고쳐 만든 과정을 정리했습니다.</p>
+
+      <div class="lb-body"><p>차량운행일지 앱을 새로 깔 때마다 같은 자리에서 멈춥니다.</p><p>기록하러 들어갔는데 광고가 먼저 뜨고, 회사에 낼 양식은 따로 없고, 제가 쓰는 방식과는 조금씩 어긋납니다.</p><p>몇 개를 지우고 다시 깔기를 반복하다가 문득 생각했습니다. 내 생활 방식에 맞는 앱이 없으면, 내가 만들면 되지 않을까.</p><p>개발을 처음부터 혼자 배워서 하기는 쉽지 않습니다. 그런데 요즘은 AI와 함께라면 이야기가 달라집니다.</p><p>저는 메타의 뮤즈에게 제가 원하는 차량일지의 모습을 말로 설명했습니다. 광고는 없어야 하고, 회사 제출용과 세무 신고용을 나눠 적을 수 있어야 하고, 운전할 때 손이 최대한 덜 가야 한다고요.</p><p>그렇게 저만의 차량운행일지 앱 만들기가 시작됐습니다.</p><figure class="lb-figure"><img class="lb-img" src="https://livingbenefits.pages.dev/images/vehicle-log-app-home.jpg" alt="사진 1 — 차량운행일지 앱 홈 화면" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption>이미지를 불러오지 못했습니다. <a href="https://livingbenefits.pages.dev/images/vehicle-log-app-home.jpg" target="_blank" rel="noopener nofollow">사진 1 — 차량운행일지 앱 홈 화면 원본 열기</a></figcaption></figure><h2>1. 차량운행일지 앱, 왜 돈 주고 사지 않고 만들었나</h2><p>처음부터 거창한 계획은 없었습니다.</p><p>기존 앱들이 나쁜 게 아니라, 제 상황과 맞지 않았습니다. 하루에 여러 곳을 돌아다니는 일이 많고, 차를 바꿔 타는 날도 있고, 회사에 내는 기록과 집에서 보는 기록이 달라야 할 때도 있습니다.</p><p>앱을 고르는 기준은 결국 하나였습니다. 내가 원하는 항목만, 내가 원하는 순서대로, 광고 없이 보여 주는 앱.</p><p>그 조건을 다 만족하는 앱을 찾지 못해서 직접 만들기로 했습니다.</p><h2>2. 첫 버전에서 바로 보인 문제</h2><p>첫 버전은 나름대로 알찼습니다.</p><p>차량마다 개인용, 회사 제출용, 세무 신고용으로 나눠 기록할 수 있게 했고, 말로 입력하는 기능과 한 달 통계, 엑셀에서 열 수 있는 파일 내보내기도 넣었습니다.</p><p>겉보기에는 그럴듯했지만 실제로 써 보니 부족한 점이 금방 드러났습니다.</p><p>가장 큰 불편은 출발 시간과 도착 시간을 손으로 적는 일이었습니다. 운전을 마치고 차에서 내리면 이미 다른 일이 시작되는데, 그때마다 앱을 열어 시간을 찍는 게 생각보다 번거로웠습니다.</p><h2>3. 차에 타면 시작되고, 내리면 물어보게</h2><p>그래서 차량 블루투스가 연결되면 운행이 시작된 것으로 보고, 연결이 끊기면 도착으로 기록하게 바꿨습니다.</p><p>블루투스가 붙는 순간이 곧 시동을 걸고 출발하는 순간이니, 시간도 그때 자동으로 남습니다.</p><p>그런데 여기서 또 다른 문제가 생겼습니다.</p><p>앱을 닫아 두면 연결을 놓칠 수 있었고, 블루투스가 잠깐 끊겼다고 해서 운행이 끝난 것도 아니었습니다. 헤드셋으로 바뀌거나 신호가 흔들릴 수도 있으니까요.</p><p>그래서 앱이 뒤에서도 조용히 지켜보게 하고, 운행이 시작되거나 끝날 때 팝업으로 알려 주게 했습니다.</p><p>블루투스가 끊기면 바로 끝내지 않고 &quot;운행 종료인가요, 계속 운행하나요?&quot;라고 먼저 묻도록 했습니다. 기록이 엉뚱하게 끊기는 것보다, 한 번 물어보는 편이 낫다고 생각했습니다.</p><h2>4. 위치는 동까지만, API 키는 내 폰에만</h2><p>위치도 자동으로 남기게 했지만, 세부 주소까지 기록할 필요는 없다고 판단했습니다.</p><p>그래서 출발지와 도착지는 동 단위까지만 적습니다. 어디쯤 다녀왔는지는 알 수 있으면서, 지나치게 자세한 기록은 남기지 않는 방식입니다.</p><p>이미 적혀 있던 주소도 한 번에 동 단위로 정리할 수 있게 했습니다.</p><p>빈칸을 채워 주는 AI 기능도 조심해서 붙였습니다.</p><p>Gemini API 키는 앱 안에 넣어 두지 않고, 사용자가 직접 입력해 자기 휴대폰에만 저장합니다. 백업 파일에도 키가 들어가지 않습니다.</p><p>편리함만큼이나 내 정보가 어디에 남는지도 중요하다고 생각했습니다.</p><h2>5. 다른 AI의 눈으로 다시 본 앱</h2><p>재미있는 점은 이 앱이 뮤즈 혼자 만든 것이 아니라는 것입니다.</p><p>또 다른 AI인 피클에게 앱을 보여 주고 부족한 점을 물었습니다.</p><p>피클은 기록을 백업하고 되돌릴 수 있는 방법이 필요하다고 짚었습니다. 휴대폰을 바꾸거나 앱을 지우면 그동안 쌓은 기록이 한 번에 사라질 수 있기 때문입니다.</p><p>회사나 세무용으로 내기 좋은 운행기록부 양식, 블루투스 종료 신호를 놓쳤을 때 손으로 마감하는 방법도 함께 제안했습니다.</p><p>나중에는 피클이 직접 수정본을 만들어 주기도 했습니다. 차량의 최초 주행거리를 한 번만 적으면 이후 운행 거리가 자동으로 이어지는 기능이었습니다. 덕분에 매번 계기판 숫자를 계산해 적는 일이 사라졌습니다.</p><p>합치는 과정이 늘 순탄했던 것은 아닙니다.</p><p>피클이 어느 날 확인 창이 뜨지 않는 작은 결함을 찾아냈습니다. 한 줄이 빠져 있어 복원과 되돌리기 같은 중요한 기능이 멈출 수 있는 문제였습니다.</p><p>그 지적 덕분에 사용자에게 배포하기 전에 고칠 수 있었습니다. AI 둘이 서로 만든 것을 보고, 부족한 곳을 짚어 주고, 다시 고치는 과정이 꽤 든든했습니다.</p><figure class="lb-figure"><img class="lb-img" src="https://livingbenefits.pages.dev/images/vehicle-log-version-flow.jpg" alt="사진 2 — 11번의 수정 과정" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption>이미지를 불러오지 못했습니다. <a href="https://livingbenefits.pages.dev/images/vehicle-log-version-flow.jpg" target="_blank" rel="noopener nofollow">사진 2 — 11번의 수정 과정 원본 열기</a></figcaption></figure><h2>6. 11번의 수정, 그때마다 이유가 있었습니다</h2><p>버전이 올라갈 때마다 기능을 무작정 늘린 것은 아닙니다.</p><p>실제로 써 보며 불편했던 지점을 하나씩 고쳤고, 그게 11번이었습니다.</p><ul><li>v1.0 차량별 기록, 음성 입력, 통계, 파일 내보내기로 시작</li><li>v1.1 블루투스 연결과 해제로 자동 기록</li><li>v1.2 백업과 복원, 제출용 운행기록부, 진행 중 운행 마감</li><li>v1.3 백업 파일을 구글 드라이브에 저장</li><li>v1.4 앱을 닫아도 지켜보기, 운행 종료 팝업</li><li>v1.5 위치 자동 기록, 종료인지 계속 운행인지 묻기</li><li>v1.6 운행 시작 팝업, 출발 시간부터 먼저 저장, 상태 진단</li><li>v1.7 Gemini AI로 목적 같은 빈칸 자동 채우기</li><li>v1.8 최초 주행거리부터 자동으로 이어지는 누적 기록</li><li>v1.9 위치 주소는 동까지만 기록</li><li>v1.10 확인 창 결함 수정, 기존 주소 일괄 정리</li><li>v1.11 최초 주행거리를 등록하면 안내 배너 숨기기</li></ul><p>목록으로 보면 길어 보이지만, 하나하나가 &quot;실제로 써 보니 이게 불편했다&quot;에서 나온 수정입니다.</p><p>특히 신경 쓴 것은 업데이트할 때 기존 기록이 사라지지 않는 점이었습니다. 새 버전을 설치해도 지금까지 쌓인 자료가 그대로 이어져야 안심하고 쓸 수 있으니까요.</p><h2>7. 만들고 나서 달라진 점</h2><p>이제 차에 타면 앱이 운행 시작을 알아차리고, 내리면 끝났는지 물어봅니다.</p><p>시간과 위치는 자동으로 채워지고, 목적 같은 빈칸은 AI가 도와줍니다. 저는 마지막에 한 번 확인만 하면 됩니다.</p><p>완벽한 앱이라고 말하기는 어렵습니다. 실제 도로에서 더 써 보며 다듬을 부분도 남아 있습니다.</p><p>그래도 광고를 보지 않아도 되고, 제가 원하는 방식으로 기록되고, 불편한 점이 생기면 바로 고칠 수 있다는 점이 가장 마음에 듭니다.</p><p>예전에는 앱이 정해 준 방식에 제가 맞춰야 했다면, 이제는 제 생활 방식에 앱이 맞춰 가고 있습니다.</p><p>AI와 함께 만든다는 것은 거창한 개발보다, 내 불편을 말하면 그때그때 고쳐 나가는 과정에 가까웠습니다.</p><p>앞으로도 이 차량운행일지는 조금씩 계속 달라질 것 같습니다. 쓰는 사람이 저이니, 불편한 점이 생기면 또 고치면 되니까요.</p><h2>앱 내려받기 — 안드로이드 APK</h2><div class="apk-download"><p class="apk-t"><strong>차량운행일지 앱 v1.12</strong> · 안드로이드 APK</p><p><a class="btn" href="https://livingbenefits.pages.dev/files/vehicle-log-v1.12.apk" download="vehicle-log-v1.12.apk">차량운행일지 APK 다운로드</a></p></div><ul><li>안드로이드 휴대폰용 설치 파일(APK)입니다. 내려받은 파일을 열고, 안내가 나오면 ‘출처를 알 수 없는 앱 설치 허용’을 켜면 설치됩니다.</li><li>Gemini API 키는 앱에 들어 있지 않습니다. 빈칸 자동 채우기를 쓰려면 앱 설정에서 직접 입력하세요.</li><li>새 버전을 설치해도 지금까지 쌓인 기록은 그대로 이어집니다.</li></ul></div>
+
+      <h2 id="links">공식 링크</h2>
+      <ul class="links"><li><a href="https://www.hometax.go.kr" rel="noopener" target="_blank">국세청 홈택스</a><span>업무용승용차 운행기록부 제출·조회</span></li><li><a href="https://aistudio.google.com/app/apikey" rel="noopener" target="_blank">Google AI Studio — API 키</a><span>Gemini API 키 발급·관리</span></li><li><a href="https://ai.google.dev/gemini-api/docs/pricing" rel="noopener" target="_blank">Gemini API 요금과 무료 등급</a><span>모델별 무료 등급 제공 여부·과금 기준</span></li></ul>
+
+      <p class="note info">이 글은 운영자가 직접 기획하고 AI와 함께 만들어 사용한 차량운행일지 앱의 제작 과정을 정리한 기록입니다. 앱 기능과 버전 내용은 2026년 12월 기준이며, 이후 달라질 수 있습니다.</p>]]></description>
+    </item>
+    <item>
       <title>올리브영 &#x27;12월 올영신상위크&#x27; 12월 21~25일 — 신상 15% 할인쿠폰·최대 90% 쿠폰뽑기</title>
       <link>https://livingbenefits.pages.dev/post-oliveyoung-sinsang-week-2026</link>
       <guid isPermaLink="true">https://livingbenefits.pages.dev/post-oliveyoung-sinsang-week-2026</guid>
@@ -1314,57 +1329,6 @@ A. 보건복지부는 시행 초기 6개월간 계도기간을 운영하며 계�
       <ul class="links"><li><a href="https://news.bucheon.go.kr/home/kor/M989786918/board.do?act=detail&idx=cb00d1a0008a85e71a41b8741facbffe44d6823e1032c58d4bc416a68adb7a17" rel="noopener" target="_blank">생생부천 — 부천페이 인센티브, 내년 1월 6일부터 '충전' 아닌 '결제' 때 지급(2026.11.24)</a><span>전환 일정·전환캐시·중단 기간</span></li><li><a href="http://www.bucheon.go.kr/site/program/board/basicboard/list?boardtypeid=27296&menuid=148006004013002" rel="noopener" target="_blank">부천시 부천지역화폐 공지사항 — 부천페이 구매혜택한도 월30만원, 인센티브 10%(2026년 12월)</a><span>12월 한도·인센티브·문의</span></li><li><a href="https://www.bucheon.go.kr" rel="noopener" target="_blank">부천시청</a><span>공지사항·365콜센터 032-320-3000</span></li></ul>
 
       <p class="note info">이 글은 부천시 공지(2026.11.23), 부천시 개편 발표(생생부천, 2026.11.24)의 공개 자료를 정리한 참고 정보입니다. 제도 내용과 금액은 예산·고시·조례에 따라 바뀔 수 있으므로 신청 전 공식 사이트에서 확인하세요.</p>]]></description>
-    </item>
-    <item>
-      <title>화성시 코리요 그랜드 페스티벌 — 12월 31일까지 지역화폐 10% 인센티브 + 10% 캐시백</title>
-      <link>https://livingbenefits.pages.dev/post-hwaseong-koriyo-grand-festival-2026</link>
-      <guid isPermaLink="true">https://livingbenefits.pages.dev/post-hwaseong-koriyo-grand-festival-2026</guid>
-      <pubDate>Thu, 17 Dec 2026 09:00:00 +0900</pubDate>
-      <category>할인·감면</category>
-      <description><![CDATA[<p class="lead">화성특례시가 국가 단위 소비촉진 행사인 ‘코리아 그랜드 페스티벌’에 맞춰 12월 1일부터 31일까지 지역화폐 캐시백 이벤트 ‘코리요 그랜드 페스티벌’을 엽니다. 기존 충전 인센티브 10%에 결제금액의 10% 캐시백이 더해져 최대 20% 혜택을 받을 수 있고, 캐시백은 1인당 최대 3만 원까지 지원됩니다.</p>
-
-      <div class="summary-box">
-        <h2>핵심 요약</h2>
-        <dl><div><dt>행사 기간</dt><dd>2026.12.1(화) ~ 12.31(목)</dd></div><div><dt>혜택</dt><dd>지역화폐 충전 인센티브 10% + 결제금액 10% 캐시백 = 최대 20%</dd></div><div><dt>캐시백 조건</dt><dd>본인 충전금으로 3만 원 이상 결제 시 지급 · 1인당 최대 3만 원</dd></div><div><dt>캐시백 사용 기한</dt><dd>2027.3.31까지</dd></div><div><dt>조기 종료</dt><dd>준비된 예산 소진 시 행사 조기 종료 가능</dd></div></dl>
-      </div>
-
-      <h2 id="about">화성시 코리요 그랜드 페스티벌 — 12월 31일까지 지역화폐 10% 인센티브 + 10% 캐시백, 어떤 제도인가요</h2>
-      <p>화성시 대표 캐릭터 코리요를 앞세운 지역화폐 소비 축제입니다. 시민은 지역화폐를 충전할 때 붙는 10% 인센티브에 더해, 가맹점에서 결제하면 결제금액의 10%를 캐시백으로 받습니다. 캐시백은 본인 충전금으로 3만 원 이상 결제할 때 지급되고 1인당 최대 3만 원이며, 받은 캐시백은 2027년 3월 31일까지 쓸 수 있습니다. 준비된 예산이 소진되면 행사는 조기 종료될 수 있습니다.</p>
-
-      <h2 id="who">지원 대상과 자격</h2>
-      <ul><li>화성특례시에서 지역화폐(화성사랑상품권)를 쓰는 시민</li><li>12월에 화성 관내 가맹점에서 장을 볼 계획인 사람</li><li>충전 인센티브와 결제 캐시백을 함께 받으려는 사람</li><li>관내 소상공인·가맹점 운영자</li></ul>
-
-      <h2 id="amount">금액과 혜택</h2>
-      <div class="scroll-x">
-        <table class="tbl">
-          <caption>12월 지역화폐 혜택</caption>
-          <tbody><tr><th>충전 인센티브</th><td>충전액의 10%</td></tr><tr><th>결제 캐시백</th><td>결제금액의 10%(본인 충전금 3만 원 이상 결제 시)</td></tr><tr><th>1인 캐시백 한도</th><td>최대 3만 원</td></tr><tr><th>캐시백 사용 기한</th><td>2027.3.31까지</td></tr></tbody>
-        </table>
-      </div>
-      <p>캐시백은 결제할 때마다 쌓이지만 1인당 3만 원이 상한입니다. 충전 인센티브는 지역화폐 충전 단계에서 붙는 혜택이라 별도 신청 없이 함께 받을 수 있습니다. 예산이 떨어지면 기간이 남아도 행사가 끝날 수 있습니다.</p>
-
-      <h2 id="when">신청 기간과 지급 시기</h2>
-      <div class="scroll-x">
-        <table class="tbl">
-          <caption>화성특례시 보도자료(2026.11.26) 기준</caption>
-          <tbody><tr><th>행사 기간</th><td>2026.12.1(화) ~ 12.31(목)</td></tr><tr><th>캐시백 사용</th><td>지급일 ~ 2027.3.31</td></tr></tbody>
-        </table>
-      </div>
-      <p>12월 31일까지 결제한 금액에 캐시백이 붙습니다. 캐시백 사용 기한은 2027년 3월 31일이므로 연말에 받은 캐시백은 1분기에 쓰면 됩니다.</p>
-
-      <h2 id="how">신청 방법</h2>
-      <ol class="steps"><li><b>지역화폐 준비</b>화성시 지역화폐(화성사랑상품권) 앱·카드를 준비하고 본인 충전금을 채웁니다.</li><li><b>충전 인센티브 확인</b>충전할 때 10% 인센티브가 붙는지 잔액에서 확인합니다.</li><li><b>가맹점에서 결제</b>화성 관내 가맹점에서 3만 원 이상 결제하면 결제금액의 10%가 캐시백으로 쌓입니다. 1인당 3만 원까지입니다.</li><li><b>캐시백 사용</b>받은 캐시백은 2027년 3월 31일까지 사용합니다.</li></ol>
-
-      <h2 id="caution">주의할 점</h2>
-      <ul><li>캐시백은 1인당 최대 3만 원까지만 지급됩니다.</li><li>캐시백은 본인 충전금으로 3만 원 이상 결제할 때 붙습니다.</li><li>준비된 예산이 소진되면 12월 31일 전이라도 조기 종료될 수 있습니다.</li><li>캐시백 사용 기한은 2027년 3월 31일입니다.</li><li>가맹점이 아닌 업종에서는 결제해도 혜택이 붙지 않습니다.</li></ul>
-
-      <h2 id="faq">자주 묻는 질문</h2>
-      <div class="faq"><details><summary>최대 20%는 어떻게 계산되나요?</summary><div class="a"><p>지역화폐를 충전할 때 붙는 인센티브 10%와 가맹점 결제 시 쌓이는 캐시백 10%를 더한 값입니다. 캐시백은 1인당 최대 3만 원까지만 지급됩니다.</p></div></details><details><summary>캐시백은 언제 들어오나요?</summary><div class="a"><p>본인 충전금으로 3만 원 이상 결제하면 결제금액의 10%가 캐시백으로 지급됩니다. 받은 캐시백은 2027년 3월 31일까지 쓸 수 있습니다.</p></div></details><details><summary>신청은 따로 해야 하나요?</summary><div class="a"><p>화성시 보도자료에는 별도 신청 절차가 안내되지 않았습니다. 지역화폐 충전·결제 과정에서 자동으로 적용되는 방식이므로, 앱에서 잔액과 캐시백 적립 내역을 확인하세요.</p></div></details><details><summary>행사가 조기 끝날 수 있나요?</summary><div class="a"><p>준비된 예산이 소진되면 12월 31일 전이라도 조기 종료될 수 있습니다. 12월 안에 쓸 계획이라면 앱 공지로 예산 상황을 확인하는 편이 안전합니다.</p></div></details><details><summary>화성시 밖에서도 쓸 수 있나요?</summary><div class="a"><p>이 행사는 화성특례시 지역화폐 캐시백 이벤트이므로 화성 관내 가맹점 결제가 대상입니다. 다른 지역화폐의 캐시백 행사는 해당 지자체 공지를 확인하세요.</p></div></details></div>
-
-      <h2 id="links">공식 링크</h2>
-      <ul class="links"><li><a href="https://www.hscity.go.kr/www/user/bbs/BD_selectBbs.do?q_bbsCode=1051&q_bbscttSn=20261126085755173" rel="noopener" target="_blank">화성특례시 보도자료 — 화성특례시, 12월 '코리요 그랜드 페스티벌' 캐시백 이벤트 실시(2026.11.26)</a><span>기간·인센티브·캐시백 조건·한도</span></li><li><a href="https://www.hscity.go.kr" rel="noopener" target="_blank">화성특례시</a><span>지역화폐 안내·문의 1577-4200</span></li></ul>
-
-      <p class="note info">이 글은 화성특례시 보도자료(2026.11.26)의 공개 자료를 정리한 참고 정보입니다. 제도 내용과 금액은 예산·고시·조례에 따라 바뀔 수 있으므로 신청 전 공식 사이트에서 확인하세요.</p>]]></description>
     </item>
   </channel>
 </rss>

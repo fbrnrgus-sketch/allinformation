@@ -171,6 +171,12 @@ main{padding:0 0 64px}
 /* viewBox만 있고 크기가 없는 SVG는 컨테이너 폭까지 늘어나므로 아이콘 크기로 제한한다. */
 .lb-body img.lb-img[src$=".svg" i]{max-width:min(100%,420px)}
 .lb-body a.lb-img-link{display:inline-block;padding:2px 0;color:var(--accent-ink);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+/* APK 다운로드 상자 — 본문의 [[APK_DOWNLOAD]] 줄이 된다(제작기 글). */
+.apk-download{margin:18px 0 22px;padding:16px 18px;border:1px solid #cfe3dc;border-radius:12px;background:#f3f9f7}
+.lb-body .apk-download p{margin:0 0 10px;white-space:normal}
+.lb-body .apk-download .apk-t{margin:0 0 12px;font-size:.95rem;color:var(--ink)}
+.lb-body .apk-download .btn{display:inline-block;font-size:.9rem;padding:10px 16px;text-decoration:none}
+.lb-body .apk-download .btn:hover{text-decoration:none}
 .lb-link-wrap{margin:26px 0 0}
 .lb-link-wrap a{font-weight:600}
 .lb-owner{display:flex;gap:8px;margin:34px 0 0;padding-top:20px;border-top:1px solid var(--line)}
