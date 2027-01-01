@@ -31,9 +31,9 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="css/style.css?v=20270101c">
-<link rel="stylesheet" href="css/clay.css?v=20270101c">
-<script defer src="js/app.js?v=20270101c"></script>
+<link rel="stylesheet" href="css/style.css?v=20270101d">
+<link rel="stylesheet" href="css/clay.css?v=20270101d">
+<script defer src="js/app.js?v=20270101d"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://livingbenefits.pages.dev/#website","url":"https://livingbenefits.pages.dev/","name":"생활혜택 길라잡이","alternateName":"생활혜택 게시판","description":"정부·지자체 지원금과 생활 할인을 제도 하나당 글 한 편으로 정리한 민간 정보 블로그입니다.","inLanguage":"ko-KR","publisher":{"@id":"https://livingbenefits.pages.dev/#organization"}},{"@type":"Organization","@id":"https://livingbenefits.pages.dev/#organization","name":"생활혜택 길라잡이","url":"https://livingbenefits.pages.dev/","sameAs":["https://blog.naver.com/eagleforce","https://weeklyrecharge.tistory.com/","https://www.instagram.com/smileseven/"],"logo":{"@type":"ImageObject","@id":"https://livingbenefits.pages.dev/#logo","url":"https://livingbenefits.pages.dev/images/og/logo.png","width":512,"height":512,"caption":"생활혜택 길라잡이"}}]}</script>
 </head>
 <body class="home">
@@ -71,7 +71,97 @@
   <div class="bg-glow" aria-hidden="true"></div>
   <div class="wrap">
 
-    <!-- ── 게시판 — 맨 위 메인 ───────────────────────────────── -->
+    <!-- ── 1. 생활혜택 한눈에 — 클레이 벤토 4카드 (K-패스 제외) ── -->
+    <section class="sec" id="bento" aria-labelledby="bento-title">
+      <div class="sec-head">
+        <h2 id="bento-title">생활혜택 한눈에</h2>
+        <p><b>2027년 1월 1일</b> 기준 · 매일 아침 업데이트</p>
+      </div>
+
+      <div class="bento reveal">
+
+        <!-- 1. 내 맞춤 지원금 -->
+        <article class="cell clay tilt c-benefit" data-tilt>
+          <div class="cell-top">
+            <span class="cell-ico"><img src="/images/clay-shield.jpg" alt="" width="420" height="420"></span>
+            <span class="tag green">맞춤 혜택</span>
+          </div>
+          <h3>내 맞춤 지원금</h3>
+          <p class="kpi"><strong>75</strong><span>개 제도</span></p>
+          <p class="desc">나이·거주 지역·가구 상황·소득, 네 가지만 고르면 지금 신청할 수 있는 지원금·할인만 공식 신청처와 함께 보여 드립니다.</p>
+          <div class="mini-stats">
+            <span><b>64</b> 지원금</span>
+            <span><b>92</b> 할인·감면</span>
+            <span><b>2027</b> 기준 갱신</span>
+          </div>
+          <p class="facts-cap">2027년 1월 1일, 새로 바뀐 것</p>
+          <ul class="facts">
+            <li><a href="post-earned-income-credit.html">근로장려금 2027</a></li>
+            <li><a href="post-youth-monthly-rent.html">청년월세 지원 2027</a></li>
+            <li><a href="post-national-employment-support.html">국민취업지원제도 2027</a></li>
+            <li><a href="post-child-allowance.html">아동수당 2027</a></li>
+            <li><a href="post-basic-pension.html">기초연금 2027</a></li>
+          </ul>
+          <p class="facts-cap">고르는 것은 딱 네 가지</p>
+          <div class="pick-chips" aria-hidden="true"><span>나이</span><span>거주 지역</span><span>가구 상황</span><span>소득</span></div>
+          <a class="cell-cta" href="eligibility.html">맞춤 혜택 찾기 <span aria-hidden="true">→</span></a>
+          <span class="glare" aria-hidden="true"></span>
+        </article>
+
+        <!-- 2. 생활 할인·감면 -->
+        <article class="cell clay tilt c-discount" data-tilt>
+          <div class="cell-top">
+            <span class="cell-ico"><img src="/images/clay-discount.jpg" alt="" width="420" height="420"></span>
+            <span class="tag coral"><i class="blink" aria-hidden="true"></i>마감 임박 D-2</span>
+          </div>
+          <h3>생활 할인·감면</h3>
+          <p class="kpi"><strong>29</strong><span>건 진행 중</span></p>
+          <ul class="facts">
+            <li><a href="post-lottemart-tongkeun-day-newyear-2027.html">롯데마트 새해 첫 통큰데이 12월 31일~1월 3일</a><span class="due">D-2 · 1/3</span></li>
+            <li><a href="post-emart-whale-festa-2027-newyear.html">이마트 고래잇 페스타 2027 새해 첫 할인</a><span class="due">D-2 · 1/3</span></li>
+            <li><a href="post-traders-samsung-card-dec-week4-2026.html">트레이더스 12월 넷째 주</a><span class="due">D-2 · 1/3</span></li>
+          </ul>
+          <a class="cell-cta" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면 92편 전체 보기 <span aria-hidden="true">→</span></a>
+          <span class="glare" aria-hidden="true"></span>
+        </article>
+
+        <!-- 3. 정책홍보·변화 -->
+        <article class="cell clay tilt c-policy" data-tilt>
+          <div class="cell-top">
+            <span class="cell-ico"><img src="/images/clay-bulb.jpg" alt="" width="420" height="420"></span>
+            <span class="tag sky">2027 새 소식</span>
+          </div>
+          <h3>정책홍보·변화</h3>
+          <p class="kpi"><strong>40</strong><span>편</span></p>
+          <ul class="facts">
+            <li><a href="post-consumer-dispute-criteria-2026.html">소비자분쟁해결기준 12월 31일 개정 시행</a></li>
+            <li><a href="post-drg-bundled-payment-2027.html">7개 질병군 포괄수가 2027년 1월 1일 개정</a></li>
+            <li><a href="post-bokjiro-online-suspension-2026.html">복지로 온라인 신청 12월 30일 19시~1월 4일 8시 중단</a></li>
+          </ul>
+          <a class="cell-cta" href="index.html?cat=%EC%A0%95%EC%B1%85%ED%99%8D%EB%B3%B4">정책홍보 보기 <span aria-hidden="true">→</span></a>
+          <span class="glare" aria-hidden="true"></span>
+        </article>
+
+        <!-- 4. 생활 꿀팁 -->
+        <article class="cell clay tilt c-tip" data-tilt>
+          <div class="cell-top">
+            <span class="cell-ico"><img src="/images/clay-search.jpg" alt="" width="420" height="420"></span>
+            <span class="tag amber">생활 꿀팁</span>
+          </div>
+          <h3>생활 꿀팁</h3>
+          <p class="kpi"><strong>13</strong><span>편</span></p>
+          <ul class="facts">
+            <li><a href="post-yearend-tax-simplified-service-2027.html">연말정산 간소화 서비스 2027년 1월 15일 개통</a></li>
+            <li><a href="post-muse-150gb-drive-guide.html">뮤즈 150GB 저장공간 만들기, 정말 공짜로 생길까?</a></li>
+            <li><a href="post-transit-card-deduction-2027.html">2027년 1월부터 버스·지하철 40% 소득공제 사라진다</a></li>
+          </ul>
+          <a class="cell-cta" href="index.html?cat=%EA%BF%80%ED%8C%81">꿀팁 모아보기 <span aria-hidden="true">→</span></a>
+          <span class="glare" aria-hidden="true"></span>
+        </article>
+      </div>
+    </section>
+
+    <!-- ── 2. 생활혜택 게시판 — 한눈에 바로 아래 ─────────────── -->
     <section class="sec" id="board" aria-labelledby="board-title">
       <div class="sec-head">
         <h1 id="board-title">생활혜택 게시판</h1>
@@ -1157,7 +1247,22 @@
     </section>
 
 
-    <!-- ── 3D 히어로 배너 (게시판 아래 하단부) ─────────────── -->
+    <!-- ── 3. K-패스 계산기 — 게시판 바로 아래 단독 와이드 카드 ── -->
+    <section class="sec" id="kpass" aria-labelledby="kpass-title">
+      <article class="kpass-wide clay tilt" data-tilt>
+        <span class="cell-ico"><img src="/images/clay-calculator.jpg" alt="" width="420" height="420"></span>
+        <div class="kpass-copy">
+          <span class="tag green">바로 계산</span>
+          <h2 id="kpass-title">K-패스 계산기</h2>
+          <p class="kpi word"><strong>환급액</strong><span>정률형·정액형 비교</span></p>
+          <p class="desc">한 달 대중교통 이용금액을 넣으면 K-패스 예상 환급액을 정률형·정액형으로 비교해 보여 드립니다.</p>
+        </div>
+        <a class="btn3d primary kpass-cta" href="k-pass-calculator.html">계산기 열기 <span class="arr" aria-hidden="true">→</span></a>
+        <span class="glare" aria-hidden="true"></span>
+      </article>
+    </section>
+
+    <!-- ── 4. 하단부 — 히어로 배너(검색바 없음) ──────────────── -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="eyebrow"><span class="dot" aria-hidden="true"></span>2027년 1월 1일(금) · 매일 아침·저녁 업데이트</p>
@@ -1184,110 +1289,6 @@
 
     <!-- AdSense 슬롯 자리: 점선 박스 없이 자연스러운 여백으로만 둔다 -->
     <div class="ad-slot" data-ad-slot="home-top" aria-hidden="true"></div>
-
-    <!-- ── 3D 클레이 벤토 그리드 ─────────────────────────────── -->
-    <section class="sec" aria-labelledby="bento-title">
-      <div class="sec-head">
-        <h2 id="bento-title">생활혜택 한눈에</h2>
-        <p><b>2027년 1월 1일</b> 기준 · 매일 아침 업데이트</p>
-      </div>
-
-      <div class="bento reveal">
-
-        <!-- 1. 내 맞춤 지원금 -->
-        <article class="cell clay tilt c-benefit" data-tilt>
-          <div class="cell-top">
-            <span class="cell-ico"><img src="/images/clay-shield.jpg" alt="" width="420" height="420"></span>
-            <span class="tag green">맞춤 혜택</span>
-          </div>
-          <h3>내 맞춤 지원금</h3>
-          <p class="kpi"><strong>75</strong><span>개 제도</span></p>
-          <p class="desc">나이·거주 지역·가구 상황·소득, 네 가지만 고르면 지금 신청할 수 있는 지원금·할인만 공식 신청처와 함께 보여 드립니다.</p>
-          <div class="mini-stats">
-            <span><b>64</b> 지원금</span>
-            <span><b>92</b> 할인·감면</span>
-            <span><b>2027</b> 기준 갱신</span>
-          </div>
-          <p class="facts-cap">2027년 1월 1일, 새로 바뀐 것</p>
-          <ul class="facts">
-            <li><a href="post-earned-income-credit.html">근로장려금 2027</a></li>
-            <li><a href="post-youth-monthly-rent.html">청년월세 지원 2027</a></li>
-            <li><a href="post-national-employment-support.html">국민취업지원제도 2027</a></li>
-            <li><a href="post-child-allowance.html">아동수당 2027</a></li>
-            <li><a href="post-basic-pension.html">기초연금 2027</a></li>
-          </ul>
-          <p class="facts-cap">고르는 것은 딱 네 가지</p>
-          <div class="pick-chips" aria-hidden="true"><span>나이</span><span>거주 지역</span><span>가구 상황</span><span>소득</span></div>
-          <a class="cell-cta" href="eligibility.html">맞춤 혜택 찾기 <span aria-hidden="true">→</span></a>
-          <span class="glare" aria-hidden="true"></span>
-        </article>
-
-        <!-- 2. 생활 할인·감면 -->
-        <article class="cell clay tilt c-discount" data-tilt>
-          <div class="cell-top">
-            <span class="cell-ico"><img src="/images/clay-discount.jpg" alt="" width="420" height="420"></span>
-            <span class="tag coral"><i class="blink" aria-hidden="true"></i>마감 임박 D-2</span>
-          </div>
-          <h3>생활 할인·감면</h3>
-          <p class="kpi"><strong>29</strong><span>건 진행 중</span></p>
-          <ul class="facts">
-            <li><a href="post-lottemart-tongkeun-day-newyear-2027.html">롯데마트 새해 첫 통큰데이 12월 31일~1월 3일</a><span class="due">D-2 · 1/3</span></li>
-            <li><a href="post-emart-whale-festa-2027-newyear.html">이마트 고래잇 페스타 2027 새해 첫 할인</a><span class="due">D-2 · 1/3</span></li>
-            <li><a href="post-traders-samsung-card-dec-week4-2026.html">트레이더스 12월 넷째 주</a><span class="due">D-2 · 1/3</span></li>
-          </ul>
-          <a class="cell-cta" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면 92편 전체 보기 <span aria-hidden="true">→</span></a>
-          <span class="glare" aria-hidden="true"></span>
-        </article>
-
-        <!-- 3. 정책홍보·변화 -->
-        <article class="cell clay tilt c-policy" data-tilt>
-          <div class="cell-top">
-            <span class="cell-ico"><img src="/images/clay-bulb.jpg" alt="" width="420" height="420"></span>
-            <span class="tag sky">2027 새 소식</span>
-          </div>
-          <h3>정책홍보·변화</h3>
-          <p class="kpi"><strong>40</strong><span>편</span></p>
-          <ul class="facts">
-            <li><a href="post-consumer-dispute-criteria-2026.html">소비자분쟁해결기준 12월 31일 개정 시행</a></li>
-            <li><a href="post-drg-bundled-payment-2027.html">7개 질병군 포괄수가 2027년 1월 1일 개정</a></li>
-            <li><a href="post-bokjiro-online-suspension-2026.html">복지로 온라인 신청 12월 30일 19시~1월 4일 8시 중단</a></li>
-          </ul>
-          <a class="cell-cta" href="index.html?cat=%EC%A0%95%EC%B1%85%ED%99%8D%EB%B3%B4">정책홍보 보기 <span aria-hidden="true">→</span></a>
-          <span class="glare" aria-hidden="true"></span>
-        </article>
-
-        <!-- 4. 생활 꿀팁 -->
-        <article class="cell clay tilt c-tip" data-tilt>
-          <div class="cell-top">
-            <span class="cell-ico"><img src="/images/clay-search.jpg" alt="" width="420" height="420"></span>
-            <span class="tag amber">생활 꿀팁</span>
-          </div>
-          <h3>생활 꿀팁</h3>
-          <p class="kpi"><strong>13</strong><span>편</span></p>
-          <ul class="facts">
-            <li><a href="post-yearend-tax-simplified-service-2027.html">연말정산 간소화 서비스 2027년 1월 15일 개통</a></li>
-            <li><a href="post-muse-150gb-drive-guide.html">뮤즈 150GB 저장공간 만들기, 정말 공짜로 생길까?</a></li>
-            <li><a href="post-transit-card-deduction-2027.html">2027년 1월부터 버스·지하철 40% 소득공제 사라진다</a></li>
-          </ul>
-          <a class="cell-cta" href="index.html?cat=%EA%BF%80%ED%8C%81">꿀팁 모아보기 <span aria-hidden="true">→</span></a>
-          <span class="glare" aria-hidden="true"></span>
-        </article>
-
-        <!-- 5. K-패스 계산기 -->
-        <article class="cell clay tilt c-kpass" data-tilt>
-          <div class="cell-top">
-            <span class="cell-ico"><img src="/images/clay-calculator.jpg" alt="" width="420" height="420"></span>
-            <span class="tag green">바로 계산</span>
-          </div>
-          <h3>K-패스 계산기</h3>
-          <p class="kpi word"><strong>환급액</strong><span>정률형·정액형 비교</span></p>
-          <p class="desc">한 달 대중교통 이용금액을 넣으면 K-패스 예상 환급액을 정률형·정액형으로 비교해 보여 드립니다.</p>
-          <a class="cell-cta" href="k-pass-calculator.html">계산기 열기 <span aria-hidden="true">→</span></a>
-          <span class="glare" aria-hidden="true"></span>
-        </article>
-
-      </div>
-    </section>
 
     <!-- ── 오늘 새 글 · 마감 임박 하이라이트 ─────────────────── -->
     <section class="sec" id="highlights" aria-labelledby="hi-title">
