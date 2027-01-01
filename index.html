@@ -7,7 +7,7 @@
 <meta name="description" content="일상에 바로 쓰는 지원금·유통 할인·생활정보를 한눈에 모아 둔 게시판입니다.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://livingbenefits.pages.dev/">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#F6F8F7">
 <meta name="author" content="생활혜택 길라잡이">
 <meta name="google-adsense-account" content="ca-pub-6867588958672037">
 <meta name="google-site-verification" content="nCxuT9HewkCjaaFaEAkBViRS6xR5G5jt8mkOkxuXZSw">
@@ -29,58 +29,280 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://livingbenefits.pages.dev/images/og/home.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=20261227a">
-<script defer src="js/app.js?v=20261227a"></script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/style.css?v=20270101a">
+<link rel="stylesheet" href="css/clay.css?v=20270101a">
+<script defer src="js/app.js?v=20270101a"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://livingbenefits.pages.dev/#website","url":"https://livingbenefits.pages.dev/","name":"생활혜택 길라잡이","alternateName":"생활혜택 게시판","description":"정부·지자체 지원금과 생활 할인을 제도 하나당 글 한 편으로 정리한 민간 정보 블로그입니다.","inLanguage":"ko-KR","publisher":{"@id":"https://livingbenefits.pages.dev/#organization"}},{"@type":"Organization","@id":"https://livingbenefits.pages.dev/#organization","name":"생활혜택 길라잡이","url":"https://livingbenefits.pages.dev/","sameAs":["https://blog.naver.com/eagleforce","https://weeklyrecharge.tistory.com/","https://www.instagram.com/smileseven/"],"logo":{"@type":"ImageObject","@id":"https://livingbenefits.pages.dev/#logo","url":"https://livingbenefits.pages.dev/images/og/logo.png","width":512,"height":512,"caption":"생활혜택 길라잡이"}}]}</script>
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">본문 바로가기</a>
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="index.html">생활혜택 길라잡이</a>
-    <nav class="nav" aria-label="주요 메뉴">
-      <a href="index.html" aria-current="page">게시판</a>
+<header class="site-header clay-header">
+  <div class="wrap header-in">
+    <a class="brand" href="index.html" aria-label="생활혜택 길라잡이 — 맨 위로">
+      <svg viewBox="0 0 44 44" aria-hidden="true">
+        <defs>
+          <linearGradient id="lg-brand" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#1EA185"/><stop offset="1" stop-color="#0B5A4A"/>
+          </linearGradient>
+        </defs>
+        <rect width="44" height="44" rx="13" fill="url(#lg-brand)"/>
+        <path d="M12.5 27.5c-.6-7.6 4.4-13.4 15.4-14.6.4 9.6-4.8 15.6-13.6 16.2z" fill="#FFFFFF" opacity=".96"/>
+        <path d="M13.4 30.6c4.4-5.5 9.1-9.7 13.9-12.5" stroke="#0C5C4C" stroke-width="1.5" stroke-linecap="round" fill="none" opacity=".5"/>
+        <circle cx="31.6" cy="30.6" r="3.5" fill="#F5C25A"/>
+        <circle cx="31.6" cy="30.6" r="1.3" fill="#DD9E2C" opacity=".75"/>
+      </svg>
+      <span>생활혜택 길라잡이</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="주요 메뉴">
+      <a href="index.html" class="is-active" aria-current="page">게시판</a>
       <a href="eligibility.html">맞춤 혜택 찾기</a>
       <a href="k-pass-calculator.html">K-패스 계산기</a>
     </nav>
     <button class="btn write-open" type="button" data-lb-write hidden>+ 글쓰기</button>
+    <button class="menu-toggle" type="button" aria-controls="nav" aria-expanded="false" aria-label="메뉴 열기">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </header>
 <main id="main">
+ <div class="clay-home">
+  <div class="bg-glow" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="board-top">
-      <div>
-        <h1>생활혜택 게시판</h1>
-        <p class="board-intro">일상에 바로 쓰는 지원금·유통 할인·생활정보를 한눈에 모아 둔 게시판입니다.</p>
-      </div>
-      <p class="board-total" id="f-count" aria-live="polite">전체 209편 · 지원금 64 · 할인·감면 92 · 정책홍보 40 · 꿀팁 13</p>
-    </div>
 
-    <section class="quick" aria-labelledby="quick-title">
-      <h2 class="quick-h" id="quick-title">이 사이트에서 바로 할 수 있는 일</h2>
-      <ul class="quick-list">
-        <li><a class="quick-item" href="eligibility.html"><span class="qi-t">맞춤 혜택 찾기</span><span class="qi-d">나이·거주 지역·가구 상황·소득 네 가지만 고르면 지원금·할인 75개 제도 중 지금 신청할 수 있는 것만 추려 드립니다.</span></a></li>
-        <li><a class="quick-item" href="k-pass-calculator.html"><span class="qi-t">K-패스 계산기</span><span class="qi-d">한 달 대중교통 이용금액을 넣으면 2026년 예상 환급액을 정률형·정액형으로 비교해 보여 드립니다.</span></a></li>
-      </ul>
-      <p class="quick-tags"><b>주제별로 보기</b> <a href="index.html?cat=%EC%A7%80%EC%9B%90%EA%B8%88">지원금 64편</a> 현금·바우처·대출 · <a href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면 92편</a> 교통·통신·공과금·문화 · <a href="index.html?cat=%EC%A0%95%EC%B1%85%ED%99%8D%EB%B3%B4">정책홍보 40편</a> 모집·캠페인 · <a href="index.html?cat=%EA%BF%80%ED%8C%81">꿀팁 13편</a> 써 본 요령</p>
+    <!-- ── 3D 히어로 ─────────────────────────────────────────── -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>2027년 1월 1일(금) · 매일 아침·저녁 업데이트</p>
+        <h1 id="hero-title">2027년 내 맞춤 지원금 <span class="amp">&amp;</span><br>생활 할인, <span class="hl">한눈에</span></h1>
+        <p class="lead">나이·거주 지역·가구·소득만 고르면 지금 신청할 수 있는 <b>75개 제도</b>를 골라 드리고, 매일 새 글과 마감 임박 혜택을 한곳에 모아 드립니다.</p>
+
+        <div class="hero-actions">
+          <a class="btn3d primary" href="eligibility.html">맞춤 혜택 찾기 <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn3d ghost" href="#highlights">오늘 새 글 11편</a>
+        </div>
+
+        <form class="hero-search" id="search-form" role="search" autocomplete="off">
+          <svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.6-3.6"></path>
+          </svg>
+          <input id="q" type="search" name="q" placeholder="지원금·할인·정책 검색 (예: 아동수당, 11번가)" aria-label="게시판 통합 검색" enterkeyhint="search">
+          <button class="s-clear" id="q-clear" type="button" hidden aria-label="검색어 지우기">×</button>
+          <button class="s-submit" type="submit">검색</button>
+        </form>
+        <p class="search-status" id="search-status" aria-live="polite">인기 검색어: <button type="button" class="kw" data-q="아동수당">아동수당</button><span class="dash">·</span><button type="button" class="kw" data-q="11번가">11번가</button><span class="dash">·</span><button type="button" class="kw" data-q="연말정산">연말정산</button><span class="dash">·</span><button type="button" class="kw" data-q="최저임금">최저임금</button><span class="dash">·</span><button type="button" class="kw" data-q="청년월세">청년월세</button></p>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <span class="ring"></span>
+        <span class="blob"></span>
+        <div class="disc">
+          <img src="/images/clay-wallet.jpg" alt="" width="900" height="900" fetchpriority="high">
+        </div>
+        <span class="chip chip-a">맞춤 혜택 <b>75</b>개 제도</span>
+        <span class="chip chip-b"><i class="pill-dot"></i>마감 임박 <b>D-2</b></span>
+        <span class="chip chip-c">오늘 새 글 <b>11</b>편</span>
+      </div>
     </section>
 
-    <div class="board-bar">
-      <div class="tabs" role="tablist" aria-label="분류">
-        <button class="tab" type="button" role="tab" data-cat="전체" aria-selected="true">전체</button>
-        <button class="tab" type="button" role="tab" data-cat="지원금" aria-selected="false">지원금</button>
-        <button class="tab" type="button" role="tab" data-cat="할인" aria-selected="false">할인·감면</button>
-        <button class="tab" type="button" role="tab" data-cat="정책홍보" aria-selected="false">정책홍보</button>
-        <button class="tab" type="button" role="tab" data-cat="꿀팁" aria-selected="false">꿀팁</button>
-      </div>
-      <div class="board-search">
-        <input id="f-q" type="search" placeholder="제목·키워드 검색" aria-label="글 검색" autocomplete="off">
-      </div>
-    </div>
+    <!-- AdSense 슬롯 자리: 점선 박스 없이 자연스러운 여백으로만 둔다 -->
+    <div class="ad-slot" data-ad-slot="home-top" aria-hidden="true"></div>
 
-    <div class="board">
-      <div class="board-head" aria-hidden="true"><span>분류</span><span>제목</span><span>작성일</span></div>
-      <ul class="board-list" id="post-list" data-lb-board>
+    <!-- ── 3D 클레이 벤토 그리드 ─────────────────────────────── -->
+    <section class="sec" aria-labelledby="bento-title">
+      <div class="sec-head">
+        <h2 id="bento-title">생활혜택 한눈에</h2>
+        <p><b>2027년 1월 1일</b> 기준 · 매일 아침 업데이트</p>
+      </div>
+
+      <div class="bento reveal">
+
+        <!-- 1. 내 맞춤 지원금 -->
+        <article class="cell clay tilt c-benefit" data-tilt>
+          <div class="cell-top">
+            <span class="cell-ico"><img src="/images/clay-shield.jpg" alt="" width="420" height="420"></span>
+            <span class="tag green">맞춤 혜택</span>
+          </div>
+          <h3>내 맞춤 지원금</h3>
+          <p class="kpi"><strong>75</strong><span>개 제도</span></p>
+          <p class="desc">나이·거주 지역·가구 상황·소득, 네 가지만 고르면 지금 신청할 수 있는 지원금·할인만 공식 신청처와 함께 보여 드립니다.</p>
+          <div class="mini-stats">
+            <span><b>64</b> 지원금</span>
+            <span><b>92</b> 할인·감면</span>
+            <span><b>2027</b> 기준 갱신</span>
+          </div>
+          <p class="facts-cap">2027년 1월 1일, 새로 바뀐 것</p>
+          <ul class="facts">
+            <li><a href="post-earned-income-credit.html">근로장려금 2027</a></li>
+            <li><a href="post-youth-monthly-rent.html">청년월세 지원 2027</a></li>
+            <li><a href="post-national-employment-support.html">국민취업지원제도 2027</a></li>
+            <li><a href="post-child-allowance.html">아동수당 2027</a></li>
+            <li><a href="post-basic-pension.html">기초연금 2027</a></li>
+          </ul>
+          <p class="facts-cap">고르는 것은 딱 네 가지</p>
+          <div class="pick-chips" aria-hidden="true"><span>나이</span><span>거주 지역</span><span>가구 상황</span><span>소득</span></div>
+          <a class="cell-cta" href="eligibility.html">맞춤 혜택 찾기 <span aria-hidden="true">→</span></a>
+          <span class="glare" aria-hidden="true"></span>
+        </article>
+
+        <!-- 2. 생활 할인·감면 -->
+        <article class="cell clay tilt c-discount" data-tilt>
+          <div class="cell-top">
+            <span class="cell-ico"><img src="/images/clay-discount.jpg" alt="" width="420" height="420"></span>
+            <span class="tag coral"><i class="blink" aria-hidden="true"></i>마감 임박 D-2</span>
+          </div>
+          <h3>생활 할인·감면</h3>
+          <p class="kpi"><strong>29</strong><span>건 진행 중</span></p>
+          <ul class="facts">
+            <li><a href="post-lottemart-tongkeun-day-newyear-2027.html">롯데마트 새해 첫 통큰데이 12월 31일~1월 3일</a><span class="due">D-2 · 1/3</span></li>
+            <li><a href="post-emart-whale-festa-2027-newyear.html">이마트 고래잇 페스타 2027 새해 첫 할인</a><span class="due">D-2 · 1/3</span></li>
+            <li><a href="post-traders-samsung-card-dec-week4-2026.html">트레이더스 12월 넷째 주</a><span class="due">D-2 · 1/3</span></li>
+          </ul>
+          <a class="cell-cta" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면 92편 전체 보기 <span aria-hidden="true">→</span></a>
+          <span class="glare" aria-hidden="true"></span>
+        </article>
+
+        <!-- 3. 정책홍보·변화 -->
+        <article class="cell clay tilt c-policy" data-tilt>
+          <div class="cell-top">
+            <span class="cell-ico"><img src="/images/clay-bulb.jpg" alt="" width="420" height="420"></span>
+            <span class="tag sky">2027 새 소식</span>
+          </div>
+          <h3>정책홍보·변화</h3>
+          <p class="kpi"><strong>40</strong><span>편</span></p>
+          <ul class="facts">
+            <li><a href="post-consumer-dispute-criteria-2026.html">소비자분쟁해결기준 12월 31일 개정 시행</a></li>
+            <li><a href="post-drg-bundled-payment-2027.html">7개 질병군 포괄수가 2027년 1월 1일 개정</a></li>
+            <li><a href="post-bokjiro-online-suspension-2026.html">복지로 온라인 신청 12월 30일 19시~1월 4일 8시 중단</a></li>
+          </ul>
+          <a class="cell-cta" href="index.html?cat=%EC%A0%95%EC%B1%85%ED%99%8D%EB%B3%B4">정책홍보 보기 <span aria-hidden="true">→</span></a>
+          <span class="glare" aria-hidden="true"></span>
+        </article>
+
+        <!-- 4. 생활 꿀팁 -->
+        <article class="cell clay tilt c-tip" data-tilt>
+          <div class="cell-top">
+            <span class="cell-ico"><img src="/images/clay-search.jpg" alt="" width="420" height="420"></span>
+            <span class="tag amber">생활 꿀팁</span>
+          </div>
+          <h3>생활 꿀팁</h3>
+          <p class="kpi"><strong>13</strong><span>편</span></p>
+          <ul class="facts">
+            <li><a href="post-yearend-tax-simplified-service-2027.html">연말정산 간소화 서비스 2027년 1월 15일 개통</a></li>
+            <li><a href="post-muse-150gb-drive-guide.html">뮤즈 150GB 저장공간 만들기, 정말 공짜로 생길까?</a></li>
+            <li><a href="post-transit-card-deduction-2027.html">2027년 1월부터 버스·지하철 40% 소득공제 사라진다</a></li>
+          </ul>
+          <a class="cell-cta" href="index.html?cat=%EA%BF%80%ED%8C%81">꿀팁 모아보기 <span aria-hidden="true">→</span></a>
+          <span class="glare" aria-hidden="true"></span>
+        </article>
+
+        <!-- 5. K-패스 계산기 -->
+        <article class="cell clay tilt c-kpass" data-tilt>
+          <div class="cell-top">
+            <span class="cell-ico"><img src="/images/clay-calculator.jpg" alt="" width="420" height="420"></span>
+            <span class="tag green">바로 계산</span>
+          </div>
+          <h3>K-패스 계산기</h3>
+          <p class="kpi word"><strong>환급액</strong><span>정률형·정액형 비교</span></p>
+          <p class="desc">한 달 대중교통 이용금액을 넣으면 K-패스 예상 환급액을 정률형·정액형으로 비교해 보여 드립니다.</p>
+          <a class="cell-cta" href="k-pass-calculator.html">계산기 열기 <span aria-hidden="true">→</span></a>
+          <span class="glare" aria-hidden="true"></span>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ── 오늘 새 글 · 마감 임박 하이라이트 ─────────────────── -->
+    <section class="sec" id="highlights" aria-labelledby="hi-title">
+      <div class="sec-head">
+        <h2 id="hi-title">오늘 새 글 · 마감 임박</h2>
+        <p><b>2027년 1월 1일(금)</b> 기준</p>
+      </div>
+
+      <div class="hi-group reveal">
+        <div class="hi-label"><span class="pulse green" aria-hidden="true"></span>오늘 새 글 <b>11</b>편<span class="hi-sub">2027년 1월 1일 발행</span></div>
+        <div class="hi-rail">
+          <a class="hi-card clay tilt" data-tilt href="post-earned-income-credit.html">
+            <div class="hi-top"><span class="pill pill-grant">지원금</span><span class="hi-when plain">오늘 발행</span></div>
+            <h3>근로장려금 2027</h3>
+            <p>최대 360만 원, 소득기준 단독 2,600·홑벌이 3,700·맞벌이 5,200만 원</p>
+            <span class="hi-go">자세히 보기 <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="hi-card clay tilt" data-tilt href="post-youth-monthly-rent.html">
+            <div class="hi-top"><span class="pill pill-grant">지원금</span><span class="hi-when plain">오늘 발행</span></div>
+            <h3>청년월세 지원 2027</h3>
+            <p>18~34세·월 소득 274만 원 이하, 월 20만 원 × 24개월</p>
+            <span class="hi-go">자세히 보기 <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="hi-card clay tilt" data-tilt href="post-national-employment-support.html">
+            <div class="hi-top"><span class="pill pill-grant">지원금</span><span class="hi-when plain">오늘 발행</span></div>
+            <h3>국민취업지원제도 2027</h3>
+            <p>구직촉진수당 월 65만 원, 청년첫취업지원제도 신설</p>
+            <span class="hi-go">자세히 보기 <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="hi-card clay tilt" data-tilt href="post-child-allowance.html">
+            <div class="hi-top"><span class="pill pill-grant">지원금</span><span class="hi-when plain">오늘 발행</span></div>
+            <h3>아동수당 2027</h3>
+            <p>만 10세 미만 확대, 2017년생 1~12월 특례·1월 21일부터 신청 없이</p>
+            <span class="hi-go">자세히 보기 <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </div>
+      <div class="hi-group reveal">
+        <div class="hi-label"><span class="pulse coral" aria-hidden="true"></span>마감 임박 <b>이번 주</b><span class="hi-sub">종료일이 지나면 ‘종료’로 바뀝니다</span></div>
+        <div class="hi-rail">
+          <a class="hi-card clay tilt" data-tilt href="post-lottemart-tongkeun-day-newyear-2027.html">
+            <div class="hi-top"><span class="pill pill-sale">할인·감면</span><span class="hi-when"><span class="dday">D-2</span> · 1월 3일(일) 마감</span></div>
+            <h3>롯데마트 새해 첫 통큰데이 12월 31일~1월 3일</h3>
+            <p>한우 등심·킹크랩 50%, 계란 4,990원·딸기 7,990원</p>
+            <span class="hi-go">자세히 보기 <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="hi-card clay tilt" data-tilt href="post-emart-whale-festa-2027-newyear.html">
+            <div class="hi-top"><span class="pill pill-sale">할인·감면</span><span class="hi-when"><span class="dday">D-2</span> · 1월 3일(일) 마감</span></div>
+            <h3>이마트 고래잇 페스타 2027 새해 첫 할인</h3>
+            <p>12월 31일~1월 3일, 행사카드 50%·신세계포인트 할인</p>
+            <span class="hi-go">자세히 보기 <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="hi-card clay tilt" data-tilt href="post-traders-samsung-card-dec-week4-2026.html">
+            <div class="hi-top"><span class="pill pill-sale">할인·감면</span><span class="hi-when"><span class="dday">D-2</span> · 1월 3일(일) 마감</span></div>
+            <h3>트레이더스 12월 넷째 주</h3>
+            <p>보일링 시푸드 파티팩 1만 원·브루더 트럭 7만 9,800원, 트레PICK은 1월 3일까지</p>
+            <span class="hi-go">자세히 보기 <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="hi-card clay tilt" data-tilt href="post-gmarket-jan-month-first-sale-2027.html">
+            <div class="hi-top"><span class="pill pill-sale">할인·감면</span><span class="hi-when"><span class="dday">D-4</span> · 1월 5일(화) 마감</span></div>
+            <h3>G마켓 1월 월첫세일</h3>
+            <p>1월 1일~5일, 7% 중복쿠폰 3종·2만 원 이상 결제 카드 7% 할인</p>
+            <span class="hi-go">자세히 보기 <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- AdSense 슬롯 자리 (레이아웃 여백) -->
+    <div class="ad-slot" data-ad-slot="home-mid" aria-hidden="true"></div>
+
+    <!-- ── 게시판 ────────────────────────────────────────────── -->
+    <section class="sec" id="board" aria-labelledby="board-title">
+      <div class="sec-head">
+        <h2 id="board-title">생활혜택 게시판</h2>
+        <p id="board-count" aria-live="polite">전체 209편 · 지원금 64 · 할인·감면 92 · 정책홍보 40 · 꿀팁 13</p>
+      </div>
+
+      <div class="board-card clay reveal">
+        <div class="board-bar">
+          <div class="tabs" role="tablist" aria-label="분류">
+            <button class="tab is-on" type="button" role="tab" aria-selected="true" data-cat="전체">전체</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-cat="지원금">지원금</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-cat="할인">할인·감면</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-cat="정책홍보">정책홍보</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-cat="꿀팁">꿀팁</button>
+          </div>
+          <button class="qchip" id="board-qchip" type="button" hidden></button>
+        </div>
+
+        <ul class="board-list" id="board-list" data-lb-board aria-label="게시글 목록">
         <li class="board-row" data-cat="지원금" data-keys="근로장려금 2027 — 최대 360만 원, 소득기준 단독 2,600·홑벌이 3,700·맞벌이 5,200만 원 2027년 1월 1일 이후 발생한 소득부터 소득요건 완화·최대 지급액 인상 — 일하는 저소득 가구에 소득에 따라 3만~360만 원 환급 근로장려금 2027 최대 360만원 소득기준 2600 3700 5200 맞벌이 360 단독 180 홑벌이 310 장려금 국세청 홈택스 환급 5월 신청 반기 2028년 신청" data-date="2027-01-01" data-slug="earned-income-credit">
           <a class="cat" href="index.html?cat=%EC%A7%80%EC%9B%90%EA%B8%88">지원금</a>
           <a class="title" href="post-earned-income-credit.html">근로장려금 2027 — 최대 360만 원, 소득기준 단독 2,600·홑벌이 3,700·맞벌이 5,200만 원</a>
@@ -166,7 +388,7 @@
           <a class="title" href="post-drg-bundled-payment-2027.html">7개 질병군 포괄수가 2027년 1월 1일 개정 — 맹장수술 35만 원·자궁적출술 47만 원·제왕절개 16만 원 덜 낸다</a>
           <time datetime="2026-12-31">2026.12.31</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="무신사 킥스위크 12월 31일 마감 — 신발 최대 76%·쿠폰팩 최대 20%·첫 구매 최대 30% 무신사 캠페인 목록 2026.12.21(월)~12.31(목) · 킥스위크 쿠폰팩 최대 20%·장바구니 쿠폰 최대 10% · 깜짝 장바구니 쿠폰 7% · 첫 구매 쿠폰 최대 30%(윈터 슈즈 최대 30%·풋웨어 최대 3만 원 할인) · 팀버랜드 최대 76%·휠라 최대 60%·어썸비 최대 60%·아디다스 최대 55%·에어포스 최대 40% · 31시간 특가 무신사 킥스위크 2026 12월 31일 마감 무신사 신발 세일 방한화 겨울 신발 최대 76% 쿠폰팩 20% 장바구니 쿠폰 10% 깜짝 장바구니 쿠폰 7% 첫 구매 30% 팀버랜드 아디다스 휠라 어썸비 에어포스 31시간 특가 무배당발" data-date="2026-12-31" data-slug="musinsa-kicksweek-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="무신사 킥스위크 12월 31일 마감 — 신발 최대 76%·쿠폰팩 최대 20%·첫 구매 최대 30% 무신사 캠페인 목록 2026.12.21(월)~12.31(목) · 킥스위크 쿠폰팩 최대 20%·장바구니 쿠폰 최대 10% · 깜짝 장바구니 쿠폰 7% · 첫 구매 쿠폰 최대 30%(윈터 슈즈 최대 30%·풋웨어 최대 3만 원 할인) · 팀버랜드 최대 76%·휠라 최대 60%·어썸비 최대 60%·아디다스 최대 55%·에어포스 최대 40% · 31시간 특가 무신사 킥스위크 2026 12월 31일 마감 무신사 신발 세일 방한화 겨울 신발 최대 76% 쿠폰팩 20% 장바구니 쿠폰 10% 깜짝 장바구니 쿠폰 7% 첫 구매 30% 팀버랜드 아디다스 휠라 어썸비 에어포스 31시간 특가 무배당발" data-date="2026-12-31" data-slug="musinsa-kicksweek-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-musinsa-kicksweek-2026.html"><span class="ended-mini">종료</span> 무신사 킥스위크 12월 31일 마감 — 신발 최대 76%·쿠폰팩 최대 20%·첫 구매 최대 30%</a>
           <time datetime="2026-12-31">2026.12.31</time>
@@ -296,12 +518,12 @@
           <a class="title" href="post-seoul-integrated-care-budget-2027.html">서울시 2027년 통합돌봄 예산 262억 원 — 162% 늘리고 65세 미만 중증장애인 전체·단기 돌봄주택 &#x27;중간집&#x27;</a>
           <time datetime="2026-12-27">2026.12.27</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="올리브영 12월 올리브 데이 12월 27일까지 — 등급별 쿠폰 최대 2만 원, 현대카드 Plus 1만 원 캐시백·카카오페이 3천 원 2026.12.25~12.27 · 올리브 멤버스 등급별 쿠폰 자동 발급(골드 15%·블랙 12%·그린/핑크 10%) · 최대 2만 원(핑크 3천 원) · 현대카드 Plus 5만 원 이상 1만 원 캐시백 · 카카오페이머니 6만 원 이상 3천 원 즉시할인 올리브영 올리브 데이 12월 2026 12월 25일 27일 올리브데이 등급별 쿠폰 골드 15% 블랙 12% 그린 핑크 10% 최대 2만원 현대카드 Plus 1만원 캐시백 카카오페이머니 6만원 3000원 즉시할인 기프트카드 응모 어노브 서울에디션" data-date="2026-12-26" data-slug="oliveyoung-olive-day-dec-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="올리브영 12월 올리브 데이 12월 27일까지 — 등급별 쿠폰 최대 2만 원, 현대카드 Plus 1만 원 캐시백·카카오페이 3천 원 2026.12.25~12.27 · 올리브 멤버스 등급별 쿠폰 자동 발급(골드 15%·블랙 12%·그린/핑크 10%) · 최대 2만 원(핑크 3천 원) · 현대카드 Plus 5만 원 이상 1만 원 캐시백 · 카카오페이머니 6만 원 이상 3천 원 즉시할인 올리브영 올리브 데이 12월 2026 12월 25일 27일 올리브데이 등급별 쿠폰 골드 15% 블랙 12% 그린 핑크 10% 최대 2만원 현대카드 Plus 1만원 캐시백 카카오페이머니 6만원 3000원 즉시할인 기프트카드 응모 어노브 서울에디션" data-date="2026-12-26" data-slug="oliveyoung-olive-day-dec-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-oliveyoung-olive-day-dec-2026.html"><span class="ended-mini">종료</span> 올리브영 12월 올리브 데이 12월 27일까지 — 등급별 쿠폰 최대 2만 원, 현대카드 Plus 1만 원 캐시백·카카오페이 3천 원</a>
           <time datetime="2026-12-26">2026.12.26</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="스타벅스 네이버페이 QR결제 연말 혜택 12월 31일까지 — 제조 음료 20% 쿠폰, 머니·포인트 결제 20% 적립(최대 2천 원) 2026.12.11~12.31 · 네이버페이 앱 쿠폰함에서 제조 음료 20% 쿠폰 1인 1장 · 매장 카운터(POS)에서 바코드 제시 · 머니·포인트 QR결제 8천 원 이상 20% 적립(1인 1회, 최대 2천 원) · 키오스크·사이렌오더·딜리버스 제외 · 겨울 e-프리퀀시도 12/31 마감 스타벅스 네이버페이 QR결제 2026 12월 11일 31일 20% 할인 쿠폰 제조 음료 머니 포인트 적립 8000원 최대 2000원 현장결제 사이렌오더 키오스크 제외 겨울 e-프리퀀시 12월 31일 마감 렉슨 스피커 몰스킨 플래너" data-date="2026-12-26" data-slug="starbucks-naverpay-qr-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="스타벅스 네이버페이 QR결제 연말 혜택 12월 31일까지 — 제조 음료 20% 쿠폰, 머니·포인트 결제 20% 적립(최대 2천 원) 2026.12.11~12.31 · 네이버페이 앱 쿠폰함에서 제조 음료 20% 쿠폰 1인 1장 · 매장 카운터(POS)에서 바코드 제시 · 머니·포인트 QR결제 8천 원 이상 20% 적립(1인 1회, 최대 2천 원) · 키오스크·사이렌오더·딜리버스 제외 · 겨울 e-프리퀀시도 12/31 마감 스타벅스 네이버페이 QR결제 2026 12월 11일 31일 20% 할인 쿠폰 제조 음료 머니 포인트 적립 8000원 최대 2000원 현장결제 사이렌오더 키오스크 제외 겨울 e-프리퀀시 12월 31일 마감 렉슨 스피커 몰스킨 플래너" data-date="2026-12-26" data-slug="starbucks-naverpay-qr-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-starbucks-naverpay-qr-2026.html"><span class="ended-mini">종료</span> 스타벅스 네이버페이 QR결제 연말 혜택 12월 31일까지 — 제조 음료 20% 쿠폰, 머니·포인트 결제 20% 적립(최대 2천 원)</a>
           <time datetime="2026-12-26">2026.12.26</time>
@@ -326,12 +548,12 @@
           <a class="title" href="post-cold-wave-advisory-2026-12.html">한파 재난 위기경보 &#x27;주의&#x27; 격상 — 26~27일 아침 -15℃, 한파쉼터·응급대피소 휴일 운영</a>
           <time datetime="2026-12-26">2026.12.26</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="세븐일레븐 크리스마스 치킨 홈파티 12월 31일까지 — 옛날통닭한마리 10,900원, 세븐앱 픽업 8,900원·네이버페이 8,720원 2026.12.24~12.31 · 옛날통닭한마리 정상가 12,900원 → 10,900원 · 세븐앱 당일픽업 8,900원 · N pay 포인트·머니 20% 추가 8,720원 · 크리스피순살치킨버켓 당일픽업 7,900원·N pay 7,920원 · 간식 4종 구매 시 펩시콜라 210ml 증정 · 앱 할인·N pay 할인 중복 불가 세븐일레븐 크리스마스 치킨 홈파티 2026 12월 24일 31일 옛날통닭한마리 12900 10900 세븐앱 당일픽업 8900 네이버페이 N pay 포인트 머니 8720 크리스피순살치킨버켓 7900 7920 만쿠만쿠 후랑크꼬치 매콤후랑크꼬치 수제쫀득감자볼 감자모짜치즈스틱 펩시콜라 210ml 증정 치킨데이 셋째주 금요일" data-date="2026-12-25" data-slug="seven-eleven-christmas-chicken-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="세븐일레븐 크리스마스 치킨 홈파티 12월 31일까지 — 옛날통닭한마리 10,900원, 세븐앱 픽업 8,900원·네이버페이 8,720원 2026.12.24~12.31 · 옛날통닭한마리 정상가 12,900원 → 10,900원 · 세븐앱 당일픽업 8,900원 · N pay 포인트·머니 20% 추가 8,720원 · 크리스피순살치킨버켓 당일픽업 7,900원·N pay 7,920원 · 간식 4종 구매 시 펩시콜라 210ml 증정 · 앱 할인·N pay 할인 중복 불가 세븐일레븐 크리스마스 치킨 홈파티 2026 12월 24일 31일 옛날통닭한마리 12900 10900 세븐앱 당일픽업 8900 네이버페이 N pay 포인트 머니 8720 크리스피순살치킨버켓 7900 7920 만쿠만쿠 후랑크꼬치 매콤후랑크꼬치 수제쫀득감자볼 감자모짜치즈스틱 펩시콜라 210ml 증정 치킨데이 셋째주 금요일" data-date="2026-12-25" data-slug="seven-eleven-christmas-chicken-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-seven-eleven-christmas-chicken-2026.html"><span class="ended-mini">종료</span> 세븐일레븐 크리스마스 치킨 홈파티 12월 31일까지 — 옛날통닭한마리 10,900원, 세븐앱 픽업 8,900원·네이버페이 8,720원</a>
           <time datetime="2026-12-25">2026.12.25</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="무신사 메가스토어 용산 &#x27;ARCHIVE SALE: FINAL CALL&#x27; 12월 28일까지 — 최저 5,900원·최대 80% 할인, 오프라인 10% 추가 2026.12.15(화)~12.28(월) · 매일 10:30~22:00 · 용산역 아이파크몰 용산점 2F 무신사 메가스토어 용산 · 디키즈·챔피온·잔스포츠·하바이아나스·이스트팩·토앤토 등 · 협업 아이템 · 한정 수량·조기 종료 가능 · 무신사 체크인 12.31까지 무신사 메가스토어 용산 아카이브 세일 ARCHIVE SALE FINAL CALL 2026 12월 28일 최대 80% 최저 5900원 오프라인 10% 추가 할인 디키즈 챔피온 잔스포츠 하바이아나스 이스트팩 토앤토 아이파크몰 용산점 2층 무신사 체크인" data-date="2026-12-25" data-slug="musinsa-yongsan-archive-sale-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="무신사 메가스토어 용산 &#x27;ARCHIVE SALE: FINAL CALL&#x27; 12월 28일까지 — 최저 5,900원·최대 80% 할인, 오프라인 10% 추가 2026.12.15(화)~12.28(월) · 매일 10:30~22:00 · 용산역 아이파크몰 용산점 2F 무신사 메가스토어 용산 · 디키즈·챔피온·잔스포츠·하바이아나스·이스트팩·토앤토 등 · 협업 아이템 · 한정 수량·조기 종료 가능 · 무신사 체크인 12.31까지 무신사 메가스토어 용산 아카이브 세일 ARCHIVE SALE FINAL CALL 2026 12월 28일 최대 80% 최저 5900원 오프라인 10% 추가 할인 디키즈 챔피온 잔스포츠 하바이아나스 이스트팩 토앤토 아이파크몰 용산점 2층 무신사 체크인" data-date="2026-12-25" data-slug="musinsa-yongsan-archive-sale-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-musinsa-yongsan-archive-sale-2026.html"><span class="ended-mini">종료</span> 무신사 메가스토어 용산 &#x27;ARCHIVE SALE: FINAL CALL&#x27; 12월 28일까지 — 최저 5,900원·최대 80% 할인, 오프라인 10% 추가</a>
           <time datetime="2026-12-25">2026.12.25</time>
@@ -356,12 +578,12 @@
           <a class="title" href="post-public-rental-vacancy-relax-2027.html">공실 공적임대주택 입주기준 완화 — 3개월 이상 빈 집은 소득·자산 기준 없이 무주택자 누구나, 이르면 2027년 1월 모집</a>
           <time datetime="2026-12-25">2026.12.25</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="SSG닷컴 &#x27;쓱7클럽 위크&#x27; 12월 24~30일 — 홈파티 먹거리 최대 50%·CJ제품 14% 적립, 카드 최대 8% 청구할인 2026.12.24~12.30 일주일간 · 장보기 멤버십 &#x27;쓱7클럽&#x27; 회원 전용 특가 · 순살치킨 1+1·고메 2개 50%·쉬림프 케이크 반값·딸기 팩당 최대 3천 원·생활용품 1+1 SSG닷컴 쓱7클럽 위크 2026 12월 24일 30일 홈파티 먹거리 최대 50% 쓱7클럽 회원 전용 CJ제일제당 14% 적립 소바바 황금홀릭후라이드 순살치킨 1+1 고메 함박스테이크 고메 토마토 미트볼 우주인피자 불고기 풀토핑 화덕피자 쉬림프 케이크 킹스베리 금실 딸기 깨끗한나라 물티슈 스너글 섬유유연제 행사카드 최대 8% 청구할인" data-date="2026-12-24" data-slug="ssg-ssg7-club-week-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="SSG닷컴 &#x27;쓱7클럽 위크&#x27; 12월 24~30일 — 홈파티 먹거리 최대 50%·CJ제품 14% 적립, 카드 최대 8% 청구할인 2026.12.24~12.30 일주일간 · 장보기 멤버십 &#x27;쓱7클럽&#x27; 회원 전용 특가 · 순살치킨 1+1·고메 2개 50%·쉬림프 케이크 반값·딸기 팩당 최대 3천 원·생활용품 1+1 SSG닷컴 쓱7클럽 위크 2026 12월 24일 30일 홈파티 먹거리 최대 50% 쓱7클럽 회원 전용 CJ제일제당 14% 적립 소바바 황금홀릭후라이드 순살치킨 1+1 고메 함박스테이크 고메 토마토 미트볼 우주인피자 불고기 풀토핑 화덕피자 쉬림프 케이크 킹스베리 금실 딸기 깨끗한나라 물티슈 스너글 섬유유연제 행사카드 최대 8% 청구할인" data-date="2026-12-24" data-slug="ssg-ssg7-club-week-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-ssg-ssg7-club-week-2026.html"><span class="ended-mini">종료</span> SSG닷컴 &#x27;쓱7클럽 위크&#x27; 12월 24~30일 — 홈파티 먹거리 최대 50%·CJ제품 14% 적립, 카드 최대 8% 청구할인</a>
           <time datetime="2026-12-24">2026.12.24</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="삼성닷컴 Holiday Sale 2026 &#x27;2026년 라스트 세일&#x27; 12월 31일까지 — 카드 7% 결제일 할인·삼성카드 최대 50만 원 캐시백 2026.12.1~12.31 · 4회차 &#x27;2026년 라스트 세일&#x27; 12.21~12.31 · 50만 원 이상 결제 시 7%(월 누적 100만 원 한도) · 삼성카드 300/500/700/1,000만 원 이상 10/20/30/50만 원 캐시백 · 100만 원 이상 12개월·200만 원 이상 24개월 무이자 삼성닷컴 Holiday Sale 2026 홀리데이 세일 2026년 라스트 세일 12월 21일 31일 카드사 결제일 할인 7% 삼성카드 KB국민카드 롯데카드 50만원 이상 월 누적 100만원 한도 삼성카드 특별 캐시백 300 500 700 1000만원 10 20 30 50만원 무이자 할부 12개월 24개월 스마트 패키지 동시구매 600만 포인트 갤럭시 Z 폴드8 갤럭시 북6 프로 갤럭시 탭 S12 울트라 비스포크 AI" data-date="2026-12-24" data-slug="samsung-holiday-sale-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="삼성닷컴 Holiday Sale 2026 &#x27;2026년 라스트 세일&#x27; 12월 31일까지 — 카드 7% 결제일 할인·삼성카드 최대 50만 원 캐시백 2026.12.1~12.31 · 4회차 &#x27;2026년 라스트 세일&#x27; 12.21~12.31 · 50만 원 이상 결제 시 7%(월 누적 100만 원 한도) · 삼성카드 300/500/700/1,000만 원 이상 10/20/30/50만 원 캐시백 · 100만 원 이상 12개월·200만 원 이상 24개월 무이자 삼성닷컴 Holiday Sale 2026 홀리데이 세일 2026년 라스트 세일 12월 21일 31일 카드사 결제일 할인 7% 삼성카드 KB국민카드 롯데카드 50만원 이상 월 누적 100만원 한도 삼성카드 특별 캐시백 300 500 700 1000만원 10 20 30 50만원 무이자 할부 12개월 24개월 스마트 패키지 동시구매 600만 포인트 갤럭시 Z 폴드8 갤럭시 북6 프로 갤럭시 탭 S12 울트라 비스포크 AI" data-date="2026-12-24" data-slug="samsung-holiday-sale-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-samsung-holiday-sale-2026.html"><span class="ended-mini">종료</span> 삼성닷컴 Holiday Sale 2026 &#x27;2026년 라스트 세일&#x27; 12월 31일까지 — 카드 7% 결제일 할인·삼성카드 최대 50만 원 캐시백</a>
           <time datetime="2026-12-24">2026.12.24</time>
@@ -381,22 +603,22 @@
           <a class="title" href="post-college-first-career-2027.html">2027년 대학생 첫 경력 지원 사업 — 현장실습 월 230만 원 내외·참여비 10만 원, 참여대학 1월 22일까지 모집</a>
           <time datetime="2026-12-24">2026.12.24</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="이마트 창립 33주년 2차 할인행사 12월 24~30일 — 한우 30%·블랙앵거스 최대 50%, 모둠회 89,800원 2026.12.24~12.30 7일간 · 한우 등심·채끝 30%(24~25일)·호주 블랙앵거스 최대 50%(24~25일)·탄탄포크 삼겹살·목심 30%(7일)·특선 홈파티 모둠회 89,800원·점보BBQ폭립 17,980원·딸무크 25,980원·레고 다스베이더 30% 이마트 창립 33주년 2차 할인행사 2026 12월 24일 30일 한우 등심 채끝 30% 블랙앵거스 50% 윗등심살 2990원 탄탄포크 삼겹살 30% 특선 홈파티 모둠회 89800 점보BBQ폭립 17980 딸무크 25980 레고 다스베이더 111930 캐치티니핑 헬로키티 파자마 키링 신세계포인트" data-date="2026-12-24" data-slug="emart-33rd-anniversary-part2-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="이마트 창립 33주년 2차 할인행사 12월 24~30일 — 한우 30%·블랙앵거스 최대 50%, 모둠회 89,800원 2026.12.24~12.30 7일간 · 한우 등심·채끝 30%(24~25일)·호주 블랙앵거스 최대 50%(24~25일)·탄탄포크 삼겹살·목심 30%(7일)·특선 홈파티 모둠회 89,800원·점보BBQ폭립 17,980원·딸무크 25,980원·레고 다스베이더 30% 이마트 창립 33주년 2차 할인행사 2026 12월 24일 30일 한우 등심 채끝 30% 블랙앵거스 50% 윗등심살 2990원 탄탄포크 삼겹살 30% 특선 홈파티 모둠회 89800 점보BBQ폭립 17980 딸무크 25980 레고 다스베이더 111930 캐치티니핑 헬로키티 파자마 키링 신세계포인트" data-date="2026-12-24" data-slug="emart-33rd-anniversary-part2-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-emart-33rd-anniversary-part2-2026.html"><span class="ended-mini">종료</span> 이마트 창립 33주년 2차 할인행사 12월 24~30일 — 한우 30%·블랙앵거스 최대 50%, 모둠회 89,800원</a>
           <time datetime="2026-12-24">2026.12.24</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="쿠팡이츠 &#x27;이츠 장보기 페스타&#x27; 12월 27일까지 — 매일 100% 당첨 최대 1만 원 쿠폰, 마트 깜짝딜 2026.12.21~12.27 · 쿠팡이츠 앱 · 매일 1회 최대 1만 원 쿠폰 · 이마트에브리데이·GS더프레시·롯데슈퍼 깜짝딜(계란·우유 등) · 홈파티·연말선물 테마관 · 평균 30분 배달 쿠팡이츠 이츠 장보기 페스타 2026 12월 27일까지 최대 1만원 쿠폰 100% 당첨 매일 1회 이마트에브리데이 GS더프레시 롯데슈퍼 단독 특가 깜짝딜 계란 우유 홈파티 테마관 연말선물 패션 뷰티 꽃 레고 슈퍼이츠 페스티벌 평균 30분 배달" data-date="2026-12-23" data-slug="coupangeats-grocery-festa-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="쿠팡이츠 &#x27;이츠 장보기 페스타&#x27; 12월 27일까지 — 매일 100% 당첨 최대 1만 원 쿠폰, 마트 깜짝딜 2026.12.21~12.27 · 쿠팡이츠 앱 · 매일 1회 최대 1만 원 쿠폰 · 이마트에브리데이·GS더프레시·롯데슈퍼 깜짝딜(계란·우유 등) · 홈파티·연말선물 테마관 · 평균 30분 배달 쿠팡이츠 이츠 장보기 페스타 2026 12월 27일까지 최대 1만원 쿠폰 100% 당첨 매일 1회 이마트에브리데이 GS더프레시 롯데슈퍼 단독 특가 깜짝딜 계란 우유 홈파티 테마관 연말선물 패션 뷰티 꽃 레고 슈퍼이츠 페스티벌 평균 30분 배달" data-date="2026-12-23" data-slug="coupangeats-grocery-festa-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-coupangeats-grocery-festa-2026.html"><span class="ended-mini">종료</span> 쿠팡이츠 &#x27;이츠 장보기 페스타&#x27; 12월 27일까지 — 매일 100% 당첨 최대 1만 원 쿠폰, 마트 깜짝딜</a>
           <time datetime="2026-12-23">2026.12.23</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="무신사 유즈드 페스티벌 12월 30일 오전 11시까지 — 9개 브랜드 개러지 세일 최대 90%, 매일 선착순 1만 원 쿠폰 2026.12.21 11:00~12.30 11:00 · 무신사 유즈드 · 슬로우애시드~트립르센스 9개 브랜드 매일 오후 5시 공개 · 정가 대비 최대 90% · 매일 오전 11시 선착순 1만 원 쿠폰 · 11시·17시 9,900원 특가 · 첫 구매 50% 쿠폰 무신사 유즈드 페스티벌 2026 12월 30일 11시 유즈드 개러지 세일 9개 브랜드 최대 90% 슬로우애시드 아이돈워너셀 오피쉬 노쿨러스 프리덤 엑스톤즈 밀로 아카이브 낫온리포투데이 트립르센스 매일 오후 5시 매일 오전 11시 선착순 1만원 쿠폰 9900원 특가 첫 구매 50% 장바구니 쿠폰 유즈드 래플 스톤아일랜드 막스마라" data-date="2026-12-23" data-slug="musinsa-used-festival-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="무신사 유즈드 페스티벌 12월 30일 오전 11시까지 — 9개 브랜드 개러지 세일 최대 90%, 매일 선착순 1만 원 쿠폰 2026.12.21 11:00~12.30 11:00 · 무신사 유즈드 · 슬로우애시드~트립르센스 9개 브랜드 매일 오후 5시 공개 · 정가 대비 최대 90% · 매일 오전 11시 선착순 1만 원 쿠폰 · 11시·17시 9,900원 특가 · 첫 구매 50% 쿠폰 무신사 유즈드 페스티벌 2026 12월 30일 11시 유즈드 개러지 세일 9개 브랜드 최대 90% 슬로우애시드 아이돈워너셀 오피쉬 노쿨러스 프리덤 엑스톤즈 밀로 아카이브 낫온리포투데이 트립르센스 매일 오후 5시 매일 오전 11시 선착순 1만원 쿠폰 9900원 특가 첫 구매 50% 장바구니 쿠폰 유즈드 래플 스톤아일랜드 막스마라" data-date="2026-12-23" data-slug="musinsa-used-festival-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-musinsa-used-festival-2026.html"><span class="ended-mini">종료</span> 무신사 유즈드 페스티벌 12월 30일 오전 11시까지 — 9개 브랜드 개러지 세일 최대 90%, 매일 선착순 1만 원 쿠폰</a>
           <time datetime="2026-12-23">2026.12.23</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="W컨셉 &#x27;이어 엔드 세일&#x27; 12월 31일까지 — 최대 30% 할인 + 20% 쿠폰, &#x27;명예의 전당&#x27; 500여 상품 2026.12.21~12.31 · W컨셉 앱·웹 · 연말결산 시즌오프 최대 30%+20% 쿠폰 · 니트 14%·아우터 14%·전 카테고리 12% 쿠폰 · DUNST 윈터 홀리데이 최대 50% · 명예의 전당 평점 4.8 이상 500개 · W라이브 W컨셉 이어 엔드 세일 YEAR END SALE 2026 12월 31일 연말결산 시즌오프 최대 30% 20% 쿠폰 니트 14% 아우터 14% 전 카테고리 12% 시야쥬 30% 스타벅스 5% 던스트 윈터 홀리데이 50% 명예의 전당 평점 4.8 500개 W라이브 이랩 2026 연말결산 리포트" data-date="2026-12-23" data-slug="wconcept-year-end-sale-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="W컨셉 &#x27;이어 엔드 세일&#x27; 12월 31일까지 — 최대 30% 할인 + 20% 쿠폰, &#x27;명예의 전당&#x27; 500여 상품 2026.12.21~12.31 · W컨셉 앱·웹 · 연말결산 시즌오프 최대 30%+20% 쿠폰 · 니트 14%·아우터 14%·전 카테고리 12% 쿠폰 · DUNST 윈터 홀리데이 최대 50% · 명예의 전당 평점 4.8 이상 500개 · W라이브 W컨셉 이어 엔드 세일 YEAR END SALE 2026 12월 31일 연말결산 시즌오프 최대 30% 20% 쿠폰 니트 14% 아우터 14% 전 카테고리 12% 시야쥬 30% 스타벅스 5% 던스트 윈터 홀리데이 50% 명예의 전당 평점 4.8 500개 W라이브 이랩 2026 연말결산 리포트" data-date="2026-12-23" data-slug="wconcept-year-end-sale-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-wconcept-year-end-sale-2026.html"><span class="ended-mini">종료</span> W컨셉 &#x27;이어 엔드 세일&#x27; 12월 31일까지 — 최대 30% 할인 + 20% 쿠폰, &#x27;명예의 전당&#x27; 500여 상품</a>
           <time datetime="2026-12-23">2026.12.23</time>
@@ -416,7 +638,7 @@
           <a class="title" href="post-public-privacy-leak-inspection-2026.html">공공 개인정보 유출 신고 1,508건 — 50개 부처 긴급점검, 12월~2월 긴급대응 체계</a>
           <time datetime="2026-12-23">2026.12.23</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="컬리 &#x27;홀리데이마켓&#x27; 12월 25일까지 — 2,500여 상품 최대 74%, 선물·파티 쿠폰 최대 15% 2026.12.1~12.25 · 컬리 앱·웹 · 선물 쿠폰 8만 원 이상 15%(최대 1.5만)·5만 원 12% · 파티 쿠폰 5만 원 이상 15%(최대 1.5만) 컬리 홀리데이마켓 2026 12월 25일까지 2500여 상품 최대 74% 할인 선물 쿠폰 8만원 15% 5만원 12% 파티 쿠폰 5만원 15% 논픽션 룸스프레이 캔들 세트 아베다 홀리데이 기프트 세트 신사동 포노부오노 부채살 스테이크 오젠 연어스테이크 메이커스무브먼트 식탁보 장네론 라귀올" data-date="2026-12-22" data-slug="kurly-holiday-market-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="컬리 &#x27;홀리데이마켓&#x27; 12월 25일까지 — 2,500여 상품 최대 74%, 선물·파티 쿠폰 최대 15% 2026.12.1~12.25 · 컬리 앱·웹 · 선물 쿠폰 8만 원 이상 15%(최대 1.5만)·5만 원 12% · 파티 쿠폰 5만 원 이상 15%(최대 1.5만) 컬리 홀리데이마켓 2026 12월 25일까지 2500여 상품 최대 74% 할인 선물 쿠폰 8만원 15% 5만원 12% 파티 쿠폰 5만원 15% 논픽션 룸스프레이 캔들 세트 아베다 홀리데이 기프트 세트 신사동 포노부오노 부채살 스테이크 오젠 연어스테이크 메이커스무브먼트 식탁보 장네론 라귀올" data-date="2026-12-22" data-slug="kurly-holiday-market-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-kurly-holiday-market-2026.html"><span class="ended-mini">종료</span> 컬리 &#x27;홀리데이마켓&#x27; 12월 25일까지 — 2,500여 상품 최대 74%, 선물·파티 쿠폰 최대 15%</a>
           <time datetime="2026-12-22">2026.12.22</time>
@@ -426,22 +648,22 @@
           <a class="title" href="post-traders-samsung-card-dec-week4-2026.html">트레이더스 12월 넷째 주 — 보일링 시푸드 파티팩 1만 원·브루더 트럭 7만 9,800원, 트레PICK은 1월 3일까지</a>
           <time datetime="2026-12-22">2026.12.22</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="신세계몰 &#x27;굿바이 2026, 헬로 신세계&#x27; 12월 27일까지 — K2·아이더 아우터 최대 75%, 쿠폰 7%·8% 무제한 2026.12.21~12.27 · 신세계몰·신세계백화점몰 · K2·아이더 아우터 최대 75% · 보브 50% · 어그·크록스·베어파우 방한화 55% · 포렌 침구 65% · 놋담 75% · 1만 원 이상 7%·8% 쿠폰 무제한 신세계몰 굿바이 2026 헬로 신세계 12월 27일 K2 아이더 겨울 아우터 최대 75% 보브 50% 어그 크록스 베어파우 방한화 55% 포렌 겨울 침구 65% 놋담 방짜유기 75% 톰포드 모던 트로픽 아쿠아 디 파르마 설화수 윤조에센스 스타우브 상품 할인쿠폰 7% 8%" data-date="2026-12-22" data-slug="shinsegaemall-goodbye-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="신세계몰 &#x27;굿바이 2026, 헬로 신세계&#x27; 12월 27일까지 — K2·아이더 아우터 최대 75%, 쿠폰 7%·8% 무제한 2026.12.21~12.27 · 신세계몰·신세계백화점몰 · K2·아이더 아우터 최대 75% · 보브 50% · 어그·크록스·베어파우 방한화 55% · 포렌 침구 65% · 놋담 75% · 1만 원 이상 7%·8% 쿠폰 무제한 신세계몰 굿바이 2026 헬로 신세계 12월 27일 K2 아이더 겨울 아우터 최대 75% 보브 50% 어그 크록스 베어파우 방한화 55% 포렌 겨울 침구 65% 놋담 방짜유기 75% 톰포드 모던 트로픽 아쿠아 디 파르마 설화수 윤조에센스 스타우브 상품 할인쿠폰 7% 8%" data-date="2026-12-22" data-slug="shinsegaemall-goodbye-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-shinsegaemall-goodbye-2026.html"><span class="ended-mini">종료</span> 신세계몰 &#x27;굿바이 2026, 헬로 신세계&#x27; 12월 27일까지 — K2·아이더 아우터 최대 75%, 쿠폰 7%·8% 무제한</a>
           <time datetime="2026-12-22">2026.12.22</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="이케아 겨울 세일 12월 22일 마감 — 약 460개 제품 최대 80%, 크리스마스 페스티브 세트는 27일까지 11.26~12.22 · 전국 매장·공식 온라인몰·앱 · 매주 월~금 &#x27;이주의 특가&#x27; 추가 10% · 자원순환 허브 포함 · 크리스마스 페스티브 세트 12.27까지 이케아 겨울세일 2026 12월 22일 마감 460개 제품 최대 80% 할인 이주의 특가 자원순환 허브 크리스마스 페스티브 세트 리코타 치즈 샐러드 빈테르케이크 리치 토마토파스타 플랜트 미트 파이 바비큐 폭립 이케아 패밀리 29900원" data-date="2026-12-22" data-slug="ikea-winter-sale-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="이케아 겨울 세일 12월 22일 마감 — 약 460개 제품 최대 80%, 크리스마스 페스티브 세트는 27일까지 11.26~12.22 · 전국 매장·공식 온라인몰·앱 · 매주 월~금 &#x27;이주의 특가&#x27; 추가 10% · 자원순환 허브 포함 · 크리스마스 페스티브 세트 12.27까지 이케아 겨울세일 2026 12월 22일 마감 460개 제품 최대 80% 할인 이주의 특가 자원순환 허브 크리스마스 페스티브 세트 리코타 치즈 샐러드 빈테르케이크 리치 토마토파스타 플랜트 미트 파이 바비큐 폭립 이케아 패밀리 29900원" data-date="2026-12-22" data-slug="ikea-winter-sale-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-ikea-winter-sale-2026.html"><span class="ended-mini">종료</span> 이케아 겨울 세일 12월 22일 마감 — 약 460개 제품 최대 80%, 크리스마스 페스티브 세트는 27일까지</a>
           <time datetime="2026-12-22">2026.12.22</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="롯데마트 제타 &#x27;12월 월간제타&#x27; 12월 23일까지 — 한우 등심 50%·할인코드 zetta12 10%·첫 구매 반값 12.21~12.23 온라인 전용 3일 · 롯데·삼성카드 한우 50% · 딸기 2개 이상 각 2,000원 · 홈웨어·양말 30% · zetta12·L.PAY·네이버페이 5,000원 롯데마트 제타 월간제타 2026 12월 21일 23일 한우 등심 50% 행사카드 롯데 삼성카드 정다운 북경식 오리구이 400g 엘포인트 팩 딸기 2000원 할인코드 zetta12 7만원 10% 네이버페이 L.PAY 10만원 5000원 첫 구매 300종 토이저러스 완구" data-date="2026-12-22" data-slug="lottemart-zetta-monthly-dec-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="롯데마트 제타 &#x27;12월 월간제타&#x27; 12월 23일까지 — 한우 등심 50%·할인코드 zetta12 10%·첫 구매 반값 12.21~12.23 온라인 전용 3일 · 롯데·삼성카드 한우 50% · 딸기 2개 이상 각 2,000원 · 홈웨어·양말 30% · zetta12·L.PAY·네이버페이 5,000원 롯데마트 제타 월간제타 2026 12월 21일 23일 한우 등심 50% 행사카드 롯데 삼성카드 정다운 북경식 오리구이 400g 엘포인트 팩 딸기 2000원 할인코드 zetta12 7만원 10% 네이버페이 L.PAY 10만원 5000원 첫 구매 300종 토이저러스 완구" data-date="2026-12-22" data-slug="lottemart-zetta-monthly-dec-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-lottemart-zetta-monthly-dec-2026.html"><span class="ended-mini">종료</span> 롯데마트 제타 &#x27;12월 월간제타&#x27; 12월 23일까지 — 한우 등심 50%·할인코드 zetta12 10%·첫 구매 반값</a>
           <time datetime="2026-12-22">2026.12.22</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="쿠팡 &#x27;크리스마스 선물마켓&#x27; 12월 24일까지 — 32만여 개 상품 최대 반값·매일 브랜드 특가 12.21 발표 ~ 12.24 · 선물관·파티·연말관·트리·데코관 · 애플·다이슨·설화수·헬로카봇·스타벅스 등 · 매일 1개 브랜드 특가 · 인기 케이크 할인 쿠팡 크리스마스 선물마켓 2026 12월 24일 32만개 상품 최대 반값 브랜드 특가 선물관 파티 연말관 트리 데코관 애플 에어팟 설화수 홀리데이 에디션 스타벅스 나폴레옹 베이커리 크리스마스 케이크 홈파티 간편식" data-date="2026-12-22" data-slug="coupang-christmas-gift-market-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="쿠팡 &#x27;크리스마스 선물마켓&#x27; 12월 24일까지 — 32만여 개 상품 최대 반값·매일 브랜드 특가 12.21 발표 ~ 12.24 · 선물관·파티·연말관·트리·데코관 · 애플·다이슨·설화수·헬로카봇·스타벅스 등 · 매일 1개 브랜드 특가 · 인기 케이크 할인 쿠팡 크리스마스 선물마켓 2026 12월 24일 32만개 상품 최대 반값 브랜드 특가 선물관 파티 연말관 트리 데코관 애플 에어팟 설화수 홀리데이 에디션 스타벅스 나폴레옹 베이커리 크리스마스 케이크 홈파티 간편식" data-date="2026-12-22" data-slug="coupang-christmas-gift-market-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-coupang-christmas-gift-market-2026.html"><span class="ended-mini">종료</span> 쿠팡 &#x27;크리스마스 선물마켓&#x27; 12월 24일까지 — 32만여 개 상품 최대 반값·매일 브랜드 특가</a>
           <time datetime="2026-12-22">2026.12.22</time>
@@ -451,17 +673,17 @@
           <a class="title" href="post-vehicle-log-app-story.html">차량운행일지 앱 제작기 — 광고 없는 자동 기록 앱을 AI와 11번 고쳐 만든 과정</a>
           <time datetime="2026-12-21">2026.12.21</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="올리브영 &#x27;12월 올영신상위크&#x27; 12월 21~25일 — 신상 15% 할인쿠폰·최대 90% 쿠폰뽑기 12.21~12.25 · 매월 마지막 주 신상 기획전 · 앱에서 15% 할인쿠폰·최대 90% 쿠폰뽑기·최대 1만 원 상당 추가 적립금 · 추천신상·Just Arrived!·카테고리별 신상 올리브영 12월 올영신상위크 2026 12월 21일 25일 신상 할인쿠폰 15% 최대 90% 쿠폰뽑기 추가 적립금 1만원 올영신상 Week 추천신상 Just Arrived 크리니크 치크 팝 톤28 시카 세럼 케라스타즈 샴푸" data-date="2026-12-21" data-slug="oliveyoung-sinsang-week-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="올리브영 &#x27;12월 올영신상위크&#x27; 12월 21~25일 — 신상 15% 할인쿠폰·최대 90% 쿠폰뽑기 12.21~12.25 · 매월 마지막 주 신상 기획전 · 앱에서 15% 할인쿠폰·최대 90% 쿠폰뽑기·최대 1만 원 상당 추가 적립금 · 추천신상·Just Arrived!·카테고리별 신상 올리브영 12월 올영신상위크 2026 12월 21일 25일 신상 할인쿠폰 15% 최대 90% 쿠폰뽑기 추가 적립금 1만원 올영신상 Week 추천신상 Just Arrived 크리니크 치크 팝 톤28 시카 세럼 케라스타즈 샴푸" data-date="2026-12-21" data-slug="oliveyoung-sinsang-week-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-oliveyoung-sinsang-week-2026.html"><span class="ended-mini">종료</span> 올리브영 &#x27;12월 올영신상위크&#x27; 12월 21~25일 — 신상 15% 할인쿠폰·최대 90% 쿠폰뽑기</a>
           <time datetime="2026-12-21">2026.12.21</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="아모레몰 &#x27;2026 윈터 아세페&#x27; 12월 22일까지 — 매일 4종 쿠폰팩 최대 25%·10만 원마다 2만 원 페이백 12.7~12.22 · 매일 4종 쿠폰팩(10~25%) · 10만 원 이상 구매 시 주차별 2만 원 기프트카드 페이백(최대 3회·6만 원) · 헌터 굿즈 8만 원 이상 구매 시 7,900원 · 첫 구매 20% 쿠폰·5,000P 아모레몰 2026 윈터 아모레 세일 페스타 아세페 12월 22일 마감 쿠폰팩 최대 25% 페이백 2만원 6만원 헌터 콜라보 굿즈 퍼퍼 파우치 룸슈즈 7,900원 첫 구매 20% 쿠폰 뷰티포인트 5000P 바이탈뷰티 데이 삼성 무빙스타일" data-date="2026-12-21" data-slug="amoremall-winter-festa-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="아모레몰 &#x27;2026 윈터 아세페&#x27; 12월 22일까지 — 매일 4종 쿠폰팩 최대 25%·10만 원마다 2만 원 페이백 12.7~12.22 · 매일 4종 쿠폰팩(10~25%) · 10만 원 이상 구매 시 주차별 2만 원 기프트카드 페이백(최대 3회·6만 원) · 헌터 굿즈 8만 원 이상 구매 시 7,900원 · 첫 구매 20% 쿠폰·5,000P 아모레몰 2026 윈터 아모레 세일 페스타 아세페 12월 22일 마감 쿠폰팩 최대 25% 페이백 2만원 6만원 헌터 콜라보 굿즈 퍼퍼 파우치 룸슈즈 7,900원 첫 구매 20% 쿠폰 뷰티포인트 5000P 바이탈뷰티 데이 삼성 무빙스타일" data-date="2026-12-21" data-slug="amoremall-winter-festa-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-amoremall-winter-festa-2026.html"><span class="ended-mini">종료</span> 아모레몰 &#x27;2026 윈터 아세페&#x27; 12월 22일까지 — 매일 4종 쿠폰팩 최대 25%·10만 원마다 2만 원 페이백</a>
           <time datetime="2026-12-21">2026.12.21</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="네이버페이 크리스마스 케이크 — 배스킨라빈스 최대 40%·파리바게뜨 1만 원·뚜레쥬르 50% 적립 12.18~12.27 · 배스킨라빈스 30%+해피앱 15%(최대 40%) · 파리바게뜨 12.21~25 1만 원 할인 · 뚜레쥬르 12.24~25 50% 포인트 적립 · 한스 12.24까지 50% 적립 네이버페이 Npay 크리스마스 케이크 2026 배스킨라빈스 40% 할인 파리바게뜨 1만원 할인 뚜레쥬르 50% 포인트 적립 한스 케익 Npay QR 결제 12월 27일 12월 25일" data-date="2026-12-21" data-slug="naverpay-christmas-cake-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="네이버페이 크리스마스 케이크 — 배스킨라빈스 최대 40%·파리바게뜨 1만 원·뚜레쥬르 50% 적립 12.18~12.27 · 배스킨라빈스 30%+해피앱 15%(최대 40%) · 파리바게뜨 12.21~25 1만 원 할인 · 뚜레쥬르 12.24~25 50% 포인트 적립 · 한스 12.24까지 50% 적립 네이버페이 Npay 크리스마스 케이크 2026 배스킨라빈스 40% 할인 파리바게뜨 1만원 할인 뚜레쥬르 50% 포인트 적립 한스 케익 Npay QR 결제 12월 27일 12월 25일" data-date="2026-12-21" data-slug="naverpay-christmas-cake-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-naverpay-christmas-cake-2026.html"><span class="ended-mini">종료</span> 네이버페이 크리스마스 케이크 — 배스킨라빈스 최대 40%·파리바게뜨 1만 원·뚜레쥬르 50% 적립</a>
           <time datetime="2026-12-21">2026.12.21</time>
@@ -476,52 +698,52 @@
           <a class="title" href="post-food-voucher-2027.html">2027년 농식품 바우처 — 12월 21일 신청 시작, 1인 월 5만 원·4인 월 12만 5천 원·수산물 추가</a>
           <time datetime="2026-12-21">2026.12.21</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="무신사 &#x27;12월 아울렛 세일&#x27; 12월 21일 종료 — 가든익스프레스 외 38개 브랜드 최대 84% 12.14~12.21 · 가든익스프레스 외 38개 브랜드 · 최대 84% 할인 · 패딩·헤비 아우터·코트·블레이저·모자·가방 등 · 마감 시각·쿠폰·카드 혜택은 미확인 무신사 12월 아울렛 세일 2026 12월 21일 마감 가든익스프레스 38개 브랜드 최대 84% 할인 무드인사이드 푸퍼 숏패딩 어반플레이어스 블란도 벨벳 숏패딩 유니폼브릿지 shelter loft down parka 메종미네드 트래드클럽 윈드미어 아울렛 단독 최저가 도전" data-date="2026-12-21" data-slug="musinsa-outlet-sale-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="무신사 &#x27;12월 아울렛 세일&#x27; 12월 21일 종료 — 가든익스프레스 외 38개 브랜드 최대 84% 12.14~12.21 · 가든익스프레스 외 38개 브랜드 · 최대 84% 할인 · 패딩·헤비 아우터·코트·블레이저·모자·가방 등 · 마감 시각·쿠폰·카드 혜택은 미확인 무신사 12월 아울렛 세일 2026 12월 21일 마감 가든익스프레스 38개 브랜드 최대 84% 할인 무드인사이드 푸퍼 숏패딩 어반플레이어스 블란도 벨벳 숏패딩 유니폼브릿지 shelter loft down parka 메종미네드 트래드클럽 윈드미어 아울렛 단독 최저가 도전" data-date="2026-12-21" data-slug="musinsa-outlet-sale-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-musinsa-outlet-sale-2026.html"><span class="ended-mini">종료</span> 무신사 &#x27;12월 아울렛 세일&#x27; 12월 21일 종료 — 가든익스프레스 외 38개 브랜드 최대 84%</a>
           <time datetime="2026-12-21">2026.12.21</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="퀸잇 &#x27;2026 연말결산 홀리데잇&#x27; — 12월 24일까지, 1,000개 브랜드·5만 5,000개 상품 할인 12.18~12.24 · 약 1,000개 브랜드·5만 5,000여 개 상품 · 24시간 연말 슈퍼딜 매일 10개+10% 쿠폰 · 원브랜드데이 10% 쿠폰 · 클리어런스 특가 50% 이상 퀸잇 2026 연말결산 홀리데잇 HOLIDAYIT 12월 24일 마감 1000개 브랜드 5만5000개 상품 24시간 연말 슈퍼딜 10% 추가 할인 쿠폰 원브랜드데이 베네통 지센 네파 2026 명예의 전당 누적 판매 BEST 홈쇼핑 히트 BEST 리뷰 BEST 클리어런스 특가 50% 이상 라포랩스 4050" data-date="2026-12-20" data-slug="queenit-holidayit-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="퀸잇 &#x27;2026 연말결산 홀리데잇&#x27; — 12월 24일까지, 1,000개 브랜드·5만 5,000개 상품 할인 12.18~12.24 · 약 1,000개 브랜드·5만 5,000여 개 상품 · 24시간 연말 슈퍼딜 매일 10개+10% 쿠폰 · 원브랜드데이 10% 쿠폰 · 클리어런스 특가 50% 이상 퀸잇 2026 연말결산 홀리데잇 HOLIDAYIT 12월 24일 마감 1000개 브랜드 5만5000개 상품 24시간 연말 슈퍼딜 10% 추가 할인 쿠폰 원브랜드데이 베네통 지센 네파 2026 명예의 전당 누적 판매 BEST 홈쇼핑 히트 BEST 리뷰 BEST 클리어런스 특가 50% 이상 라포랩스 4050" data-date="2026-12-20" data-slug="queenit-holidayit-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-queenit-holidayit-2026.html"><span class="ended-mini">종료</span> 퀸잇 &#x27;2026 연말결산 홀리데잇&#x27; — 12월 24일까지, 1,000개 브랜드·5만 5,000개 상품 할인</a>
           <time datetime="2026-12-20">2026.12.20</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="카카오톡 선물하기 &#x27;나에게 선물&#x27; — 12월 31일까지, 위시리스트 5개 담으면 2,000원 쿠폰 12.1~12.31 &#x27;나에게 선물&#x27; 캠페인 · 12.31까지 위시리스트 5개 이상 담으면 2,000원 쿠폰(2만 원 이상 배송 상품) · 크리스마스 기획전 12.25까지 · 쟁쟁한 특가 12.26~31 카카오톡 선물하기 나에게 선물 캠페인 2026 12월 31일 포미 탭 위시리스트 5개 2000원 할인 쿠폰 2만원 이상 배송상품 크리스마스 기획전 12월 25일 쟁쟁한 특가 12월 26일 31일 2026 마이 기프트 언박싱 카카오 커머스" data-date="2026-12-20" data-slug="kakaogift-for-me-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="카카오톡 선물하기 &#x27;나에게 선물&#x27; — 12월 31일까지, 위시리스트 5개 담으면 2,000원 쿠폰 12.1~12.31 &#x27;나에게 선물&#x27; 캠페인 · 12.31까지 위시리스트 5개 이상 담으면 2,000원 쿠폰(2만 원 이상 배송 상품) · 크리스마스 기획전 12.25까지 · 쟁쟁한 특가 12.26~31 카카오톡 선물하기 나에게 선물 캠페인 2026 12월 31일 포미 탭 위시리스트 5개 2000원 할인 쿠폰 2만원 이상 배송상품 크리스마스 기획전 12월 25일 쟁쟁한 특가 12월 26일 31일 2026 마이 기프트 언박싱 카카오 커머스" data-date="2026-12-20" data-slug="kakaogift-for-me-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-kakaogift-for-me-2026.html"><span class="ended-mini">종료</span> 카카오톡 선물하기 &#x27;나에게 선물&#x27; — 12월 31일까지, 위시리스트 5개 담으면 2,000원 쿠폰</a>
           <time datetime="2026-12-20">2026.12.20</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="롯데마트 보틀벙커 개점 5주년 — 12월 27일까지 앱 쿠폰 최대 5만 원·와인 55종 시음회 12.17~12.27 · 12.17~23 전 매장 10만 원 이상 선착순 555명 와인잔 클리너 · 12.23~27 앱 쿠폰 6종 중 1종(1,000원~최대 5만 원, 양주·맥주·전통주 제외) · 12.23 잠실점 와인 55종 시음회(최대 60명·5만 원) 롯데마트 보틀벙커 개점 5주년 고객 감사 행사 12월 27일 와인잔 클리너 선착순 555명 10만원 이상 보틀벙커 앱 쿠폰 6종 최대 5만원 12월 23일 27일 잠실점 보틀벙커 비스트로 와인 55종 시음회 참가비 5만원 60명 구스타보 코레아 셰프" data-date="2026-12-20" data-slug="bottlebunker-5th-anniversary-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="롯데마트 보틀벙커 개점 5주년 — 12월 27일까지 앱 쿠폰 최대 5만 원·와인 55종 시음회 12.17~12.27 · 12.17~23 전 매장 10만 원 이상 선착순 555명 와인잔 클리너 · 12.23~27 앱 쿠폰 6종 중 1종(1,000원~최대 5만 원, 양주·맥주·전통주 제외) · 12.23 잠실점 와인 55종 시음회(최대 60명·5만 원) 롯데마트 보틀벙커 개점 5주년 고객 감사 행사 12월 27일 와인잔 클리너 선착순 555명 10만원 이상 보틀벙커 앱 쿠폰 6종 최대 5만원 12월 23일 27일 잠실점 보틀벙커 비스트로 와인 55종 시음회 참가비 5만원 60명 구스타보 코레아 셰프" data-date="2026-12-20" data-slug="bottlebunker-5th-anniversary-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-bottlebunker-5th-anniversary-2026.html"><span class="ended-mini">종료</span> 롯데마트 보틀벙커 개점 5주년 — 12월 27일까지 앱 쿠폰 최대 5만 원·와인 55종 시음회</a>
           <time datetime="2026-12-20">2026.12.20</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="롯데온 &#x27;홀리데이 온세일&#x27; 12월 20일 종료 — 행사 상품 최대 90% 할인 12.20(일)까지 · 행사 상품 최대 90% · 오늘의 홀리데이 특가 매일 교체 · 카드사 7% 즉시 할인(12.14~20) · 상품쿠폰은 공식 페이지 확인 롯데온 홀리데이 온세일 12월 20일 마감 최대 90% 오늘의 홀리데이 특가 까사미아 캄포 미니 오뜨 식탁세트 모비엘 구리냄비 티르티르 목걸이 스톤헨지 14K 목걸이 커리쉴 화이트릴리 세럼 헤르마 쿠카 토트백 산과들에 다크초코아몬드 KB국민카드 7% 농협카드 7% 쿠폰" data-date="2026-12-20" data-slug="lotteon-holiday-onsale-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="롯데온 &#x27;홀리데이 온세일&#x27; 12월 20일 종료 — 행사 상품 최대 90% 할인 12.20(일)까지 · 행사 상품 최대 90% · 오늘의 홀리데이 특가 매일 교체 · 카드사 7% 즉시 할인(12.14~20) · 상품쿠폰은 공식 페이지 확인 롯데온 홀리데이 온세일 12월 20일 마감 최대 90% 오늘의 홀리데이 특가 까사미아 캄포 미니 오뜨 식탁세트 모비엘 구리냄비 티르티르 목걸이 스톤헨지 14K 목걸이 커리쉴 화이트릴리 세럼 헤르마 쿠카 토트백 산과들에 다크초코아몬드 KB국민카드 7% 농협카드 7% 쿠폰" data-date="2026-12-20" data-slug="lotteon-holiday-onsale-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-lotteon-holiday-onsale-2026.html"><span class="ended-mini">종료</span> 롯데온 &#x27;홀리데이 온세일&#x27; 12월 20일 종료 — 행사 상품 최대 90% 할인</a>
           <time datetime="2026-12-20">2026.12.20</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="쿠팡 &#x27;토이 크리스마스&#x27; — 12월 25일까지, 장난감 1만 5,000여 종·최대 20% 카드 할인 12.18 발표~12.25(금)까지 · 장난감 1만 5,000여 종 · 200여 브랜드 · 카드 결제 시 최대 20% 추가 할인 · 매주 오전 7시 이번 주 대표 특가 쿠팡 토이 크리스마스 2026 12월 25일 장난감 1만5000종 200개 브랜드 키저스 캐스비 코코지 바니랜드 코리아보드게임즈 캐치티니핑 쥬얼스타폰 루미큐브 클래식 캐스비 튼튼 티슈 촉감놀이 키저스 멜로디 까꿍 애벌레 인형 무선 볼보굴삭기 RC완구 카드 최대 20% 이번 주 대표 특가 로켓배송 조회수 BEST SNS 쇼츠" data-date="2026-12-20" data-slug="coupang-toy-christmas-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="쿠팡 &#x27;토이 크리스마스&#x27; — 12월 25일까지, 장난감 1만 5,000여 종·최대 20% 카드 할인 12.18 발표~12.25(금)까지 · 장난감 1만 5,000여 종 · 200여 브랜드 · 카드 결제 시 최대 20% 추가 할인 · 매주 오전 7시 이번 주 대표 특가 쿠팡 토이 크리스마스 2026 12월 25일 장난감 1만5000종 200개 브랜드 키저스 캐스비 코코지 바니랜드 코리아보드게임즈 캐치티니핑 쥬얼스타폰 루미큐브 클래식 캐스비 튼튼 티슈 촉감놀이 키저스 멜로디 까꿍 애벌레 인형 무선 볼보굴삭기 RC완구 카드 최대 20% 이번 주 대표 특가 로켓배송 조회수 BEST SNS 쇼츠" data-date="2026-12-20" data-slug="coupang-toy-christmas-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-coupang-toy-christmas-2026.html"><span class="ended-mini">종료</span> 쿠팡 &#x27;토이 크리스마스&#x27; — 12월 25일까지, 장난감 1만 5,000여 종·최대 20% 카드 할인</a>
           <time datetime="2026-12-20">2026.12.20</time>
         </li>
-        <li class="board-row" data-cat="지원금" data-keys="소상공인 경영안정 바우처 25만 원 — 신청 12월 31일 18시 마감, 사용은 2027년 2월 26일까지 2026.12.31 18:00 마감 · 2025년 연매출 0원 초과 1억 400만 원 미만 · 공과금·4대 보험료·차량연료비·전통시장 화재공제료 · 사용 2027.2.26까지 · 예산 소진 시 조기 마감 소상공인 경영안정 바우처 2026 25만원 12월 31일 18시 마감 연매출 1억 400만원 미만 사용기한 2027년 2월 26일 공과금 4대보험 차량연료비 소상공인24 소상공인경영안정바우처.kr 1533-0600 중소벤처기업부 공고 2026-673호" data-date="2026-12-20" data-slug="smallbiz-stability-voucher-2026">
+        <li class="board-row is-ended" data-cat="지원금" data-keys="소상공인 경영안정 바우처 25만 원 — 신청 12월 31일 18시 마감, 사용은 2027년 2월 26일까지 2026.12.31 18:00 마감 · 2025년 연매출 0원 초과 1억 400만 원 미만 · 공과금·4대 보험료·차량연료비·전통시장 화재공제료 · 사용 2027.2.26까지 · 예산 소진 시 조기 마감 소상공인 경영안정 바우처 2026 25만원 12월 31일 18시 마감 연매출 1억 400만원 미만 사용기한 2027년 2월 26일 공과금 4대보험 차량연료비 소상공인24 소상공인경영안정바우처.kr 1533-0600 중소벤처기업부 공고 2026-673호" data-date="2026-12-20" data-slug="smallbiz-stability-voucher-2026">
           <a class="cat" href="index.html?cat=%EC%A7%80%EC%9B%90%EA%B8%88">지원금</a>
           <a class="title" href="post-smallbiz-stability-voucher-2026.html"><span class="ended-mini">종료</span> 소상공인 경영안정 바우처 25만 원 — 신청 12월 31일 18시 마감, 사용은 2027년 2월 26일까지</a>
           <time datetime="2026-12-20">2026.12.20</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="쿠팡 메가뷰티쇼 주말 구간 — 12월 20일까지, 2·3·4·5만 원 이상 최대 50% 할인 12.1~12.20 · 주말(12.18~20) 2·3·4·5만 원 이상 최대 50% · 71개 브랜드 · 1+1 특가 · 즉시할인 40개 브랜드 3만 원 이상 시 3,000원 쿠폰(~12.31) 쿠팡 메가뷰티쇼 2026 12월 20일 종료 주말 최대 50% 71개 브랜드 1+1 특가 이니스프리 화산송이 클렌징폼 피지오겔 콜라겐 에센스 수딩 마스크 아리얼 폰즈 클렌징 티슈 시간 한정 특가 즉시할인 3000원 쿠폰 12월 31일 주중 할인 5천원 1만원 4만원 6만원" data-date="2026-12-19" data-slug="coupang-mega-beauty-show-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="쿠팡 메가뷰티쇼 주말 구간 — 12월 20일까지, 2·3·4·5만 원 이상 최대 50% 할인 12.1~12.20 · 주말(12.18~20) 2·3·4·5만 원 이상 최대 50% · 71개 브랜드 · 1+1 특가 · 즉시할인 40개 브랜드 3만 원 이상 시 3,000원 쿠폰(~12.31) 쿠팡 메가뷰티쇼 2026 12월 20일 종료 주말 최대 50% 71개 브랜드 1+1 특가 이니스프리 화산송이 클렌징폼 피지오겔 콜라겐 에센스 수딩 마스크 아리얼 폰즈 클렌징 티슈 시간 한정 특가 즉시할인 3000원 쿠폰 12월 31일 주중 할인 5천원 1만원 4만원 6만원" data-date="2026-12-19" data-slug="coupang-mega-beauty-show-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-coupang-mega-beauty-show-2026.html"><span class="ended-mini">종료</span> 쿠팡 메가뷰티쇼 주말 구간 — 12월 20일까지, 2·3·4·5만 원 이상 최대 50% 할인</a>
           <time datetime="2026-12-19">2026.12.19</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="홈플러스 익스프레스 &#x27;메리크리스마스 우리동네 슈퍼맛켓&#x27; — 12월 22일까지, 하겐다즈 케이크 30%·컵라면 9개 9,900원 12.18~12.22 · 하겐다즈 아이스크림 케이크 30%(각 31,500원, 12.21 예약) · 반값 가전 4종 · 자숙 랍스터 19,900원 · 3만 원 이상 3,000원 쿠폰(선착순 10만 명) 홈플러스 익스프레스 메리크리스마스 우리동네 슈퍼맛켓 2026 연말 홈파티 하겐다즈 아이스크림 케이크 31500 반값 가전 4종 농심 컵라면 9개 9900 자숙 랍스터 19900 간편회 5종 폭립 1+1 캪틴큐 8590 3000원 쿠폰 12월 22일" data-date="2026-12-19" data-slug="homeplus-express-merry-christmas-supermarket-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="홈플러스 익스프레스 &#x27;메리크리스마스 우리동네 슈퍼맛켓&#x27; — 12월 22일까지, 하겐다즈 케이크 30%·컵라면 9개 9,900원 12.18~12.22 · 하겐다즈 아이스크림 케이크 30%(각 31,500원, 12.21 예약) · 반값 가전 4종 · 자숙 랍스터 19,900원 · 3만 원 이상 3,000원 쿠폰(선착순 10만 명) 홈플러스 익스프레스 메리크리스마스 우리동네 슈퍼맛켓 2026 연말 홈파티 하겐다즈 아이스크림 케이크 31500 반값 가전 4종 농심 컵라면 9개 9900 자숙 랍스터 19900 간편회 5종 폭립 1+1 캪틴큐 8590 3000원 쿠폰 12월 22일" data-date="2026-12-19" data-slug="homeplus-express-merry-christmas-supermarket-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-homeplus-express-merry-christmas-supermarket-2026.html"><span class="ended-mini">종료</span> 홈플러스 익스프레스 &#x27;메리크리스마스 우리동네 슈퍼맛켓&#x27; — 12월 22일까지, 하겐다즈 케이크 30%·컵라면 9개 9,900원</a>
           <time datetime="2026-12-19">2026.12.19</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="경기도 어린이·청소년 교통비 4분기 신청 — 12월 31일 22시 마감, 분기 6만 원 한도 2026.12.31 22:00 마감 · 만 6~18세 · 수도권 대중교통 실사용액 100% 지역화폐 환급 · 3분기 한도 15,500원 · 2027년 13~18세는 모두의카드 경기도 어린이 청소년 교통비 지원 4분기 신청 마감 12월 31일 22시 gbuspb 경기교통공사 6만원 24만원 지역화폐 3분기 15500 모두의카드 2027 13세 18세 1577-8459" data-date="2026-12-19" data-slug="gyeonggi-youth-transit-q4-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="경기도 어린이·청소년 교통비 4분기 신청 — 12월 31일 22시 마감, 분기 6만 원 한도 2026.12.31 22:00 마감 · 만 6~18세 · 수도권 대중교통 실사용액 100% 지역화폐 환급 · 3분기 한도 15,500원 · 2027년 13~18세는 모두의카드 경기도 어린이 청소년 교통비 지원 4분기 신청 마감 12월 31일 22시 gbuspb 경기교통공사 6만원 24만원 지역화폐 3분기 15500 모두의카드 2027 13세 18세 1577-8459" data-date="2026-12-19" data-slug="gyeonggi-youth-transit-q4-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-gyeonggi-youth-transit-q4-2026.html"><span class="ended-mini">종료</span> 경기도 어린이·청소년 교통비 4분기 신청 — 12월 31일 22시 마감, 분기 6만 원 한도</a>
           <time datetime="2026-12-19">2026.12.19</time>
@@ -541,12 +763,12 @@
           <a class="title" href="post-postpartum-care-center-evaluation-2026.html">2026년 산후조리원 평가우수기관 16곳 — 서울 4곳·경기 3곳, 전국 명단 공개</a>
           <time datetime="2026-12-19">2026.12.19</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="네이버 하이엔드 홀리데이+세일 — 12월 24일까지, 매일 자정 최대 20% 쿠폰·패밀리 세일 최대 80% 12.24까지 · 매일 자정 선착순 쿠폰(20% 최대 10만 원·10% 최대 2만/7만 원) · 멤버십 2% 추가 적립 · 노크잇 어워즈 12.27까지 최대 70% 네이버 하이엔드 홀리데이+세일 2026 12월 24일 선착순 쿠폰 20% 최대 10만원 10% 쿠폰 패밀리 세일 80% 코치 몽블랑 메종 마르지엘라 프라다 뷰티 버버리 뷰티 어드벤트 캘린더 노크잇 어워즈 12월 27일 최대 70%" data-date="2026-12-18" data-slug="naver-high-end-holiday-sale-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="네이버 하이엔드 홀리데이+세일 — 12월 24일까지, 매일 자정 최대 20% 쿠폰·패밀리 세일 최대 80% 12.24까지 · 매일 자정 선착순 쿠폰(20% 최대 10만 원·10% 최대 2만/7만 원) · 멤버십 2% 추가 적립 · 노크잇 어워즈 12.27까지 최대 70% 네이버 하이엔드 홀리데이+세일 2026 12월 24일 선착순 쿠폰 20% 최대 10만원 10% 쿠폰 패밀리 세일 80% 코치 몽블랑 메종 마르지엘라 프라다 뷰티 버버리 뷰티 어드벤트 캘린더 노크잇 어워즈 12월 27일 최대 70%" data-date="2026-12-18" data-slug="naver-high-end-holiday-sale-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-naver-high-end-holiday-sale-2026.html"><span class="ended-mini">종료</span> 네이버 하이엔드 홀리데이+세일 — 12월 24일까지, 매일 자정 최대 20% 쿠폰·패밀리 세일 최대 80%</a>
           <time datetime="2026-12-18">2026.12.18</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="롯데마트 연말 홈파티 전단 — 12월 30일까지, 한우 등심 50%·북경식 오리구이 7,990원 12.17~12.30(신선 12.23) · 한우 등심 행사카드 50% · 호주청정우 L.POINT 40% · 1+1 30여 종(12.20까지) 롯데마트 전단 12월 셋째주 연말 홈파티 2026 한우 등심 50% 행사카드 북경식 오리구이 7990 호주청정우 40% 제주 타이벡 감귤 7960 행복생생란 5990 1+1 크리스마스 케이크" data-date="2026-12-18" data-slug="lottemart-year-end-homeparty-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="롯데마트 연말 홈파티 전단 — 12월 30일까지, 한우 등심 50%·북경식 오리구이 7,990원 12.17~12.30(신선 12.23) · 한우 등심 행사카드 50% · 호주청정우 L.POINT 40% · 1+1 30여 종(12.20까지) 롯데마트 전단 12월 셋째주 연말 홈파티 2026 한우 등심 50% 행사카드 북경식 오리구이 7990 호주청정우 40% 제주 타이벡 감귤 7960 행복생생란 5990 1+1 크리스마스 케이크" data-date="2026-12-18" data-slug="lottemart-year-end-homeparty-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-lottemart-year-end-homeparty-2026.html"><span class="ended-mini">종료</span> 롯데마트 연말 홈파티 전단 — 12월 30일까지, 한우 등심 50%·북경식 오리구이 7,990원</a>
           <time datetime="2026-12-18">2026.12.18</time>
@@ -561,7 +783,7 @@
           <a class="title" href="post-disabled-hipass-mobile-2026.html">모바일 장애인등록증 하이패스 통행료 감면 — 12월 21일부터 통합등록증 없이</a>
           <time datetime="2026-12-18">2026.12.18</time>
         </li>
-        <li class="board-row" data-cat="지원금" data-keys="상반기분 근로장려금 110만 가구에 5,382억 원 지급 — 평균 49만 원, 2027년엔 최대 360만 원 12.17 일괄 지급 · 110만 가구 5,382억 원 · 법정기한 12.30보다 2주 앞당겨 · 2027년 귀속분부터 소득요건 완화·맞벌이 최대 360만 원 근로장려금 상반기분 지급 2026 12월 17일 110만 가구 5382억 국세청 반기신청 1566-3636 2027 근로장려금 소득요건 맞벌이 360만원" data-date="2026-12-18" data-slug="eitc-first-half-2026-payment">
+        <li class="board-row is-ended" data-cat="지원금" data-keys="상반기분 근로장려금 110만 가구에 5,382억 원 지급 — 평균 49만 원, 2027년엔 최대 360만 원 12.17 일괄 지급 · 110만 가구 5,382억 원 · 법정기한 12.30보다 2주 앞당겨 · 2027년 귀속분부터 소득요건 완화·맞벌이 최대 360만 원 근로장려금 상반기분 지급 2026 12월 17일 110만 가구 5382억 국세청 반기신청 1566-3636 2027 근로장려금 소득요건 맞벌이 360만원" data-date="2026-12-18" data-slug="eitc-first-half-2026-payment">
           <a class="cat" href="index.html?cat=%EC%A7%80%EC%9B%90%EA%B8%88">지원금</a>
           <a class="title" href="post-eitc-first-half-2026-payment.html"><span class="ended-mini">종료</span> 상반기분 근로장려금 110만 가구에 5,382억 원 지급 — 평균 49만 원, 2027년엔 최대 360만 원</a>
           <time datetime="2026-12-18">2026.12.18</time>
@@ -571,12 +793,12 @@
           <a class="title" href="post-multicultural-child-allowance-retroactive-2026.html">다문화가족 아동수당·부모급여 소급 지급 — 국민권익위, 심의 거치도록 시정권고</a>
           <time datetime="2026-12-18">2026.12.18</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="롯데마트 토이저러스 연말 완구 — 12월 25일까지 2,000여 종 최대 50%, 레고 40%·스위치2 5만 원 12.3~12.25 · 완구 2,000여 종 · 케데헌 팝업 7개 점포 12.10~27 · 행사카드 6만 원 이상 상품권 토이저러스 연말 완구 2026 크리스마스 장난감 할인 레고 40% 닌텐도 스위치2 5만원 헬로카봇 리틀 펜타스톰 반값 티니핑 다이아나핑 케이팝 데몬 헌터스 팝업 나 홀로 집에 굿즈 롯데마트" data-date="2026-12-17" data-slug="toysrus-year-end-toys-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="롯데마트 토이저러스 연말 완구 — 12월 25일까지 2,000여 종 최대 50%, 레고 40%·스위치2 5만 원 12.3~12.25 · 완구 2,000여 종 · 케데헌 팝업 7개 점포 12.10~27 · 행사카드 6만 원 이상 상품권 토이저러스 연말 완구 2026 크리스마스 장난감 할인 레고 40% 닌텐도 스위치2 5만원 헬로카봇 리틀 펜타스톰 반값 티니핑 다이아나핑 케이팝 데몬 헌터스 팝업 나 홀로 집에 굿즈 롯데마트" data-date="2026-12-17" data-slug="toysrus-year-end-toys-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-toysrus-year-end-toys-2026.html"><span class="ended-mini">종료</span> 롯데마트 토이저러스 연말 완구 — 12월 25일까지 2,000여 종 최대 50%, 레고 40%·스위치2 5만 원</a>
           <time datetime="2026-12-17">2026.12.17</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="무신사 뷰티 어워즈 — 12월 24일까지 2만여 개 최대 80%, 올리브영 등급 인증하면 5만 1천 원 쿠폰팩 12.14~12.24 · 수상 100개 상품 · 1만 원 이하 특가 4배 · 오프라인 3개 매장 랭킹존 무신사 뷰티 어워즈 2026 12월 24일 최대 80% 할인 올리브영 환승 쿠폰팩 51000원 무신사머니 환승백 홍대 성수 메가스토어 랭킹존 1만원 이하 특가" data-date="2026-12-17" data-slug="musinsa-beauty-awards-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="무신사 뷰티 어워즈 — 12월 24일까지 2만여 개 최대 80%, 올리브영 등급 인증하면 5만 1천 원 쿠폰팩 12.14~12.24 · 수상 100개 상품 · 1만 원 이하 특가 4배 · 오프라인 3개 매장 랭킹존 무신사 뷰티 어워즈 2026 12월 24일 최대 80% 할인 올리브영 환승 쿠폰팩 51000원 무신사머니 환승백 홍대 성수 메가스토어 랭킹존 1만원 이하 특가" data-date="2026-12-17" data-slug="musinsa-beauty-awards-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-musinsa-beauty-awards-2026.html"><span class="ended-mini">종료</span> 무신사 뷰티 어워즈 — 12월 24일까지 2만여 개 최대 80%, 올리브영 등급 인증하면 5만 1천 원 쿠폰팩</a>
           <time datetime="2026-12-17">2026.12.17</time>
@@ -591,17 +813,17 @@
           <a class="title" href="post-seoul-climate-pass-december-2026.html">기후동행패스 따릉이 30일권 3,000원 — 12월 21일부터, 제대군인 청년 할인도 확대</a>
           <time datetime="2026-12-17">2026.12.17</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="부천페이 12월 인센티브 10% — 마지막 충전은 12월 27일, 1월 6일부터 결제 캐시백 12.27까지 충전 · 12.28~1.6 충전 중단 · 1.6부터 결제 캐시백, 남은 잔액은 전환캐시로 부천페이 12월 인센티브 10% 충전 마감 12월 27일 2027년 1월 6일 결제 캐시백 전환캐시 경기지역화폐 구매혜택한도 30만원 부천사랑상품권" data-date="2026-12-17" data-slug="bucheon-pay-december-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="부천페이 12월 인센티브 10% — 마지막 충전은 12월 27일, 1월 6일부터 결제 캐시백 12.27까지 충전 · 12.28~1.6 충전 중단 · 1.6부터 결제 캐시백, 남은 잔액은 전환캐시로 부천페이 12월 인센티브 10% 충전 마감 12월 27일 2027년 1월 6일 결제 캐시백 전환캐시 경기지역화폐 구매혜택한도 30만원 부천사랑상품권" data-date="2026-12-17" data-slug="bucheon-pay-december-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-bucheon-pay-december-2026.html"><span class="ended-mini">종료</span> 부천페이 12월 인센티브 10% — 마지막 충전은 12월 27일, 1월 6일부터 결제 캐시백</a>
           <time datetime="2026-12-17">2026.12.17</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="화성시 코리요 그랜드 페스티벌 — 12월 31일까지 지역화폐 10% 인센티브 + 10% 캐시백 12.1~12.31 · 충전 인센티브 10% + 결제 10% 캐시백 · 캐시백은 2027.3.31까지 사용 화성시 지역화폐 코리요 그랜드 페스티벌 캐시백 10% 인센티브 20% 12월 31일 3만원 화성사랑상품권 소비축제" data-date="2026-12-17" data-slug="hwaseong-koriyo-grand-festival-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="화성시 코리요 그랜드 페스티벌 — 12월 31일까지 지역화폐 10% 인센티브 + 10% 캐시백 12.1~12.31 · 충전 인센티브 10% + 결제 10% 캐시백 · 캐시백은 2027.3.31까지 사용 화성시 지역화폐 코리요 그랜드 페스티벌 캐시백 10% 인센티브 20% 12월 31일 3만원 화성사랑상품권 소비축제" data-date="2026-12-17" data-slug="hwaseong-koriyo-grand-festival-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-hwaseong-koriyo-grand-festival-2026.html"><span class="ended-mini">종료</span> 화성시 코리요 그랜드 페스티벌 — 12월 31일까지 지역화폐 10% 인센티브 + 10% 캐시백</a>
           <time datetime="2026-12-17">2026.12.17</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="이마트 창립 33주년 삼삼초월 고객감사제 — 방어회 반값·양배추 3입 3,480원 (12/17~23) 12.17~12.23 · 방어회 19,900원(20일까지) · 양배추 3입 3,480원 · 라면 최대 33% · 앱 룰렛 이마트 창립 33주년 삼삼초월 고객감사제 12월 17일 23일 이마트 전단 방어회 반값 방어회 19900 양배추 3480 신세계포인트 라면축제 이마티콘 크리스마스" data-date="2026-12-16" data-slug="emart-33rd-anniversary-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="이마트 창립 33주년 삼삼초월 고객감사제 — 방어회 반값·양배추 3입 3,480원 (12/17~23) 12.17~12.23 · 방어회 19,900원(20일까지) · 양배추 3입 3,480원 · 라면 최대 33% · 앱 룰렛 이마트 창립 33주년 삼삼초월 고객감사제 12월 17일 23일 이마트 전단 방어회 반값 방어회 19900 양배추 3480 신세계포인트 라면축제 이마티콘 크리스마스" data-date="2026-12-16" data-slug="emart-33rd-anniversary-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-emart-33rd-anniversary-2026.html"><span class="ended-mini">종료</span> 이마트 창립 33주년 삼삼초월 고객감사제 — 방어회 반값·양배추 3입 3,480원 (12/17~23)</a>
           <time datetime="2026-12-16">2026.12.16</time>
@@ -611,7 +833,7 @@
           <a class="title" href="post-emart-lunar-new-year-gift-set-2027.html">이마트 2027 설 선물세트 사전예약 — 12월 17일부터 42일간, 최대 50% 할인·상품권 최대 600만 원</a>
           <time datetime="2026-12-16">2026.12.16</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="세븐일레븐 스몰 럭셔리 와인대전 — 와인·위스키 173종 최대 40%, 12월 31일까지 12.31까지 · 와인·위스키 173종 · 주력 2종 40% · 나머지 171종 20~30% · 토스페이·네이버페이·4개 카드 세븐일레븐 스몰 럭셔리 와인대전 12월 와인 할인 위스키 173종 산타리타 트리플C 리미티드 에디션 글렌모렌지 오리지널 12년 350ml 토스페이 네이버페이 삼성카드 하나카드 우리카드 농협카드" data-date="2026-12-16" data-slug="seven-eleven-wine-fair-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="세븐일레븐 스몰 럭셔리 와인대전 — 와인·위스키 173종 최대 40%, 12월 31일까지 12.31까지 · 와인·위스키 173종 · 주력 2종 40% · 나머지 171종 20~30% · 토스페이·네이버페이·4개 카드 세븐일레븐 스몰 럭셔리 와인대전 12월 와인 할인 위스키 173종 산타리타 트리플C 리미티드 에디션 글렌모렌지 오리지널 12년 350ml 토스페이 네이버페이 삼성카드 하나카드 우리카드 농협카드" data-date="2026-12-16" data-slug="seven-eleven-wine-fair-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-seven-eleven-wine-fair-2026.html"><span class="ended-mini">종료</span> 세븐일레븐 스몰 럭셔리 와인대전 — 와인·위스키 173종 최대 40%, 12월 31일까지</a>
           <time datetime="2026-12-16">2026.12.16</time>
@@ -636,7 +858,7 @@
           <a class="title" href="post-geunyang-dream-2026.html">그냥드림 — 신청·소득 확인 없이 먹거리·생필품, 전국 489개 사업장</a>
           <time datetime="2026-12-16">2026.12.16</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="크리스마스 케이크 사전예약 마감 — 파리바게뜨 19일·뚜레쥬르 22일, 최대 30% 할인 배스킨라빈스 12.15·파리바게뜨 12.19·뚜레쥬르 12.22 마감 · 픽업 12.18~25 · 타 쿠폰 중복 불가 크리스마스 케이크 사전예약 2026 배스킨라빈스 케이크 예약 파리바게뜨 베리밤 뚜레쥬르 홀리데이 스트로베리 퀸 사전예약 마감일 픽업 할인 파바앱 해피오더 배라앱" data-date="2026-12-15" data-slug="christmas-cake-preorder-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="크리스마스 케이크 사전예약 마감 — 파리바게뜨 19일·뚜레쥬르 22일, 최대 30% 할인 배스킨라빈스 12.15·파리바게뜨 12.19·뚜레쥬르 12.22 마감 · 픽업 12.18~25 · 타 쿠폰 중복 불가 크리스마스 케이크 사전예약 2026 배스킨라빈스 케이크 예약 파리바게뜨 베리밤 뚜레쥬르 홀리데이 스트로베리 퀸 사전예약 마감일 픽업 할인 파바앱 해피오더 배라앱" data-date="2026-12-15" data-slug="christmas-cake-preorder-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-christmas-cake-preorder-2026.html"><span class="ended-mini">종료</span> 크리스마스 케이크 사전예약 마감 — 파리바게뜨 19일·뚜레쥬르 22일, 최대 30% 할인</a>
           <time datetime="2026-12-15">2026.12.15</time>
@@ -646,22 +868,22 @@
           <a class="title" href="post-card-point-cashout-2026.html">카드포인트 12월 정리 — 1포인트=1원 계좌입금, 21일 18시 회원제 종료</a>
           <time datetime="2026-12-15">2026.12.15</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="트레이더스 12월 셋째 주 삼성카드 할인 — 밀레 방한 부츠 4만 4,800원, 식품은 20일까지 2026.12.14~12.27 · 식품 16종은 12.20까지 · 전점(의정부점 제외) · TR CASH 최대 700원 트레이더스 삼성카드 할인 12월 셋째주 전단 트레이더스 홀세일 클럽 TR CASH 트레PICK 밀레 방한부츠 다우니 3M 올터치 포트메리온 의정부점 제외" data-date="2026-12-15" data-slug="traders-samsung-card-dec-week3-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="트레이더스 12월 셋째 주 삼성카드 할인 — 밀레 방한 부츠 4만 4,800원, 식품은 20일까지 2026.12.14~12.27 · 식품 16종은 12.20까지 · 전점(의정부점 제외) · TR CASH 최대 700원 트레이더스 삼성카드 할인 12월 셋째주 전단 트레이더스 홀세일 클럽 TR CASH 트레PICK 밀레 방한부츠 다우니 3M 올터치 포트메리온 의정부점 제외" data-date="2026-12-15" data-slug="traders-samsung-card-dec-week3-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-traders-samsung-card-dec-week3-2026.html"><span class="ended-mini">종료</span> 트레이더스 12월 셋째 주 삼성카드 할인 — 밀레 방한 부츠 4만 4,800원, 식품은 20일까지</a>
           <time datetime="2026-12-15">2026.12.15</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="광주사랑카드 12월 인센티브 10% — 50만 원 충전하면 5만 원, 21~28일엔 결제액 10% 캐시백 2026.12.1~12.31 충전 · 월 한도 50만 원 · 12.21~28 경안시장·골목상권 10% 캐시백(1인 3만 원) 광주사랑카드 12월 인센티브 10% 충전 50만원 경안시장 캐시백 경기 광주시 지역화폐 경기지역화폐 착한가격업소 5%" data-date="2026-12-15" data-slug="gwangju-love-card-10pct-dec-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="광주사랑카드 12월 인센티브 10% — 50만 원 충전하면 5만 원, 21~28일엔 결제액 10% 캐시백 2026.12.1~12.31 충전 · 월 한도 50만 원 · 12.21~28 경안시장·골목상권 10% 캐시백(1인 3만 원) 광주사랑카드 12월 인센티브 10% 충전 50만원 경안시장 캐시백 경기 광주시 지역화폐 경기지역화폐 착한가격업소 5%" data-date="2026-12-15" data-slug="gwangju-love-card-10pct-dec-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-gwangju-love-card-10pct-dec-2026.html"><span class="ended-mini">종료</span> 광주사랑카드 12월 인센티브 10% — 50만 원 충전하면 5만 원, 21~28일엔 결제액 10% 캐시백</a>
           <time datetime="2026-12-15">2026.12.15</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="가평GP페이 12월 충전 인센티브 12% — 100만 원 충전하면 112만 원, 연말까지 2026.10.1~12.31 · 월 충전한도 100만 원 · 100만 원 충전 시 112만 원 · 착한가격업소 캐시백 12.31까지 가평GP페이 인센티브 12% 가평사랑상품권 월 충전한도 100만원 경기 가평군 지역화폐 착한가격업소 5% 캐시백" data-date="2026-12-15" data-slug="gapyeong-gppay-12pct-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="가평GP페이 12월 충전 인센티브 12% — 100만 원 충전하면 112만 원, 연말까지 2026.10.1~12.31 · 월 충전한도 100만 원 · 100만 원 충전 시 112만 원 · 착한가격업소 캐시백 12.31까지 가평GP페이 인센티브 12% 가평사랑상품권 월 충전한도 100만원 경기 가평군 지역화폐 착한가격업소 5% 캐시백" data-date="2026-12-15" data-slug="gapyeong-gppay-12pct-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-gapyeong-gppay-12pct-2026.html"><span class="ended-mini">종료</span> 가평GP페이 12월 충전 인센티브 12% — 100만 원 충전하면 112만 원, 연말까지</a>
           <time datetime="2026-12-15">2026.12.15</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="CU 연말 홈파티 플래터 — 치즈 플래터 1만 900원부터, BC·하나카드 결제하면 40% 더 12월 한 달 · 치즈 플래터 3종 최대 3,000원 할인 · BC·하나카드 40% 추가 · 크리스마스 케이크는 12/17부터 CU 플래터 편의점 홈파티 콰트로 안주 플래터 치즈 플래터 싱글 더블 모둠 다마고치 케이크 포켓몬 초코롤케익 포켓CU 어드벤트 캘린더 BC카드 하나카드 40% 양주 34종 네이버페이 20% 생활맥주 4캔 8000원 크리스마스 케이크" data-date="2026-12-14" data-slug="cu-homeparty-platter-christmas-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="CU 연말 홈파티 플래터 — 치즈 플래터 1만 900원부터, BC·하나카드 결제하면 40% 더 12월 한 달 · 치즈 플래터 3종 최대 3,000원 할인 · BC·하나카드 40% 추가 · 크리스마스 케이크는 12/17부터 CU 플래터 편의점 홈파티 콰트로 안주 플래터 치즈 플래터 싱글 더블 모둠 다마고치 케이크 포켓몬 초코롤케익 포켓CU 어드벤트 캘린더 BC카드 하나카드 40% 양주 34종 네이버페이 20% 생활맥주 4캔 8000원 크리스마스 케이크" data-date="2026-12-14" data-slug="cu-homeparty-platter-christmas-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-cu-homeparty-platter-christmas-2026.html"><span class="ended-mini">종료</span> CU 연말 홈파티 플래터 — 치즈 플래터 1만 900원부터, BC·하나카드 결제하면 40% 더</a>
           <time datetime="2026-12-14">2026.12.14</time>
@@ -671,27 +893,27 @@
           <a class="title" href="post-winter-electric-heating-cost-2026.html">겨울 전기난방 전기요금 — 전기장판은 1만 원, 온풍기는 6만 5천 원, 누진제 계산법</a>
           <time datetime="2026-12-14">2026.12.14</time>
         </li>
-        <li class="board-row" data-cat="지원금" data-keys="수산공익직불금 2026 지급 개시 — 소규모어가·어선원 연 130만 원, 조건불리지역 연 80만 원 2026년분 12월 중순부터 순차 지급 · 올해 신청은 5/1~7/31 마감 · 내년부터 어선원·경영이양 대상 확대 수산공익직불금 소규모어가 직불금 어선원 직불금 조건불리지역 직불금 130만원 80만원 해양수산부 수산직불제 지급일 어업인 지원" data-date="2026-12-14" data-slug="fishery-public-direct-payment-2026">
+        <li class="board-row is-ended" data-cat="지원금" data-keys="수산공익직불금 2026 지급 개시 — 소규모어가·어선원 연 130만 원, 조건불리지역 연 80만 원 2026년분 12월 중순부터 순차 지급 · 올해 신청은 5/1~7/31 마감 · 내년부터 어선원·경영이양 대상 확대 수산공익직불금 소규모어가 직불금 어선원 직불금 조건불리지역 직불금 130만원 80만원 해양수산부 수산직불제 지급일 어업인 지원" data-date="2026-12-14" data-slug="fishery-public-direct-payment-2026">
           <a class="cat" href="index.html?cat=%EC%A7%80%EC%9B%90%EA%B8%88">지원금</a>
           <a class="title" href="post-fishery-public-direct-payment-2026.html"><span class="ended-mini">종료</span> 수산공익직불금 2026 지급 개시 — 소규모어가·어선원 연 130만 원, 조건불리지역 연 80만 원</a>
           <time datetime="2026-12-14">2026.12.14</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="11번가 마트대전 12월 20일까지 — 대방어·생굴·과메기 제철 먹거리, 7만 원마다 3천 원 쿠폰 2026.12.20까지 · 제철 수산물·겨울 간식 할인 · 쿠폰은 아이디당 하루 한 장 11번가 마트대전 12월 대방어 생굴 통영굴 포항과메기 논산딸기 제주감귤 호빵 붕어빵 3000원 쿠폰 장보기" data-date="2026-12-14" data-slug="11st-mart-war-december-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="11번가 마트대전 12월 20일까지 — 대방어·생굴·과메기 제철 먹거리, 7만 원마다 3천 원 쿠폰 2026.12.20까지 · 제철 수산물·겨울 간식 할인 · 쿠폰은 아이디당 하루 한 장 11번가 마트대전 12월 대방어 생굴 통영굴 포항과메기 논산딸기 제주감귤 호빵 붕어빵 3000원 쿠폰 장보기" data-date="2026-12-14" data-slug="11st-mart-war-december-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-11st-mart-war-december-2026.html"><span class="ended-mini">종료</span> 11번가 마트대전 12월 20일까지 — 대방어·생굴·과메기 제철 먹거리, 7만 원마다 3천 원 쿠폰</a>
           <time datetime="2026-12-14">2026.12.14</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="SSG닷컴 12월 홈파티 WEEK 12월 16일까지 — 먹거리 최대 50%, 피터루거 폭립 1+1 2026.12.10~12.16 · 간편식·디저트 반값 · 예약 상품은 12월 18일부터 출고 SSG닷컴 홈파티 위크 연말 홈파티 먹거리 피터루거 폭립 1+1 슈바인학센 학센 플래터 닥터로빈 라자냐 크리스마스 간편식 할인" data-date="2026-12-14" data-slug="ssg-homeparty-week-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="SSG닷컴 12월 홈파티 WEEK 12월 16일까지 — 먹거리 최대 50%, 피터루거 폭립 1+1 2026.12.10~12.16 · 간편식·디저트 반값 · 예약 상품은 12월 18일부터 출고 SSG닷컴 홈파티 위크 연말 홈파티 먹거리 피터루거 폭립 1+1 슈바인학센 학센 플래터 닥터로빈 라자냐 크리스마스 간편식 할인" data-date="2026-12-14" data-slug="ssg-homeparty-week-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-ssg-homeparty-week-2026.html"><span class="ended-mini">종료</span> SSG닷컴 12월 홈파티 WEEK 12월 16일까지 — 먹거리 최대 50%, 피터루거 폭립 1+1</a>
           <time datetime="2026-12-14">2026.12.14</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="G마켓 디지털·가전 세일 페스타 12월 15일 오전 10시까지 — 50만 원 이상 2만 원 쿠폰 매일 2026.12.8~12.15 오전 10시 · 50만 원 이상 2만 원 쿠폰 · 타임특가·원데이특가 함께 G마켓 지마켓 디지털 가전 세일 페스타 12월 15일 2만원 쿠폰 노트북 TV 냉장고 세탁기 타임특가" data-date="2026-12-14" data-slug="gmarket-digital-festa-dec-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="G마켓 디지털·가전 세일 페스타 12월 15일 오전 10시까지 — 50만 원 이상 2만 원 쿠폰 매일 2026.12.8~12.15 오전 10시 · 50만 원 이상 2만 원 쿠폰 · 타임특가·원데이특가 함께 G마켓 지마켓 디지털 가전 세일 페스타 12월 15일 2만원 쿠폰 노트북 TV 냉장고 세탁기 타임특가" data-date="2026-12-14" data-slug="gmarket-digital-festa-dec-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-gmarket-digital-festa-dec-2026.html"><span class="ended-mini">종료</span> G마켓 디지털·가전 세일 페스타 12월 15일 오전 10시까지 — 50만 원 이상 2만 원 쿠폰 매일</a>
           <time datetime="2026-12-14">2026.12.14</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="성남사랑상품권 12월 8% 할인 — 30만 원어치 27만 6천 원, 예산 소진 시 종료 지류 12/1 9시·모바일 12/2 7시 판매 시작 · 월 30만 원 한도 · 예산 소진 시 종료 성남사랑상품권 12월 8% 할인 지역화폐 지역상품권 chak 월 30만원 지류 모바일 성남시" data-date="2026-12-14" data-slug="seongnam-sarang-gift-8pct-dec-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="성남사랑상품권 12월 8% 할인 — 30만 원어치 27만 6천 원, 예산 소진 시 종료 지류 12/1 9시·모바일 12/2 7시 판매 시작 · 월 30만 원 한도 · 예산 소진 시 종료 성남사랑상품권 12월 8% 할인 지역화폐 지역상품권 chak 월 30만원 지류 모바일 성남시" data-date="2026-12-14" data-slug="seongnam-sarang-gift-8pct-dec-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-seongnam-sarang-gift-8pct-dec-2026.html"><span class="ended-mini">종료</span> 성남사랑상품권 12월 8% 할인 — 30만 원어치 27만 6천 원, 예산 소진 시 종료</a>
           <time datetime="2026-12-14">2026.12.14</time>
@@ -706,27 +928,27 @@
           <a class="title" href="post-unclaimed-money-check-2026.html">12월에 확인할 숨은 돈 — 국세·지방세·건강보험·연금·통신 미환급금 한 번에 찾는 법</a>
           <time datetime="2026-12-13">2026.12.13</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="용산 상권 활력 이벤트 12/13 종료 — 9만 원 사면 온누리상품권 3만 원 환급 12월 13일까지 이태원앤틱문화거리 · 당일 영수증 지참 · 결제 수단 제한 없음 용산 상권 활력 이벤트 이태원앤틱문화거리 골목형상점가 디지털온누리상품권 환급 용산용문시장 후암시장 원효골목형상점가 이태원앤틱 크리스마스 플리마켓 서울 전통시장" data-date="2026-12-13" data-slug="yongsan-vitality-event-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="용산 상권 활력 이벤트 12/13 종료 — 9만 원 사면 온누리상품권 3만 원 환급 12월 13일까지 이태원앤틱문화거리 · 당일 영수증 지참 · 결제 수단 제한 없음 용산 상권 활력 이벤트 이태원앤틱문화거리 골목형상점가 디지털온누리상품권 환급 용산용문시장 후암시장 원효골목형상점가 이태원앤틱 크리스마스 플리마켓 서울 전통시장" data-date="2026-12-13" data-slug="yongsan-vitality-event-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-yongsan-vitality-event-2026.html"><span class="ended-mini">종료</span> 용산 상권 활력 이벤트 12/13 종료 — 9만 원 사면 온누리상품권 3만 원 환급</a>
           <time datetime="2026-12-13">2026.12.13</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="11번가 슈팅배송 겨울 필수품 할인전 12/13 종료 — 히터 13만 원대·홍삼 1만 9천 원대 12월 13일까지 · 난방가전·건강식품·김장용품 · 무료 당일·익일배송 11번가 슈팅배송 겨울 필수품 할인전 신일 리플렉터 히터 한일의료기 전기요 르젠 온수 찜질기 풍년보감 고려홍삼정 에브리데이100 홀라이프 비타 몬스터 이뮨 샷 워커힐 배추김치 락앤락 김치통 카카오페이 토스페이 페이코 T멤버십" data-date="2026-12-13" data-slug="11st-shooting-winter-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="11번가 슈팅배송 겨울 필수품 할인전 12/13 종료 — 히터 13만 원대·홍삼 1만 9천 원대 12월 13일까지 · 난방가전·건강식품·김장용품 · 무료 당일·익일배송 11번가 슈팅배송 겨울 필수품 할인전 신일 리플렉터 히터 한일의료기 전기요 르젠 온수 찜질기 풍년보감 고려홍삼정 에브리데이100 홀라이프 비타 몬스터 이뮨 샷 워커힐 배추김치 락앤락 김치통 카카오페이 토스페이 페이코 T멤버십" data-date="2026-12-13" data-slug="11st-shooting-winter-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-11st-shooting-winter-2026.html"><span class="ended-mini">종료</span> 11번가 슈팅배송 겨울 필수품 할인전 12/13 종료 — 히터 13만 원대·홍삼 1만 9천 원대</a>
           <time datetime="2026-12-13">2026.12.13</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="홈플러스 익스프레스 크리스마스 모둠회 예약 — 12월 21일까지, 회원 2만 원 할인 12월 21일까지 예약 · 24일 매장 수령 · 마이홈플러스 멤버십 회원가 홈플러스 익스프레스 크리스마스 모둠회 사전예약 광어연어 모둠회 광어밀치 보일링씨푸드 1.4kg 마이홈플러스 멤버십 35900 29900 크리스마스이브 수령" data-date="2026-12-13" data-slug="homeplus-express-christmas-preorder-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="홈플러스 익스프레스 크리스마스 모둠회 예약 — 12월 21일까지, 회원 2만 원 할인 12월 21일까지 예약 · 24일 매장 수령 · 마이홈플러스 멤버십 회원가 홈플러스 익스프레스 크리스마스 모둠회 사전예약 광어연어 모둠회 광어밀치 보일링씨푸드 1.4kg 마이홈플러스 멤버십 35900 29900 크리스마스이브 수령" data-date="2026-12-13" data-slug="homeplus-express-christmas-preorder-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-homeplus-express-christmas-preorder-2026.html"><span class="ended-mini">종료</span> 홈플러스 익스프레스 크리스마스 모둠회 예약 — 12월 21일까지, 회원 2만 원 할인</a>
           <time datetime="2026-12-13">2026.12.13</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="네이버플러스 스토어 홀리데이+세일 12월 25일까지 — 매일 세 번 최대 7만 원 쿠폰 12월 25일까지 · 멤버십 회원 선착순 쿠폰 · 하루 1회 랜덤 50% 쿠폰 네이버플러스 스토어 홀리데이+세일 2026 12월 25일 네이버 멤버십 선착순 쿠폰 7만원 데일리 쿠폰 랜덤 50% 24시간 한정 특가 브랜드세일 슈퍼적립 크리스마스 선물" data-date="2026-12-13" data-slug="naverplus-holiday-sale-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="네이버플러스 스토어 홀리데이+세일 12월 25일까지 — 매일 세 번 최대 7만 원 쿠폰 12월 25일까지 · 멤버십 회원 선착순 쿠폰 · 하루 1회 랜덤 50% 쿠폰 네이버플러스 스토어 홀리데이+세일 2026 12월 25일 네이버 멤버십 선착순 쿠폰 7만원 데일리 쿠폰 랜덤 50% 24시간 한정 특가 브랜드세일 슈퍼적립 크리스마스 선물" data-date="2026-12-13" data-slug="naverplus-holiday-sale-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-naverplus-holiday-sale-2026.html"><span class="ended-mini">종료</span> 네이버플러스 스토어 홀리데이+세일 12월 25일까지 — 매일 세 번 최대 7만 원 쿠폰</a>
           <time datetime="2026-12-13">2026.12.13</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="경기지역화폐 착한가격업소 5% 캐시백 — 12월 31일까지, 충전 인센티브까지 최대 15% 2026.9.1~12.31 · 충전 인센티브와 중복 · 결제 후 자동 지급 경기지역화폐 착한가격업소 5% 추가 캐시백 경기도 지역사랑상품권 특별지원 충전 인센티브 goodprice 착한가격업소 조회 경기 12월 31일" data-date="2026-12-13" data-slug="gyeonggi-goodprice-cashback-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="경기지역화폐 착한가격업소 5% 캐시백 — 12월 31일까지, 충전 인센티브까지 최대 15% 2026.9.1~12.31 · 충전 인센티브와 중복 · 결제 후 자동 지급 경기지역화폐 착한가격업소 5% 추가 캐시백 경기도 지역사랑상품권 특별지원 충전 인센티브 goodprice 착한가격업소 조회 경기 12월 31일" data-date="2026-12-13" data-slug="gyeonggi-goodprice-cashback-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-gyeonggi-goodprice-cashback-2026.html"><span class="ended-mini">종료</span> 경기지역화폐 착한가격업소 5% 캐시백 — 12월 31일까지, 충전 인센티브까지 최대 15%</a>
           <time datetime="2026-12-13">2026.12.13</time>
@@ -746,7 +968,7 @@
           <a class="title" href="post-chrome-ext-markdown-blog-maker.html">크롬 확장앱 제작기 — 마크다운 원고를 블로그로 옮기는 일을 AI로 줄인 방법</a>
           <time datetime="2026-12-12">2026.12.12</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="이마트24 연말 주류 프로모션 — 발베니 89,600원·와인 최대 53%·맥주 4입 7,000원 12월 한 달 · 싱글몰트 3종 KB QR 20% 추가 · 맥주 4입 1만 원에 30% 페이백 이마트24 주류 할인 12월 발베니 더블우드 12년 맥캘란 더블캐스크 12년 닛카 요이치 싱글몰트 위스키 꼬모 와인 맥주 4입 번들 KB스타뱅킹 QR 카카오페이 네이버페이 페이코 페이백 보틀오더" data-date="2026-12-12" data-slug="emart24-year-end-liquor-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="이마트24 연말 주류 프로모션 — 발베니 89,600원·와인 최대 53%·맥주 4입 7,000원 12월 한 달 · 싱글몰트 3종 KB QR 20% 추가 · 맥주 4입 1만 원에 30% 페이백 이마트24 주류 할인 12월 발베니 더블우드 12년 맥캘란 더블캐스크 12년 닛카 요이치 싱글몰트 위스키 꼬모 와인 맥주 4입 번들 KB스타뱅킹 QR 카카오페이 네이버페이 페이코 페이백 보틀오더" data-date="2026-12-12" data-slug="emart24-year-end-liquor-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-emart24-year-end-liquor-2026.html"><span class="ended-mini">종료</span> 이마트24 연말 주류 프로모션 — 발베니 89,600원·와인 최대 53%·맥주 4입 7,000원</a>
           <time datetime="2026-12-12">2026.12.12</time>
@@ -756,7 +978,7 @@
           <a class="title" href="post-housing-supply-support-center-2026.html">주택공급 통합지원센터 12월 11일 출범 — 인허가부터 금융까지 한 창구, 애로는 1599-0001</a>
           <time datetime="2026-12-12">2026.12.12</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="휘발유·경유·등유 리터당 60원 인하 — 13차 석유 최고가격, 12월 12일부터 2주 12월 12일 0시~2주 적용 · 상한 휘발유 1,724원·경유 1,713원·등유 1,320원 석유 최고가격 13차 휘발유 경유 등유 리터당 60원 인하 12월 12일 유류비 주유 최고가격제 정유사 공급가격 상한 휘발유 1724원 경유 1713원 등유 1320원 오피넷" data-date="2026-12-12" data-slug="oil-price-cap-13th-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="휘발유·경유·등유 리터당 60원 인하 — 13차 석유 최고가격, 12월 12일부터 2주 12월 12일 0시~2주 적용 · 상한 휘발유 1,724원·경유 1,713원·등유 1,320원 석유 최고가격 13차 휘발유 경유 등유 리터당 60원 인하 12월 12일 유류비 주유 최고가격제 정유사 공급가격 상한 휘발유 1724원 경유 1713원 등유 1320원 오피넷" data-date="2026-12-12" data-slug="oil-price-cap-13th-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-oil-price-cap-13th-2026.html"><span class="ended-mini">종료</span> 휘발유·경유·등유 리터당 60원 인하 — 13차 석유 최고가격, 12월 12일부터 2주</a>
           <time datetime="2026-12-12">2026.12.12</time>
@@ -771,22 +993,22 @@
           <a class="title" href="post-military-record-service-period-2026.html">병적증명서에 ‘군 복무기간 산입’ 표시 — 퇴교 전 군사훈련도 합산, 병무청 규정 개정</a>
           <time datetime="2026-12-12">2026.12.12</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="GS25 크리스마스 케이크 12월 15일까지 예약 — 홀케이크 18,800원·와인 390종 최대 50% 케이크 예약 12.4~15 · 수령 12.23~25 · 와인 390여 종 12월 한 달 · 네이버페이·GS페이 20% 추가 GS25 크리스마스 케이크 예약 매일 순우유케이크 18800원 우리동네GS 미니케이크 호빵맨 달콤고구마케이크 짤랑이 단짠황치즈케이크 본죽 초코케이크 GS25 와인 390종 이달의 와인 네이버페이 20% 와인 장터 GS페이 삼성카드 그랑벨로 보르도" data-date="2026-12-11" data-slug="gs25-christmas-cake-wine-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="GS25 크리스마스 케이크 12월 15일까지 예약 — 홀케이크 18,800원·와인 390종 최대 50% 케이크 예약 12.4~15 · 수령 12.23~25 · 와인 390여 종 12월 한 달 · 네이버페이·GS페이 20% 추가 GS25 크리스마스 케이크 예약 매일 순우유케이크 18800원 우리동네GS 미니케이크 호빵맨 달콤고구마케이크 짤랑이 단짠황치즈케이크 본죽 초코케이크 GS25 와인 390종 이달의 와인 네이버페이 20% 와인 장터 GS페이 삼성카드 그랑벨로 보르도" data-date="2026-12-11" data-slug="gs25-christmas-cake-wine-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-gs25-christmas-cake-wine-2026.html"><span class="ended-mini">종료</span> GS25 크리스마스 케이크 12월 15일까지 예약 — 홀케이크 18,800원·와인 390종 최대 50%</a>
           <time datetime="2026-12-11">2026.12.11</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="CU 12월 와인 축제 — 270종 최대 72%, 네이버페이 30%·BC카드 40% 더 깎아준다 12월 1~31일 · 270여 종 · 네이버페이 30%·BC카드 40% 추가 · 포켓CU 픽업 예약 CU 와인 할인 12월 270종 최대 72% 네이버페이 30% BC카드 40% 음 mmm! 양띠 에디션 크리스마스 모젤 와인 마크 에브라 니콜라스 푸이야트 르 마르퀴스 드 깔롱 디아블로 CU BAR 포켓CU 픽업" data-date="2026-12-11" data-slug="cu-wine-festival-december-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="CU 12월 와인 축제 — 270종 최대 72%, 네이버페이 30%·BC카드 40% 더 깎아준다 12월 1~31일 · 270여 종 · 네이버페이 30%·BC카드 40% 추가 · 포켓CU 픽업 예약 CU 와인 할인 12월 270종 최대 72% 네이버페이 30% BC카드 40% 음 mmm! 양띠 에디션 크리스마스 모젤 와인 마크 에브라 니콜라스 푸이야트 르 마르퀴스 드 깔롱 디아블로 CU BAR 포켓CU 픽업" data-date="2026-12-11" data-slug="cu-wine-festival-december-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-cu-wine-festival-december-2026.html"><span class="ended-mini">종료</span> CU 12월 와인 축제 — 270종 최대 72%, 네이버페이 30%·BC카드 40% 더 깎아준다</a>
           <time datetime="2026-12-11">2026.12.11</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="G마켓 마트메가세일 12월 13일 마감 — 5천 원 이상 10·12·15% 쿠폰, 최대 3만 원 12월 7~13일 · 5천 원 이상 10·12·15% 쿠폰 · 발급 당일 사용 · 기획전 상품만 G마켓 마트메가세일 12월 13일 마감 마트메가세일 쿠폰 10% 12% 15% 최대 3만원 신선식품 생활용품 특가 연말 장보기" data-date="2026-12-11" data-slug="gmarket-mart-megasale-dec-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="G마켓 마트메가세일 12월 13일 마감 — 5천 원 이상 10·12·15% 쿠폰, 최대 3만 원 12월 7~13일 · 5천 원 이상 10·12·15% 쿠폰 · 발급 당일 사용 · 기획전 상품만 G마켓 마트메가세일 12월 13일 마감 마트메가세일 쿠폰 10% 12% 15% 최대 3만원 신선식품 생활용품 특가 연말 장보기" data-date="2026-12-11" data-slug="gmarket-mart-megasale-dec-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-gmarket-mart-megasale-dec-2026.html"><span class="ended-mini">종료</span> G마켓 마트메가세일 12월 13일 마감 — 5천 원 이상 10·12·15% 쿠폰, 최대 3만 원</a>
           <time datetime="2026-12-11">2026.12.11</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="무신사 연말 결산 빅세일 12월 28일까지 — 최대 80% 할인·최대 30% 쿠폰 12월 7일~28일(연장) · 겨울 상품 최대 80% · 상품·장바구니 쿠폰 각 최대 30% · 토스페이·무신사페이 결제 혜택 무신사 연말 결산 빅세일 2026 12월 28일 연장 최대 80% 30% 쿠폰 타임특가 토스페이 무신사페이 삼성카드 롯데카드 페이코 노스페이스 겨울 아우터 패딩" data-date="2026-12-11" data-slug="musinsa-year-end-bigsale-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="무신사 연말 결산 빅세일 12월 28일까지 — 최대 80% 할인·최대 30% 쿠폰 12월 7일~28일(연장) · 겨울 상품 최대 80% · 상품·장바구니 쿠폰 각 최대 30% · 토스페이·무신사페이 결제 혜택 무신사 연말 결산 빅세일 2026 12월 28일 연장 최대 80% 30% 쿠폰 타임특가 토스페이 무신사페이 삼성카드 롯데카드 페이코 노스페이스 겨울 아우터 패딩" data-date="2026-12-11" data-slug="musinsa-year-end-bigsale-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-musinsa-year-end-bigsale-2026.html"><span class="ended-mini">종료</span> 무신사 연말 결산 빅세일 12월 28일까지 — 최대 80% 할인·최대 30% 쿠폰</a>
           <time datetime="2026-12-11">2026.12.11</time>
@@ -796,17 +1018,17 @@
           <a class="title" href="post-school-enrollment-notice-2027.html">2027학년도 초등 취학통지서, 12월 20일까지 — 부모 누구나 정부24에서</a>
           <time datetime="2026-12-11">2026.12.11</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="2026 자동차세 2기분 12월 납부 — 1월 연납하면 연세액 4.58% 돌려받는 법 12월 16~31일 납부 · 1월 연납은 2~12월분 5% 공제 · 연납은 자동이체 안 됨 자동차세 2기분 12월 납부 12월 16일 31일 자동차세 연납 1월 5% 공제 4.58% 위택스 이택스 자동차세 계산 자동차세 고지서" data-date="2026-12-10" data-slug="car-tax-december-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="2026 자동차세 2기분 12월 납부 — 1월 연납하면 연세액 4.58% 돌려받는 법 12월 16~31일 납부 · 1월 연납은 2~12월분 5% 공제 · 연납은 자동이체 안 됨 자동차세 2기분 12월 납부 12월 16일 31일 자동차세 연납 1월 5% 공제 4.58% 위택스 이택스 자동차세 계산 자동차세 고지서" data-date="2026-12-10" data-slug="car-tax-december-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-car-tax-december-2026.html"><span class="ended-mini">종료</span> 2026 자동차세 2기분 12월 납부 — 1월 연납하면 연세액 4.58% 돌려받는 법</a>
           <time datetime="2026-12-10">2026.12.10</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="롯데마트 윈터 페스타 ‘맛있는 우리 집’ — K-연어회 26,900원·소고기 40% (12/10~16) K-연어회 26,900원 · 방어회 30%+소금김밥 · 호주산 소고기 40%(엘포인트) 롯데마트 윈터 페스타 맛있는 우리 집 12월 할인 K-연어회 방어회 30% 소금김밥 소고기 40% 엘포인트 딸기 할인 제타 사전예약" data-date="2026-12-10" data-slug="lottemart-winter-festa-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="롯데마트 윈터 페스타 ‘맛있는 우리 집’ — K-연어회 26,900원·소고기 40% (12/10~16) K-연어회 26,900원 · 방어회 30%+소금김밥 · 호주산 소고기 40%(엘포인트) 롯데마트 윈터 페스타 맛있는 우리 집 12월 할인 K-연어회 방어회 30% 소금김밥 소고기 40% 엘포인트 딸기 할인 제타 사전예약" data-date="2026-12-10" data-slug="lottemart-winter-festa-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-lottemart-winter-festa-2026.html"><span class="ended-mini">종료</span> 롯데마트 윈터 페스타 ‘맛있는 우리 집’ — K-연어회 26,900원·소고기 40% (12/10~16)</a>
           <time datetime="2026-12-10">2026.12.10</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="이마트 12월 2주차 전단 — 제주 물산전·일상용품 60%·크리스마스 선물 대전 (12/10~16) 제주 감귤 9,980원 · 세제·생리대 60% · 12월 11일 불금 루틴 30%+e머니 20% 이마트 12월 전단 12월 10일 16일 제주 물산전 일상용품 4일특가 불금 루틴 크리스마스 선물 대전 신세계포인트 행사카드" data-date="2026-12-10" data-slug="emart-december-week2-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="이마트 12월 2주차 전단 — 제주 물산전·일상용품 60%·크리스마스 선물 대전 (12/10~16) 제주 감귤 9,980원 · 세제·생리대 60% · 12월 11일 불금 루틴 30%+e머니 20% 이마트 12월 전단 12월 10일 16일 제주 물산전 일상용품 4일특가 불금 루틴 크리스마스 선물 대전 신세계포인트 행사카드" data-date="2026-12-10" data-slug="emart-december-week2-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-emart-december-week2-2026.html"><span class="ended-mini">종료</span> 이마트 12월 2주차 전단 — 제주 물산전·일상용품 60%·크리스마스 선물 대전 (12/10~16)</a>
           <time datetime="2026-12-10">2026.12.10</time>
@@ -816,12 +1038,12 @@
           <a class="title" href="post-rare-disease-medical-support-2027.html">희귀질환자 의료비 지원 2027 — 대상질환 1,489개, 부양의무자 기준 폐지</a>
           <time datetime="2026-12-10">2026.12.10</time>
         </li>
-        <li class="board-row" data-cat="지원금" data-keys="서울시 청년 시정 서포터즈 2027 겨울 — 208명, 4주 근무 실수령 151만 원 서울 거주 19~29세 208명 · 12월 10일 10시~15일 17시 접수 · 2027년 1월 4~30일 근무 서울시 청년 시정 서포터즈 2027 겨울 208명 12월 15일 서울형 생활임금 시급 12757원 일급 63785원 청년 일경험 공공 실무 서울시 누리집 신청 특별선발" data-date="2026-12-10" data-slug="seoul-youth-supporter-2027-winter">
+        <li class="board-row is-ended" data-cat="지원금" data-keys="서울시 청년 시정 서포터즈 2027 겨울 — 208명, 4주 근무 실수령 151만 원 서울 거주 19~29세 208명 · 12월 10일 10시~15일 17시 접수 · 2027년 1월 4~30일 근무 서울시 청년 시정 서포터즈 2027 겨울 208명 12월 15일 서울형 생활임금 시급 12757원 일급 63785원 청년 일경험 공공 실무 서울시 누리집 신청 특별선발" data-date="2026-12-10" data-slug="seoul-youth-supporter-2027-winter">
           <a class="cat" href="index.html?cat=%EC%A7%80%EC%9B%90%EA%B8%88">지원금</a>
           <a class="title" href="post-seoul-youth-supporter-2027-winter.html"><span class="ended-mini">종료</span> 서울시 청년 시정 서포터즈 2027 겨울 — 208명, 4주 근무 실수령 151만 원</a>
           <time datetime="2026-12-10">2026.12.10</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="디지털 온누리상품권 10% 특별할인 — 12월 14일 오전 조기 종료, 지금은 7% 12.10 00:30 시작 → 12.14 오전 조기 종료 · 7% 예산도 소진 임박 · 2027년 7%→5% 개편 추진 디지털 온누리상품권 10% 특별할인 조기 종료 12월 14일 온누리상품권 7% 할인 예산 소진 비할인 판매 2027년 5% 사용처 차등 환급 전통시장 골목상권" data-date="2026-12-09" data-slug="onnuri-10pct-december-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="디지털 온누리상품권 10% 특별할인 — 12월 14일 오전 조기 종료, 지금은 7% 12.10 00:30 시작 → 12.14 오전 조기 종료 · 7% 예산도 소진 임박 · 2027년 7%→5% 개편 추진 디지털 온누리상품권 10% 특별할인 조기 종료 12월 14일 온누리상품권 7% 할인 예산 소진 비할인 판매 2027년 5% 사용처 차등 환급 전통시장 골목상권" data-date="2026-12-09" data-slug="onnuri-10pct-december-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-onnuri-10pct-december-2026.html"><span class="ended-mini">종료</span> 디지털 온누리상품권 10% 특별할인 — 12월 14일 오전 조기 종료, 지금은 7%</a>
           <time datetime="2026-12-09">2026.12.09</time>
@@ -846,7 +1068,7 @@
           <a class="title" href="post-cabinet-meeting-52-2026.html">제52회 국무회의 주요 결정사항 총정리 — 촉법소년 13세 미만·영농형 태양광 최대 23년·비수도권 조달 지원</a>
           <time datetime="2026-12-08">2026.12.08</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="2026 올리브영 어워즈 할인·쿠폰 총정리 — 12월 30일까지 어워즈 기획전은 12월 30일까지, 수상 상품 전체 할인은 12월 18~24일 올리브영 어워즈 2026 올영세일 12월 쿠폰 올리브베러 베러 웰니스 어워즈 WEEK 맨즈에딧 락토핏 할인" data-date="2026-12-08" data-slug="oliveyoung-awards-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="2026 올리브영 어워즈 할인·쿠폰 총정리 — 12월 30일까지 어워즈 기획전은 12월 30일까지, 수상 상품 전체 할인은 12월 18~24일 올리브영 어워즈 2026 올영세일 12월 쿠폰 올리브베러 베러 웰니스 어워즈 WEEK 맨즈에딧 락토핏 할인" data-date="2026-12-08" data-slug="oliveyoung-awards-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-oliveyoung-awards-2026.html"><span class="ended-mini">종료</span> 2026 올리브영 어워즈 할인·쿠폰 총정리 — 12월 30일까지</a>
           <time datetime="2026-12-08">2026.12.08</time>
@@ -856,12 +1078,12 @@
           <a class="title" href="post-freelancer-benefit-alimi.html">프리랜서·배달기사가 놓치기 쉬운 정부 지원 — 고용보험료 80%, 출산급여 150만 원</a>
           <time datetime="2026-12-08">2026.12.08</time>
         </li>
-        <li class="board-row" data-cat="지원금" data-keys="보령시 청년어촌정착지원금 보령에서 어업·양식업을 시작한 청년에게 매월 정착지원금을 지급 보령시 청년어촌정착지원 청년어업인 정착지원금 충남 수산과 귀어 청년 지원" data-date="2026-12-08" data-slug="boryeong-youth-fishery">
+        <li class="board-row is-ended" data-cat="지원금" data-keys="보령시 청년어촌정착지원금 보령에서 어업·양식업을 시작한 청년에게 매월 정착지원금을 지급 보령시 청년어촌정착지원 청년어업인 정착지원금 충남 수산과 귀어 청년 지원" data-date="2026-12-08" data-slug="boryeong-youth-fishery">
           <a class="cat" href="index.html?cat=%EC%A7%80%EC%9B%90%EA%B8%88">지원금</a>
           <a class="title" href="post-boryeong-youth-fishery.html"><span class="ended-mini">종료</span> 보령시 청년어촌정착지원금</a>
           <time datetime="2026-12-08">2026.12.08</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="연말정산 미리보기 12월 18일 마감 — 12월에 넣어야 환급되는 공제 3가지 홈택스로 예상 환급액 확인, 연금저축·IRP·청약·고향사랑기부금은 12월 31일까지 연말정산 미리보기 2026 연말정산 12월 18일 홈택스 예상 환급액 13월의 월급 연금저축 IRP 세액공제 주택청약종합저축 고향사랑기부금 연말정산 일괄제공" data-date="2026-12-08" data-slug="yearend-tax-preview-2026">
+        <li class="board-row is-ended" data-cat="할인" data-keys="연말정산 미리보기 12월 18일 마감 — 12월에 넣어야 환급되는 공제 3가지 홈택스로 예상 환급액 확인, 연금저축·IRP·청약·고향사랑기부금은 12월 31일까지 연말정산 미리보기 2026 연말정산 12월 18일 홈택스 예상 환급액 13월의 월급 연금저축 IRP 세액공제 주택청약종합저축 고향사랑기부금 연말정산 일괄제공" data-date="2026-12-08" data-slug="yearend-tax-preview-2026">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-yearend-tax-preview-2026.html"><span class="ended-mini">종료</span> 연말정산 미리보기 12월 18일 마감 — 12월에 넣어야 환급되는 공제 3가지</a>
           <time datetime="2026-12-08">2026.12.08</time>
@@ -886,12 +1108,12 @@
           <a class="title" href="post-local-crowdfunding.html">우리동네 크라우드펀딩</a>
           <time datetime="2026-12-08">2026.12.08</time>
         </li>
-        <li class="board-row" data-cat="지원금" data-keys="문화산업특화보증 게임·방송·영화 등 9개 분야 제작사의 기획·제작 자금 보증 문화산업특화보증 한국콘텐츠진흥원 기술보증기금 콘텐츠 제작사 보증 10억 문화콘텐츠기업보증" data-date="2026-12-08" data-slug="culture-industry-guarantee">
+        <li class="board-row is-ended" data-cat="지원금" data-keys="문화산업특화보증 게임·방송·영화 등 9개 분야 제작사의 기획·제작 자금 보증 문화산업특화보증 한국콘텐츠진흥원 기술보증기금 콘텐츠 제작사 보증 10억 문화콘텐츠기업보증" data-date="2026-12-08" data-slug="culture-industry-guarantee">
           <a class="cat" href="index.html?cat=%EC%A7%80%EC%9B%90%EA%B8%88">지원금</a>
           <a class="title" href="post-culture-industry-guarantee.html"><span class="ended-mini">종료</span> 문화산업특화보증</a>
           <time datetime="2026-12-08">2026.12.08</time>
         </li>
-        <li class="board-row" data-cat="지원금" data-keys="2026 국가건강검진 연말 마감 짝수년도 출생자는 올해 대상, 12월 31일까지 검진기관 방문 2026 국가건강검진 대상자 짝수년도 12월 31일 마감 미수검자 추가신청 건강보험공단 암검진" data-date="2026-12-08" data-slug="health-checkup-2026-dec">
+        <li class="board-row is-ended" data-cat="지원금" data-keys="2026 국가건강검진 연말 마감 짝수년도 출생자는 올해 대상, 12월 31일까지 검진기관 방문 2026 국가건강검진 대상자 짝수년도 12월 31일 마감 미수검자 추가신청 건강보험공단 암검진" data-date="2026-12-08" data-slug="health-checkup-2026-dec">
           <a class="cat" href="index.html?cat=%EC%A7%80%EC%9B%90%EA%B8%88">지원금</a>
           <a class="title" href="post-health-checkup-2026-dec.html"><span class="ended-mini">종료</span> 2026 국가건강검진 연말 마감</a>
           <time datetime="2026-12-08">2026.12.08</time>
@@ -901,7 +1123,7 @@
           <a class="title" href="post-rare-disease-copay-7.html">희귀·중증난치질환 산정특례 7%</a>
           <time datetime="2026-12-08">2026.12.08</time>
         </li>
-        <li class="board-row" data-cat="지원금" data-keys="서울 아이 키우기 좋은 기업 지원 육아휴직·출산휴가 기업지원금과 출산휴가급여 근로자지원금 서울시 아이 키우기 좋은 기업 육아휴직 기업지원금 출산휴가 4대보험 워라밸 포인트제 중소기업" data-date="2026-12-08" data-slug="seoul-childcare-friendly-company">
+        <li class="board-row is-ended" data-cat="지원금" data-keys="서울 아이 키우기 좋은 기업 지원 육아휴직·출산휴가 기업지원금과 출산휴가급여 근로자지원금 서울시 아이 키우기 좋은 기업 육아휴직 기업지원금 출산휴가 4대보험 워라밸 포인트제 중소기업" data-date="2026-12-08" data-slug="seoul-childcare-friendly-company">
           <a class="cat" href="index.html?cat=%EC%A7%80%EC%9B%90%EA%B8%88">지원금</a>
           <a class="title" href="post-seoul-childcare-friendly-company.html"><span class="ended-mini">종료</span> 서울 아이 키우기 좋은 기업 지원</a>
           <time datetime="2026-12-08">2026.12.08</time>
@@ -911,7 +1133,7 @@
           <a class="title" href="post-seoul-export-logistics.html">서울 중동상황 대응 수출물류비</a>
           <time datetime="2026-12-08">2026.12.08</time>
         </li>
-        <li class="board-row" data-cat="지원금" data-keys="서초구 소상공인 AI 홍보 콘텐츠 썸네일·상세페이지·숏폼 영상을 AI로 제작, 선착순 300개사 서초구 AI 홍보 콘텐츠 제작지원 소상공인 상세페이지 숏폼 드랩 선착순 300" data-date="2026-12-08" data-slug="seocho-ai-promo-content">
+        <li class="board-row is-ended" data-cat="지원금" data-keys="서초구 소상공인 AI 홍보 콘텐츠 썸네일·상세페이지·숏폼 영상을 AI로 제작, 선착순 300개사 서초구 AI 홍보 콘텐츠 제작지원 소상공인 상세페이지 숏폼 드랩 선착순 300" data-date="2026-12-08" data-slug="seocho-ai-promo-content">
           <a class="cat" href="index.html?cat=%EC%A7%80%EC%9B%90%EA%B8%88">지원금</a>
           <a class="title" href="post-seocho-ai-promo-content.html"><span class="ended-mini">종료</span> 서초구 소상공인 AI 홍보 콘텐츠</a>
           <time datetime="2026-12-08">2026.12.08</time>
@@ -926,17 +1148,17 @@
           <a class="title" href="post-anyang-sme-interest.html">안양시 중소기업육성자금 이자차액보전</a>
           <time datetime="2026-12-08">2026.12.08</time>
         </li>
-        <li class="board-row" data-cat="지원금" data-keys="청양군 소상공인 이자보조금 소진공 공주센터 융자 소상공인에게 하반기 6개월분 이자 보조 청양군 소상공인 이자보조금 2026 하반기 소상공인시장진흥공단 공주센터 150만원" data-date="2026-12-08" data-slug="cheongyang-smallbiz-interest">
+        <li class="board-row is-ended" data-cat="지원금" data-keys="청양군 소상공인 이자보조금 소진공 공주센터 융자 소상공인에게 하반기 6개월분 이자 보조 청양군 소상공인 이자보조금 2026 하반기 소상공인시장진흥공단 공주센터 150만원" data-date="2026-12-08" data-slug="cheongyang-smallbiz-interest">
           <a class="cat" href="index.html?cat=%EC%A7%80%EC%9B%90%EA%B8%88">지원금</a>
           <a class="title" href="post-cheongyang-smallbiz-interest.html"><span class="ended-mini">종료</span> 청양군 소상공인 이자보조금</a>
           <time datetime="2026-12-08">2026.12.08</time>
         </li>
-        <li class="board-row" data-cat="지원금" data-keys="충북혁신도시 입주기업 임차료·이자 지원 임차료 50~80%, 분양·건축비 대출이자도 구간별 차등 지원 충북혁신도시 공공기관 연관산업 기업유치 임차료 대출이자 4분기 충청북도 음성" data-date="2026-12-08" data-slug="chungbuk-innovation-city-4q">
+        <li class="board-row is-ended" data-cat="지원금" data-keys="충북혁신도시 입주기업 임차료·이자 지원 임차료 50~80%, 분양·건축비 대출이자도 구간별 차등 지원 충북혁신도시 공공기관 연관산업 기업유치 임차료 대출이자 4분기 충청북도 음성" data-date="2026-12-08" data-slug="chungbuk-innovation-city-4q">
           <a class="cat" href="index.html?cat=%EC%A7%80%EC%9B%90%EA%B8%88">지원금</a>
           <a class="title" href="post-chungbuk-innovation-city-4q.html"><span class="ended-mini">종료</span> 충북혁신도시 입주기업 임차료·이자 지원</a>
           <time datetime="2026-12-08">2026.12.08</time>
         </li>
-        <li class="board-row" data-cat="지원금" data-keys="거제시 조선협력사 육성자금 연장 기존 육성자금 만기를 최대 1년 연장하고 연장 기간 이자 지원 거제시 조선협력사 중소기업 육성자금 연장 상환유예 이차보전 삼성중공업 한화오션" data-date="2026-12-08" data-slug="geoje-shipyard-sme-extension">
+        <li class="board-row is-ended" data-cat="지원금" data-keys="거제시 조선협력사 육성자금 연장 기존 육성자금 만기를 최대 1년 연장하고 연장 기간 이자 지원 거제시 조선협력사 중소기업 육성자금 연장 상환유예 이차보전 삼성중공업 한화오션" data-date="2026-12-08" data-slug="geoje-shipyard-sme-extension">
           <a class="cat" href="index.html?cat=%EC%A7%80%EC%9B%90%EA%B8%88">지원금</a>
           <a class="title" href="post-geoje-shipyard-sme-extension.html"><span class="ended-mini">종료</span> 거제시 조선협력사 육성자금 연장</a>
           <time datetime="2026-12-08">2026.12.08</time>
@@ -946,37 +1168,37 @@
           <a class="title" href="post-gumi-facility-loan.html">구미시 중소기업 시설자금 융자</a>
           <time datetime="2026-12-08">2026.12.08</time>
         </li>
-        <li class="board-row" data-cat="지원금" data-keys="울산 3차 포텐셜 씨드 스타트업 센터 보유 펀드 직접 투자와 팁스 추천, 후속 투자 연계까지 울산 포텐셜 씨드 경작형 프로그램 2026 3차 스타트업 투자 팁스 울산창조경제혁신센터" data-date="2026-12-08" data-slug="ulsan-potential-seed-3">
+        <li class="board-row is-ended" data-cat="지원금" data-keys="울산 3차 포텐셜 씨드 스타트업 센터 보유 펀드 직접 투자와 팁스 추천, 후속 투자 연계까지 울산 포텐셜 씨드 경작형 프로그램 2026 3차 스타트업 투자 팁스 울산창조경제혁신센터" data-date="2026-12-08" data-slug="ulsan-potential-seed-3">
           <a class="cat" href="index.html?cat=%EC%A7%80%EC%9B%90%EA%B8%88">지원금</a>
           <a class="title" href="post-ulsan-potential-seed-3.html"><span class="ended-mini">종료</span> 울산 3차 포텐셜 씨드 스타트업</a>
           <time datetime="2026-12-08">2026.12.08</time>
         </li>
-        <li class="board-row" data-cat="지원금" data-keys="울산혁신도시 입주기업 임차료·이자 지원 임차료·분양 대출이자를 50~80% 차등 지원, 최초 입주일부터 3+2년 울산혁신도시 공공기관 연관산업 기업유치 임차료 대출이자 울산 중구 4분기" data-date="2026-12-08" data-slug="ulsan-junggu-innovation-city">
+        <li class="board-row is-ended" data-cat="지원금" data-keys="울산혁신도시 입주기업 임차료·이자 지원 임차료·분양 대출이자를 50~80% 차등 지원, 최초 입주일부터 3+2년 울산혁신도시 공공기관 연관산업 기업유치 임차료 대출이자 울산 중구 4분기" data-date="2026-12-08" data-slug="ulsan-junggu-innovation-city">
           <a class="cat" href="index.html?cat=%EC%A7%80%EC%9B%90%EA%B8%88">지원금</a>
           <a class="title" href="post-ulsan-junggu-innovation-city.html"><span class="ended-mini">종료</span> 울산혁신도시 입주기업 임차료·이자 지원</a>
           <time datetime="2026-12-08">2026.12.08</time>
         </li>
-        <li class="board-row" data-cat="지원금" data-keys="원주시 동계 대학생 직장체험 20일간 기업체에 배정, 인건비와 주휴수당 최대 4일 지원 원주시 동계 대학생 직장체험 2027 아르바이트 인건비 85600원 대학생 모집" data-date="2026-12-08" data-slug="wonju-student-job-experience">
+        <li class="board-row is-ended" data-cat="지원금" data-keys="원주시 동계 대학생 직장체험 20일간 기업체에 배정, 인건비와 주휴수당 최대 4일 지원 원주시 동계 대학생 직장체험 2027 아르바이트 인건비 85600원 대학생 모집" data-date="2026-12-08" data-slug="wonju-student-job-experience">
           <a class="cat" href="index.html?cat=%EC%A7%80%EC%9B%90%EA%B8%88">지원금</a>
           <a class="title" href="post-wonju-student-job-experience.html"><span class="ended-mini">종료</span> 원주시 동계 대학생 직장체험</a>
           <time datetime="2026-12-08">2026.12.08</time>
         </li>
-        <li class="board-row" data-cat="지원금" data-keys="삼척시 농산물 수출장려금 생산농가는 인센티브와 선별비, 참여업체는 선별비, 수출업체는 인센티브 삼척시 지역농산물 수출장려금 선별비 2026 수출농가 인센티브 2027 물량 기준" data-date="2026-12-08" data-slug="samcheok-agri-export-incentive">
+        <li class="board-row is-ended" data-cat="지원금" data-keys="삼척시 농산물 수출장려금 생산농가는 인센티브와 선별비, 참여업체는 선별비, 수출업체는 인센티브 삼척시 지역농산물 수출장려금 선별비 2026 수출농가 인센티브 2027 물량 기준" data-date="2026-12-08" data-slug="samcheok-agri-export-incentive">
           <a class="cat" href="index.html?cat=%EC%A7%80%EC%9B%90%EA%B8%88">지원금</a>
           <a class="title" href="post-samcheok-agri-export-incentive.html"><span class="ended-mini">종료</span> 삼척시 농산물 수출장려금</a>
           <time datetime="2026-12-08">2026.12.08</time>
         </li>
-        <li class="board-row" data-cat="지원금" data-keys="강진군 소상공인 창업 임대료 창업 후 3개월 이상 임차료를 낸 소상공인에게 최대 12개월 지원, 10개소 선착순 강진군 소상공인 창업 임대료 지원 2026 월세 보조 최대 240만원 소상공인지원센터" data-date="2026-12-08" data-slug="gangjin-startup-rent">
+        <li class="board-row is-ended" data-cat="지원금" data-keys="강진군 소상공인 창업 임대료 창업 후 3개월 이상 임차료를 낸 소상공인에게 최대 12개월 지원, 10개소 선착순 강진군 소상공인 창업 임대료 지원 2026 월세 보조 최대 240만원 소상공인지원센터" data-date="2026-12-08" data-slug="gangjin-startup-rent">
           <a class="cat" href="index.html?cat=%EC%A7%80%EC%9B%90%EA%B8%88">지원금</a>
           <a class="title" href="post-gangjin-startup-rent.html"><span class="ended-mini">종료</span> 강진군 소상공인 창업 임대료</a>
           <time datetime="2026-12-08">2026.12.08</time>
         </li>
-        <li class="board-row" data-cat="지원금" data-keys="제주 2027년 유기질비료 지원 유기질비료 3종·부숙유기질비료 2종, 농업경영체 대상 제주 유기질비료 지원사업 2027 신청 12월 11일 연장 혼합유박 가축분퇴비 농업경영체" data-date="2026-12-08" data-slug="jeju-organic-fertilizer-2027">
+        <li class="board-row is-ended" data-cat="지원금" data-keys="제주 2027년 유기질비료 지원 유기질비료 3종·부숙유기질비료 2종, 농업경영체 대상 제주 유기질비료 지원사업 2027 신청 12월 11일 연장 혼합유박 가축분퇴비 농업경영체" data-date="2026-12-08" data-slug="jeju-organic-fertilizer-2027">
           <a class="cat" href="index.html?cat=%EC%A7%80%EC%9B%90%EA%B8%88">지원금</a>
           <a class="title" href="post-jeju-organic-fertilizer-2027.html"><span class="ended-mini">종료</span> 제주 2027년 유기질비료 지원</a>
           <time datetime="2026-12-08">2026.12.08</time>
         </li>
-        <li class="board-row" data-cat="할인" data-keys="홈플러스 익스프레스 ‘베리베리 맛잇쇼’ 딸기·한우 등심·생연어를 반값 수준으로, 12월 9일까지 홈플러스 익스프레스 베리베리 맛잇쇼 딸기 할인 한우 등심 반값 생연어 12월 행사" data-date="2026-12-08" data-slug="homeplus-berry-show">
+        <li class="board-row is-ended" data-cat="할인" data-keys="홈플러스 익스프레스 ‘베리베리 맛잇쇼’ 딸기·한우 등심·생연어를 반값 수준으로, 12월 9일까지 홈플러스 익스프레스 베리베리 맛잇쇼 딸기 할인 한우 등심 반값 생연어 12월 행사" data-date="2026-12-08" data-slug="homeplus-berry-show">
           <a class="cat" href="index.html?cat=%ED%95%A0%EC%9D%B8">할인·감면</a>
           <a class="title" href="post-homeplus-berry-show.html"><span class="ended-mini">종료</span> 홈플러스 익스프레스 ‘베리베리 맛잇쇼’</a>
           <time datetime="2026-12-08">2026.12.08</time>
@@ -1126,12 +1348,13 @@
           <a class="title" href="post-yellow-umbrella.html">노란우산공제</a>
           <time datetime="2026-12-07">2026.12.07</time>
         </li>
-      </ul>
-      <nav class="board-pager" id="f-pager" aria-label="게시판 페이지" hidden></nav>
-      <p class="empty" id="f-empty" hidden>조건에 맞는 글이 없습니다. 분류를 ‘전체’로 바꾸거나 검색어를 줄여 보세요.</p>
-    </div>
+        </ul>
+        <p class="board-empty" id="board-empty" hidden>조건에 맞는 글이 없습니다. 검색어를 줄이거나 분류를 ‘전체’로 바꿔 보세요.</p>
+        <button class="more-btn" id="board-more" type="button" hidden>더 보기</button>
+      </div>
 
-    <p class="board-note">표시된 금액은 2026년 기준 대표 금액입니다. 실제 수급 여부와 금액은 소득·재산·가구 형태에 따라 달라지며, 각 글에서 자격 요건과 신청 방법을 확인할 수 있습니다.</p>
+      <p class="board-note">표시된 금액은 2027년 기준 대표 금액입니다. 실제 수급 여부와 금액은 소득·재산·가구 형태에 따라 달라지며, 각 글에서 자격 요건과 신청 방법을 확인할 수 있습니다.</p>
+    </section>
 
     <section class="admin-stats" data-lb-admin-stats hidden aria-labelledby="as-title">
       <div class="as-head">
@@ -1177,13 +1400,20 @@
       </figure>
     </section>
   </div>
+ </div>
 </main>
-<footer class="site-footer">
+<footer class="site-footer clay-footer">
   <div class="wrap">
     <div class="foot-top">
-      <p class="foot-brand">생활혜택 길라잡이</p>
+      <p class="foot-brand">
+        <svg viewBox="0 0 44 44" aria-hidden="true">
+          <rect width="44" height="44" rx="13" fill="#0E6B58"/>
+          <path d="M12.5 27.5c-.6-7.6 4.4-13.4 15.4-14.6.4 9.6-4.8 15.6-13.6 16.2z" fill="#FFFFFF" opacity=".96"/>
+          <circle cx="31.6" cy="30.6" r="3.5" fill="#F5C25A"/>
+        </svg>
+        <span>생활혜택 길라잡이</span>
+      </p>
       <nav class="foot-nav" aria-label="사이트 안내">
-        <a href="index.html">게시판</a>
         <a href="eligibility.html">맞춤 혜택 찾기</a>
         <a href="k-pass-calculator.html">K-패스 계산기</a>
         <a href="about.html">사이트 소개</a>

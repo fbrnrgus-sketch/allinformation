@@ -481,21 +481,118 @@
     return m ? decodeURIComponent(m[1]) : "";
   }
 
-  /* ── 목록 ── */
-  var PAGE_SIZE = 20;   /* 한 페이지에 보여 줄 글 수 (2026-12-13 페이지 나누기) */
+  /* ── 목록 (3D 클레이 홈, 2027-01-01 개편) ──
+     ① 히어로 통합 검색(#q) · 분류 탭 · ‘더 보기’ 10편씩 · 인기 검색어
+     ② 서버에 새로 올라온 글(living_posts)과 관리자가 고친 정적 글 수정본을 목록에 합친다
+     ③ 하단 통계·관리자 카드의 글 수도 목록에 실제로 있는 글을 따른다 */
+  var PAGE_SIZE = 10;   /* 한 번에 보여 줄 글 수 — ‘더 보기’를 누르면 10편씩 더 (2027-01-01) */
+  var clayDocBound = false;
+
+  /* ── 3D 클레이 홈 동작 (모바일 메뉴 · 포인터 틸트 · 스크롤 등장) ──
+     미니앱은 홈 화면을 다시 그릴 때마다 __initBoard()를 부르므로
+     이 함수도 initBoard() 안에서 새 DOM에 매번 다시 건다. */
+  function initClayHome() {
+    /* 모바일 메뉴 (≤860px) */
+    var toggle = $(".menu-toggle");
+    var nav = $("#nav");
+    if (toggle && nav) {
+      toggle.onclick = function () {
+        var open = nav.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      };
+      nav.onclick = function (e) {
+        var a = e.target && e.target.closest ? e.target.closest("a") : null;
+        if (a) { nav.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); }
+      };
+    }
+    if (!clayDocBound) {
+      clayDocBound = true;
+      document.addEventListener("click", function (e) {
+        var n = $("#nav"), t = $(".menu-toggle");
+        if (!n || !t || !n.classList.contains("open")) return;
+        if (n.contains(e.target) || t.contains(e.target)) return;
+        n.classList.remove("open");
+        t.setAttribute("aria-expanded", "false");
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key !== "Escape") return;
+        var n = $("#nav"), t = $(".menu-toggle");
+        if (!n || !t || !n.classList.contains("open")) return;
+        n.classList.remove("open");
+        t.setAttribute("aria-expanded", "false");
+      });
+    }
+
+    /* 3D 틸트 — 데스크톱·마우스 포인터에서만, 모션 줄이기 설정 존중 */
+    var mqReduce = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+    var mqFine = window.matchMedia ? window.matchMedia("(hover: hover) and (pointer: fine)") : null;
+    function tiltEnabled() {
+      if (mqReduce && mqReduce.matches) return false;
+      if (mqFine && !mqFine.matches) return false;
+      return window.innerWidth >= 900;
+    }
+    $$("[data-tilt]").forEach(function (el) {
+      var raf = 0;
+      el.addEventListener("pointermove", function (e) {
+        if (!tiltEnabled()) return;
+        var r = el.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        var px = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+        var py = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(function () {
+          el.style.setProperty("--rx", ((0.5 - py) * 7).toFixed(2) + "deg");
+          el.style.setProperty("--ry", ((px - 0.5) * 9).toFixed(2) + "deg");
+          el.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
+          el.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+          el.classList.add("is-tilting");
+        });
+      });
+      el.addEventListener("pointerleave", function () {
+        cancelAnimationFrame(raf);
+        el.classList.remove("is-tilting");
+        el.style.removeProperty("--rx");
+        el.style.removeProperty("--ry");
+      });
+    });
+
+    /* 스크롤 등장 */
+    var reveals = $$(".reveal");
+    if (reveals.length && "IntersectionObserver" in window && !(mqReduce && mqReduce.matches)) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+        });
+      }, { rootMargin: "0px 0px -6% 0px", threshold: 0.04 });
+      reveals.forEach(function (el) { io.observe(el); });
+    } else {
+      reveals.forEach(function (el) { el.classList.add("in"); });
+    }
+  }
 
   function initBoard() {
     var list = $("[data-lb-board]");
     if (!list) return;
-    var input = $("#f-q");
-    var count = $("#f-count");
-    var empty = $("#f-empty");
-    var pager = $("#f-pager");
+    initClayHome();
+
+    var input = $("#q");
+    if (input && window.innerWidth <= 640 && !input.value) input.placeholder = "검색 (예: 아동수당)";
+    var count = $("#board-count");
+    var empty = $("#board-empty");
+    var more = $("#board-more");
+    var qchip = $("#board-qchip");
+    var status = $("#search-status");
+    var clear = $("#q-clear");
+    var form = $("#search-form");
     var tabs = $$(".tabs .tab");
-    var page = 1;
+    var limit = PAGE_SIZE;
+    var POPULAR = ["아동수당", "11번가", "연말정산", "최저임금", "청년월세"];
+    var CAT_ORDER = ["지원금", "할인", "정책홍보", "꿀팁"];
+
+    function query() { return (input && input.value || "").trim(); }
 
     function shownItems() {
-      var q = (input && input.value || "").trim().toLowerCase();
+      var q = query().toLowerCase();
       var out = [];
       $$("li", list).forEach(function (el) {
         var ok = state.cat === "전체" || el.getAttribute("data-cat") === state.cat;
@@ -510,74 +607,72 @@
       return out;
     }
 
-    /* 1 … 4 5 [6] 7 8 … 12 처럼 현재 쪽 앞뒤만 보여 준다. */
-    function pageNumbers(cur, pages) {
-      var out = [], from = Math.max(1, cur - 2), to = Math.min(pages, cur + 2), i;
-      if (from > 1) {
-        out.push(1);
-        if (from > 2) out.push("gap");
-      }
-      for (i = from; i <= to; i += 1) out.push(i);
-      if (to < pages) {
-        if (to < pages - 1) out.push("gap");
-        out.push(pages);
-      }
-      return out;
+    function defaultCountText(rows) {
+      var parts = ["전체 " + rows.length + "편"];
+      CAT_ORDER.forEach(function (c) {
+        var n = 0;
+        rows.forEach(function (el) { if (el.getAttribute("data-cat") === c) n += 1; });
+        parts.push(catLabel(c) + " " + n);
+      });
+      return parts.join(" · ");
     }
 
-    function paintPager(total, pages, from, last) {
-      if (!pager) return;
-      if (pages < 2) {
-        pager.hidden = true;
-        pager.innerHTML = "";
+    function renderStatus(n) {
+      if (!status) return;
+      var q = query();
+      if (!q) {
+        status.innerHTML = "인기 검색어: " + POPULAR.map(function (w) {
+          return '<button type="button" class="kw" data-q="' + esc(w) + '">' + esc(w) + "</button>";
+        }).join('<span class="dash">·</span>');
         return;
       }
-      var html = '<span class="pg-info">' + from + "–" + last + " / " + total + "편</span>" +
-        '<span class="pg-list">' +
-        '<button class="pg-btn pg-prev" type="button" data-page="' + (page - 1) + '"' +
-        (page === 1 ? " disabled" : "") + ' aria-label="이전 페이지">이전</button>';
-      pageNumbers(page, pages).forEach(function (n) {
-        if (n === "gap") {
-          html += '<span class="pg-gap" aria-hidden="true">…</span>';
-          return;
-        }
-        html += '<button class="pg-btn" type="button" data-page="' + n + '"' +
-          (n === page ? ' aria-current="page" aria-label="' + n + '페이지, 현재 페이지"' : ' aria-label="' + n + '페이지"') +
-          ">" + n + "</button>";
-      });
-      html += '<button class="pg-btn pg-next" type="button" data-page="' + (page + 1) + '"' +
-        (page === pages ? " disabled" : "") + ' aria-label="다음 페이지">다음</button></span>';
-      pager.innerHTML = html;
-      pager.hidden = false;
+      if (n > 0) {
+        status.innerHTML = "<b>‘" + esc(q) + "’</b> 검색 결과 <b>" + n + "편</b>" +
+          '<a href="#board">결과 보기 ↓</a>';
+      } else {
+        status.innerHTML = "<b>‘" + esc(q) + "’</b> 검색 결과가 없습니다. 검색어를 줄이거나 다른 말로 찾아보세요.";
+      }
     }
 
     function render() {
-      var items = $$("li", list);
+      var rows = $$("li", list);
       var sel = shownItems();
       var total = sel.length;
-      var pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
-      if (page > pages) page = pages;
-      if (page < 1) page = 1;
-      var from = (page - 1) * PAGE_SIZE;
-      var last = Math.min(total, from + PAGE_SIZE);
+      var shown = sel.slice(0, limit);
+      rows.forEach(function (el) { el.hidden = true; });
+      shown.forEach(function (el) { el.hidden = false; });
 
-      items.forEach(function (el) { el.hidden = true; });
-      sel.forEach(function (el, i) { el.hidden = i < from || i >= last; });
-
-      if (count) {
-        var label = total === items.length
-          ? "전체 " + items.length + "편"
-          : total + "편 / 전체 " + items.length + "편";
-        if (pages > 1) label += " · " + (from + 1) + "–" + last;
-        count.textContent = label;
+      if (empty) empty.hidden = total !== 0;
+      if (more) {
+        var left = total - shown.length;
+        more.hidden = left <= 0;
+        if (left > 0) more.innerHTML = "더 보기 <span>남은 " + left + "편</span>";
       }
+      var q = query();
+      if (count) {
+        if (q) {
+          count.innerHTML = "‘" + esc(q) + "’ 검색 결과 <b>" + total + "편</b>" +
+            (state.cat !== "전체" ? " · " + esc(catLabel(state.cat)) : "");
+        } else if (state.cat !== "전체") {
+          count.innerHTML = "‘" + esc(catLabel(state.cat)) + "’ <b>" + total + "편</b>";
+        } else {
+          count.textContent = defaultCountText(rows);
+        }
+      }
+      if (qchip) {
+        if (q) {
+          qchip.hidden = false;
+          qchip.innerHTML = "‘" + esc(q) + "’ <span class=\"x\" aria-hidden=\"true\">×</span>";
+        } else {
+          qchip.hidden = true;
+        }
+      }
+      renderStatus(total);
       /* 하단 통계·관리자 카드의 글 수는 목록에 실제로 있는 글(정적 글 + 게시판 글, 중복 제외)을 따른다. */
       var footPosts = $("[data-visit='posts']");
-      if (footPosts) footPosts.textContent = items.length;
+      if (footPosts) footPosts.textContent = rows.length;
       var admPosts = $("[data-lb-admin-stats] [data-adm='posts']");
-      if (admPosts) admPosts.textContent = items.length;
-      if (empty) empty.hidden = total !== 0;
-      paintPager(total, pages, from + 1, last);
+      if (admPosts) admPosts.textContent = rows.length;
     }
 
     function syncURL() {
@@ -586,63 +681,77 @@
         var url = new URL(location.href);
         if (state.cat === "전체") url.searchParams.delete("cat");
         else url.searchParams.set("cat", state.cat);
-        if (page > 1) url.searchParams.set("page", String(page));
-        else url.searchParams.delete("page");
+        url.searchParams.delete("page");
         history.replaceState(null, "", url.pathname + (url.search ? url.search : ""));
       } catch (e) {}
     }
 
-    function goPage(n) {
-      var pages = Math.max(1, Math.ceil(shownItems().length / PAGE_SIZE));
-      n = Math.min(Math.max(1, n), pages);
-      if (n === page) return;
-      page = n;
-      render();
-      syncURL();
-      /* 새 쪽의 처음이 화면 위에 오도록 목록 머리(분류 탭)로 올린다.
-         위에 붙어 있는 헤더(.site-header) 높이만큼은 비워 둔다. */
-      var bar = $(".board-bar") || $(".board") || list;
-      var head = $(".site-header");
-      var off = head ? Math.round(head.getBoundingClientRect().height) : 0;
-      var top = bar.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - off - 6;
-      try {
-        window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
-      } catch (e) {
-        window.scrollTo(0, Math.max(0, top));
-      }
-    }
-
     function setCat(cat, push) {
       state.cat = cat;
-      if (push) page = 1;   /* 분류를 바꾸면 1페이지부터 */
+      if (push) limit = PAGE_SIZE;   /* 분류를 바꾸면 처음 10편부터 */
       tabs.forEach(function (t) {
-        t.setAttribute("aria-selected", t.getAttribute("data-cat") === cat ? "true" : "false");
+        var on = t.getAttribute("data-cat") === cat;
+        if (on) t.classList.add("is-on"); else t.classList.remove("is-on");
+        t.setAttribute("aria-selected", on ? "true" : "false");
       });
       render();
       if (push) syncURL();
+    }
+
+    function setQuery(v, scroll) {
+      if (input && input.value !== v) input.value = v;
+      limit = PAGE_SIZE;
+      if (clear) clear.hidden = !v;
+      render();
+      if (scroll) {
+        var b = $("#board");
+        if (b) b.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     }
 
     tabs.forEach(function (t) {
       t.onclick = function () { setCat(t.getAttribute("data-cat"), true); };
     });
     if (input) {
-      input.oninput = function () { page = 1; render(); };
-      input.onkeydown = function (e) { if (e.key === "Enter") e.preventDefault(); };
-    }
-    if (pager) {
-      pager.onclick = function (e) {
-        var t = e.target;
-        while (t && t !== pager && !(t.getAttribute && t.getAttribute("data-page"))) t = t.parentNode;
-        if (!t || t === pager || t.disabled) return;
-        goPage(parseInt(t.getAttribute("data-page"), 10) || 1);
+      input.oninput = function () {
+        limit = PAGE_SIZE;
+        if (clear) clear.hidden = !input.value;
+        render();
       };
+      input.onkeydown = function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          var b = $("#board");
+          if (b) b.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      };
+    }
+    if (clear) {
+      clear.onclick = function () { setQuery("", false); if (input) input.focus(); };
+    }
+    if (form) {
+      form.onsubmit = function (e) {
+        e.preventDefault();
+        var b = $("#board");
+        if (b) b.scrollIntoView({ behavior: "smooth", block: "start" });
+      };
+    }
+    if (status) {
+      status.onclick = function (e) {
+        var btn = e.target && e.target.closest ? e.target.closest(".kw") : null;
+        if (btn) setQuery(btn.getAttribute("data-q") || "", true);
+      };
+    }
+    if (more) {
+      more.onclick = function () { limit += PAGE_SIZE; render(); };
+    }
+    if (qchip) {
+      qchip.onclick = function () { setQuery("", false); if (input) input.focus(); };
     }
 
     var initial = param("cat");
-    var initialPage = parseInt(param("page"), 10);
-    if (initialPage > 0) page = initialPage;
     setCat(CATS.indexOf(initial) !== -1 ? initial : "전체", false);
-    syncURL();   /* 범위를 벗은 ?page=99 같은 값은 마지막 쪽으로 맞춰 주소를 고친다. */
+    syncURL();   /* 범위를 벗은 ?cat= 값은 ‘전체’로 맞춰 주소를 고친다. */
 
     if (!list.getAttribute("data-lb-loaded")) {
       list.setAttribute("data-lb-loaded", "1");
