@@ -31,9 +31,9 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="css/style.css?v=20270101a">
-<link rel="stylesheet" href="css/clay.css?v=20270101a">
-<script defer src="js/app.js?v=20270101a"></script>
+<link rel="stylesheet" href="css/style.css?v=20270101b">
+<link rel="stylesheet" href="css/clay.css?v=20270101b">
+<script defer src="js/app.js?v=20270101b"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://livingbenefits.pages.dev/#website","url":"https://livingbenefits.pages.dev/","name":"생활혜택 길라잡이","alternateName":"생활혜택 게시판","description":"정부·지자체 지원금과 생활 할인을 제도 하나당 글 한 편으로 정리한 민간 정보 블로그입니다.","inLanguage":"ko-KR","publisher":{"@id":"https://livingbenefits.pages.dev/#organization"}},{"@type":"Organization","@id":"https://livingbenefits.pages.dev/#organization","name":"생활혜택 길라잡이","url":"https://livingbenefits.pages.dev/","sameAs":["https://blog.naver.com/eagleforce","https://weeklyrecharge.tistory.com/","https://www.instagram.com/smileseven/"],"logo":{"@type":"ImageObject","@id":"https://livingbenefits.pages.dev/#logo","url":"https://livingbenefits.pages.dev/images/og/logo.png","width":512,"height":512,"caption":"생활혜택 길라잡이"}}]}</script>
 </head>
 <body class="home">
@@ -1398,6 +1398,23 @@
              aria-label="최근 14일 일별 방문 막대 그래프"></div>
         <figcaption class="as-chart-cap">막대 위 숫자는 그날 페이지를 연 브라우저 수입니다(한국 날짜, 브라우저당 하루 1회).</figcaption>
       </figure>
+
+      <section class="as-posts-box" aria-labelledby="pv-title">
+        <div class="pv-head">
+          <div class="pv-head-text">
+            <h3 id="pv-title">인기 글 TOP 10</h3>
+            <p class="pv-sub">글 상세를 연 브라우저 수(익명 · 한국 날짜 · 같은 탭 하루 1회) · 앞으로 쌓이는 기록만 셉니다</p>
+          </div>
+          <div class="pv-tabs" role="tablist" aria-label="조회 기간" data-adm="pv-tabs" hidden>
+            <button class="pv-tab is-on" type="button" role="tab" aria-selected="true" data-pv-tab="today">오늘</button>
+            <button class="pv-tab" type="button" role="tab" aria-selected="false" data-pv-tab="7d">7일</button>
+            <button class="pv-tab" type="button" role="tab" aria-selected="false" data-pv-tab="total">누적</button>
+          </div>
+        </div>
+        <p class="pv-empty" data-adm="pv-empty" role="status" hidden></p>
+        <ol class="pv-list" data-adm="pv-list" aria-label="인기 글 순위" hidden></ol>
+        <div class="pv-cats" data-adm="pv-cats" aria-label="말머리별 조회 비중" hidden></div>
+      </section>
     </section>
   </div>
  </div>

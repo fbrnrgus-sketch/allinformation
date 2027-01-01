@@ -362,13 +362,15 @@
     box.setAttribute("data-adm-loaded", "1");
   }
 
-  /* 카드의 두 모습: 숫자(타일·그래프) / 비밀번호 확인(게이트). */
+  /* 카드의 두 모습: 숫자(타일·그래프·인기 글) / 비밀번호 확인(게이트). */
   function showAdminStatsFace(box) {
     var kpis = $(".as-kpis", box);
     var chartBox = $(".as-chart-box", box);
+    var postsBox = $(".as-posts-box", box);
     var gate = $(".as-gate", box);
     if (kpis) kpis.hidden = false;
     if (chartBox) chartBox.hidden = false;
+    if (postsBox) postsBox.hidden = false;
     if (gate) gate.hidden = true;
     adminGateNote(box, "");   /* 지난번 실패 문구가 남아 있지 않게 */
   }
@@ -384,8 +386,10 @@
     if (!box) return;
     var kpis = $(".as-kpis", box);
     var chartBox = $(".as-chart-box", box);
+    var postsBox = $(".as-posts-box", box);
     if (kpis) kpis.hidden = true;
     if (chartBox) chartBox.hidden = true;
+    if (postsBox) postsBox.hidden = true;
 
     var gate = $(".as-gate", box);
     if (!gate) {
@@ -453,6 +457,7 @@
       box.hidden = false;
       box.removeAttribute("hidden");
       paintAdminStats(data);
+      loadPostViewStats(t);
     }).catch(function (e) {
       /* 이미 받아 둔 숫자가 있으면 그대로 남긴다. */
       if (box.getAttribute("data-adm-loaded")) return;
@@ -462,6 +467,156 @@
       else box.hidden = true;
     }).then(function () {
       if (btn) btn.disabled = false;
+    });
+  }
+
+  /* ── 인기 글 TOP 10 (관리자 카드 안 · v1.6 2027-01-01) ──
+     living_post_view_admin_stats(토큰, 7일) 결과를 탭(오늘 / 7일 / 누적)에 맞춰 그린다.
+     · 집계가 하나도 없으면 가짜 숫자·임의 순위 없이 빈 상태 안내만 보여 준다.
+     · 함수가 아직 서버에 없거나 실패해도 카드 안에서만 조용히 안내한다. */
+  var PV_DAYS = 7;
+  var PV_CATS = ["지원금", "할인", "정책홍보", "꿀팁"];
+  var pvState = { data: null, tab: "today", error: "" };
+
+  function pvRowsFor(tab) {
+    var d = pvState.data || {};
+    if (tab === "7d") return Array.isArray(d.range_top) ? d.range_top : [];
+    if (tab === "total") return Array.isArray(d.total_top) ? d.total_top : [];
+    return Array.isArray(d.today_top) ? d.today_top : [];
+  }
+
+  function pvShareFor(tab) {
+    var d = pvState.data || {};
+    var arr = tab === "today" ? d.today_category_share
+            : (tab === "total" ? d.total_category_share : d.category_share);
+    return Array.isArray(arr) ? arr : (Array.isArray(d.category_share) ? d.category_share : []);
+  }
+
+  function pvTotalFor(tab) {
+    var d = pvState.data || {};
+    if (tab === "7d") return +d.range_views || 0;
+    if (tab === "total") return +d.total_tracked_views || 0;
+    return +d.today_views || 0;
+  }
+
+  /* 정적 글 slug → post-<slug>.html / 게시판 글(p-<uuid>) → post.html?id=<uuid> */
+  function pvSlugHref(slug) {
+    slug = String(slug || "");
+    if (/^p-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(slug)) {
+      return hrefFor("post.html?id=" + slug.slice(2));
+    }
+    return hrefFor("post-" + slug + ".html");
+  }
+
+  function paintPostViewStats() {
+    var box = $("[data-lb-admin-stats]");
+    if (!box) return;
+    var tabs = $("[data-adm='pv-tabs']", box);
+    var list = $("[data-adm='pv-list']", box);
+    var cats = $("[data-adm='pv-cats']", box);
+    var empty = $("[data-adm='pv-empty']", box);
+    if (!list || !empty) return;
+    var d = pvState.data;
+    if (!d) {
+      if (tabs) tabs.hidden = true;
+      list.hidden = true;
+      list.innerHTML = "";
+      if (cats) { cats.hidden = true; cats.innerHTML = ""; }
+      empty.hidden = false;
+      empty.textContent = pvState.error || "글별 조회수를 불러오는 중…";
+      return;
+    }
+    if (!(+d.total_tracked_views || 0)) {
+      if (tabs) tabs.hidden = true;
+      list.hidden = true;
+      list.innerHTML = "";
+      if (cats) { cats.hidden = true; cats.innerHTML = ""; }
+      empty.hidden = false;
+      empty.textContent = "오늘(" + (d.today || kstDay()) + ")부터 글별 조회수를 쌓기 시작했어요. " +
+        "방문이 모이면 인기 글 TOP 10이 자동으로 표시됩니다.";
+      return;
+    }
+    empty.hidden = true;
+    if (tabs) tabs.hidden = false;
+    $$("[data-pv-tab]", box).forEach(function (b) {
+      var on = b.getAttribute("data-pv-tab") === pvState.tab;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+
+    var rows = pvRowsFor(pvState.tab);
+    var max = 1;
+    rows.forEach(function (r) { var v = +r.views || 0; if (v > max) max = v; });
+    if (!rows.length) {
+      list.hidden = true;
+      list.innerHTML = "";
+    } else {
+      list.hidden = false;
+      list.innerHTML = rows.slice(0, 10).map(function (r, i) {
+        var v = +r.views || 0;
+        var cat = r.category || "";
+        var title = r.title || r.slug || "";
+        var w = Math.max(4, Math.round(v / max * 100));
+        return '<li class="pv-item">' +
+          '<span class="pv-rank">' + (i + 1) + '</span>' +
+          '<a class="pv-title" href="' + esc(pvSlugHref(r.slug)) + '">' +
+            (cat ? '<span class="pv-cat" data-cat="' + esc(cat) + '">' + esc(catLabel(cat)) + '</span>' : '') +
+            '<span class="pv-tt">' + esc(title) + '</span></a>' +
+          '<span class="pv-num">' + num(v) + '회</span>' +
+          '<span class="pv-bar" aria-hidden="true"><i style="--w:' + w + '%"></i></span>' +
+        '</li>';
+      }).join("");
+    }
+
+    /* 말머리별 비중 — 지금 고른 기간 기준 */
+    if (cats) {
+      var share = pvShareFor(pvState.tab);
+      var byCat = {};
+      var sum = 0;
+      share.forEach(function (s) {
+        var c = s && s.category === "할인·감면" ? "할인" : String((s && s.category) || "");
+        byCat[c] = +((s && s.views) || 0);
+        sum += +((s && s.views) || 0);
+      });
+      var tabName = pvState.tab === "today" ? "오늘"
+                  : (pvState.tab === "total" ? "누적" : "최근 " + (+d.days || PV_DAYS) + "일");
+      cats.hidden = false;
+      cats.innerHTML = '<p class="pv-cats-t">' + tabName + ' 말머리별 비중 · 합계 ' + num(pvTotalFor(pvState.tab)) + '회</p>' +
+        PV_CATS.map(function (c) {
+          var v = byCat[c] || 0;
+          var pct = sum ? Math.round(v / sum * 1000) / 10 : 0;
+          return '<div class="pv-catrow">' +
+            '<span class="pv-catname">' + esc(catLabel(c)) + '</span>' +
+            '<span class="pv-catbar" aria-hidden="true"><i style="--w:' + pct + '%"></i></span>' +
+            '<span class="pv-catnum">' + num(v) + '회 · ' + pct + '%</span>' +
+          '</div>';
+        }).join("");
+    }
+  }
+
+  function loadPostViewStats(t) {
+    if (!t) return;
+    rpc("living_post_view_admin_stats", { p_token: t, p_days: PV_DAYS }).then(function (data) {
+      if (!data || typeof data !== "object") return;
+      pvState.data = data;
+      pvState.error = "";
+      paintPostViewStats();
+    }).catch(function (e) {
+      if (pvState.data) return;   /* 이미 받아 둔 목록이 있으면 그대로 둔다 */
+      var m = (e && e.message) ? e.message : "";
+      pvState.error = /만료|비밀번호를 먼저|로그인/.test(m)
+        ? "관리자 확인이 끝나면 인기 글 TOP 10이 표시됩니다."
+        : "글별 조회수 집계를 서버에서 불러오지 못했습니다. 잠시 후 새로고침해 주세요.";
+      paintPostViewStats();
+    });
+  }
+
+  function bindPvTabs() {
+    $$("[data-lb-admin-stats] [data-pv-tab]").forEach(function (b) {
+      b.onclick = function () {
+        pvState.tab = b.getAttribute("data-pv-tab") || "today";
+        paintPostViewStats();
+      };
     });
   }
 
@@ -819,6 +974,8 @@
       state.post = p;
       renderPost(p);
       checkOwner();
+      /* 게시판에 직접 쓴 글: 글별 익명 조회수 1회(같은 탭·같은 날 중복 없음) */
+      trackPostView("p-" + p.id, p.category, p.title);
     }).catch(function (e) {
       notFound(e && e.message ? e.message : "글을 불러오지 못했습니다.");
     });
@@ -925,6 +1082,7 @@
     var rev = $("[data-lb-static-revert]", art);
     if (rev) { rev.hidden = false; rev.removeAttribute("hidden"); }
     state.staticOverride = o;
+    if (state.staticSlug) trackPostView(state.staticSlug, o.category, o.title);
   }
 
   function initStaticPost() {
@@ -953,6 +1111,9 @@
       var o = rows && rows[0];
       if (o) { state.staticOverride = o; paintStaticEdit(o); }
     }).catch(function () {});   /* 수정본 조회가 안 되어도 정적 HTML은 그대로 보인다 */
+    /* 정적 글: 글별 익명 조회수 1회(같은 탭·같은 날 중복 없음) */
+    var src = staticSource();
+    if (src) trackPostView(slug, src.category, src.title);
   }
 
   function openStaticEditor(slug) {
@@ -1762,6 +1923,38 @@
     if (a) a.textContent = num(data.total);
   }
 
+  /* ── 글별 익명 조회수 (v1.6, 2027-01-01) ──
+     글 상세를 연 브라우저 수만 센다. IP·쿠키·브라우저 지문은 보내거나 저장하지 않는다.
+     · 같은 탭(세션)에서 같은 날 같은 글은 sessionStorage 키 lb_pv_<slug>_<YYYY-MM-DD>로 한 번만 센다.
+     · 자동화(navigator.webdriver)·봇 UA·미니앱(내 앱 미리보기)은 세지 않는다.
+     · 함수가 아직 서버에 없거나 실패해도 화면·콘솔에 아무 오류도 내지 않는다(조용히 버린다). */
+  var PV_KEY = "lb_pv_";
+  var PV_SLUG_RE = /^[a-z0-9][a-z0-9-]{1,119}$/;
+
+  function trackPostView(slug, category, title) {
+    try {
+      if (window.__PAGES || isAutomated()) return;
+      slug = String(slug || "").toLowerCase();
+      if (!PV_SLUG_RE.test(slug)) return;
+      var day = kstDay();
+      var key = PV_KEY + slug + "_" + day;
+      var s = window.sessionStorage;
+      try {
+        if (!s) return;
+        if (s.getItem(key)) return;
+        s.setItem(key, "1");
+      } catch (e) { return; }
+      rpc("living_post_view_hit", {
+        p_slug: slug,
+        p_category: category || null,
+        p_title: title ? String(title).slice(0, 120) : null,
+        p_ua: String(navigator.userAgent || "").slice(0, 300)
+      }).catch(function () {
+        try { s.removeItem(key); } catch (e) {}   /* 실패한 조회는 다음 방문에 다시 셀 수 있게 */
+      });
+    } catch (e) {}
+  }
+
   function initFooterStats() {
     var box = $("[data-lb-stats]");
     if (!box || window.__PAGES) return;
@@ -1787,6 +1980,7 @@
   function bindAdminStats() {
     var btn = $("[data-lb-admin-stats] [data-adm='refresh']");
     if (btn) btn.onclick = function () { loadAdminStats(); };
+    bindPvTabs();
     loadAdminStats();
   }
 

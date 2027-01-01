@@ -661,9 +661,12 @@ body.home main{padding:10px 0 64px}
   .clay-home .board-bar{padding:4px 2px 10px}
   .clay-home .tabs{width:100%}
   .clay-home .tab{padding:8px 13px;font-size:.88rem;flex:1}
-  .clay-home .board-row{grid-template-columns:auto minmax(0,1fr);gap:6px 10px;padding:12px 8px;align-items:start}
-  .clay-home .board-row time{grid-column:2;text-align:left;font-size:.8rem}
-  .clay-home .board-row .title{font-size:.95rem}
+  /* style.css의 모바일 게시판 규칙(time{grid-column:3;grid-row:1})이 클레이 홈 2열 그리드에
+     섞여 날짜가 제목 위에 겹치던 문제(2027-01-01 수정). 칸을 행·열 모두 명시한다. */
+  .clay-home .board-row{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;gap:5px 10px;padding:12px 8px;align-items:start}
+  .clay-home .board-row .cat{grid-column:1;grid-row:1}
+  .clay-home .board-row .title{grid-column:2;grid-row:1;font-size:.95rem}
+  .clay-home .board-row time{grid-column:2;grid-row:2;text-align:left;font-size:.78rem;line-height:1.25}
   .clay-footer{border-radius:28px 28px 0 0;padding:34px 0 28px}
 }
 
